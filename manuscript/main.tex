@@ -1,0 +1,93 @@
+% !TEX program = pdflatex
+% Title: Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness
+% Subtitle: Exact Collective Dephasing Bounds, Multipole Shielding, and Circuit-QED Realization
+\documentclass[aps,prd,reprint,nofootinbib,amsmath,amssymb]{revtex4-2}
+
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{orcidlink}
+
+\hypersetup{
+  pdftitle={Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness},
+  pdfauthor={Kevin J. Baker},
+  pdfsubject={Quantum Foundations; Relativistic Quantum Information; Open Quantum Systems},
+  pdfkeywords={quantum foundations, Wigner's friend, Local Friendliness, Killing horizons, Dicke subradiance, waveguide QED, Lean 4}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+
+\begin{document}
+
+\title{Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness}
+
+\author{Kevin J. Baker\,\orcidlink{0009-0002-4464-6391}}
+\affiliation{Independent Researcher}
+
+\date{\today}
+
+\begin{abstract}
+When two Wigner's-friend laboratories leak record information into independent
+environments, adding a second friend accelerates the loss of nonclassicality,
+suppressing leading Local Friendliness (LF) violations from quadratic to
+quartic order in the single-laboratory coherence retention $f$. Here we show
+that near a shared gravitational or acceleration Killing horizon, this noise
+hierarchy inverts. By the Danielson--Satishchandran--Wald (DSW) mechanism, a
+single hovering laboratory of internal scale $s$ held for proper time
+$T \gg R_H/c$ outside a horizon of curvature scale $R_H$ radiates soft photons
+or gravitons from its uncancelled electric dipole or mass quadrupole, driving
+$f \to 0$ and extinguishing one-friend LF violations. When two laboratories
+hover at separation $L \ll R_H$ and register anti-aligned singlet records along
+parallel axes, both their total electric dipole and translation-invariant mass
+quadrupole cancel identically, pushing horizon radiation to electric quadrupole
+and mass octupole orders and suppressing decoherence by $(L/R_H)^2$. Modeling
+the exact four-branch coherent-state Gram channel with spatial mode overlap
+$\gamma \in [-1, 1]$ and static lab-to-lab $ZZ$ coupling phase
+$\phi_{\mathrm{int}}$, we prove that all two-qubit CHSH-type two-friend
+functionals obey the tight ceiling $S \le 2\mu\sqrt{1 + \max(F_-, F_+)^2}$
+across all $\phi_{\mathrm{int}} \in \mathbb{R}$, where
+$F_\pm = f^{2(1 \pm \gamma)}$. In the subradiant holding window
+$1 \ll N_1(T) \ll (R_H/L)^2$, one-friend Semi-Brukner collapses to its
+classical bound $2$, whereas two-friend Brukner locks onto
+$S_{\mathrm{Bruk}} \to 5/2 = 2.500$ and Genuine LF reaches $6.430$ ($6.619$
+under singlet polarity, classical bound $6$). By DSW local bath equivalence,
+coupling two superconducting friend circuits to a shared waveguide or bus
+resonator reproduces this hierarchy inversion on current processors. Core
+algebraic bounds are machine-checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\input{sections/01_introduction}
+\input{sections/02_horizon_channel}
+\input{sections/03_collective_bounds}
+\input{sections/04_waveguide_analog}
+
+\begin{acknowledgments}
+Conceptual motivation for symmetry-filtered path cancellation and collective
+horizon shielding originated with the author, who used large-language-model
+collaborators (Gemini and Claude) to stress-test physical hypotheses, explore
+operator-algebraic reductions, and assist in drafting Python optimization
+suites and Lean~4 formal verification scripts. All mathematical proofs,
+numerical benchmarks, and physical claims were independently verified via
+deterministic code execution and the Lean~4 kernel.
+\end{acknowledgments}
+
+\bibliography{bibliography/references}
+
+\end{document}

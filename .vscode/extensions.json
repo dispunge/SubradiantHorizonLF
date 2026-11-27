@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "leanprover.lean4",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "james-yu.latex-workshop"
+  ]
+}

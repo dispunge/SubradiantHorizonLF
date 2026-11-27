@@ -1,0 +1,298 @@
+\section{Collective CHSH Theorem and Subradiant Hierarchy Inversion}
+\label{sec:collective_bounds}
+
+\subsection{General Parity-Symmetric Dephasing and Static-\texorpdfstring{$ZZ$}{ZZ} Invariance}
+\label{sec:theorem1}
+
+We prove our upper bound for a class of channels strictly broader than the
+Gaussian coherent-state model~\eqref{eq:F_pm_def}. Let $\mathcal{E}_0(\rho) =
+G(0) \circ \rho$ be any parity-symmetric four-branch pure-dephasing channel on
+two qubits of the form~\eqref{eq:gram_matrix_explicit} with real parameters
+$f_A, f_B \in [-1, 1]$ and $F_+, F_- \in [0, 1]$. Diagonalizing $G(0)$ into
+even- and odd-parity two-dimensional subspaces $\{\frac{1}{\sqrt{2}}(|+,+\rangle
+\pm |-,-\rangle), \frac{1}{\sqrt{2}}(|+,-\rangle \pm |-,+\rangle)\}$ shows that
+$\mathcal{E}_0$ is completely positive ($G(0) \succeq 0$) if and only if both
+$2 \times 2$ principal determinants are nonnegative:
+\begin{align}
+    \det G_{\mathrm{even}}
+    &\equiv (1 + F_+)(1 + F_-) - (f_A + f_B)^2 \ge 0,
+    \label{eq:gram_even_psd} \\
+    \det G_{\mathrm{odd}}
+    &\equiv (1 - F_+)(1 - F_-) - (f_A - f_B)^2 \ge 0.
+    \label{eq:gram_odd_psd}
+\end{align}
+Every four-branch Stinespring or DSW coherent-state Gram matrix satisfies
+Eqs.~\eqref{eq:gram_even_psd}--\eqref{eq:gram_odd_psd} automatically by
+Cauchy--Schwarz on $(|e_{++}\rangle \pm |e_{--}\rangle)$ and
+$(|e_{+-}\rangle \pm |e_{-+}\rangle)$.
+
+\begin{lemma}[Global Static-$ZZ$ Unitary Equivalence]
+\label{lem:zz_invariance}
+For any conservative $ZZ$ phase $\phi_{\mathrm{int}} \in \mathbb{R}$, let
+$U_{\mathrm{int}} = \exp(-i\phi_{\mathrm{int}} Z_A Z_B)$ and
+$\mathcal{E}_{\phi_{\mathrm{int}}}(\rho) = G(\phi_{\mathrm{int}}) \circ \rho$.
+Then $\mathcal{E}_{\phi_{\mathrm{int}}}(\rho) = \mathcal{E}_0(U_{\mathrm{int}}
+\rho U_{\mathrm{int}}^\dagger) = U_{\mathrm{int}} \mathcal{E}_0(\rho)
+U_{\mathrm{int}}^\dagger$, and for every two-friend correlation functional $S$
+with fixed observables $\{A_x, B_y\}$, the maximum of
+$S(\mathcal{E}_{\phi_{\mathrm{int}}}(\rho_\mu))$ over input states
+$\rho_\mu = \mu\rho + (1-\mu)\mathbb{I}_4/4$ is independent of
+$\phi_{\mathrm{int}}$.
+\end{lemma}
+
+\begin{proof}
+In the record basis $\{|c, d\rangle\}$, $(U_{\mathrm{int}} \rho
+U_{\mathrm{int}}^\dagger)_{(c,d),(c',d')} = e^{-i\phi_{\mathrm{int}}(c d -
+c' d')}\rho_{(c,d),(c',d')}$. Because entrywise Hadamard multiplication is
+associative and commutative, $G(\phi_{\mathrm{int}}) \circ \rho = G(0) \circ
+(U_{\mathrm{int}}\rho U_{\mathrm{int}}^\dagger) = U_{\mathrm{int}}(G(0) \circ
+\rho)U_{\mathrm{int}}^\dagger$. Since $U_{\mathrm{int}}(\mathbb{I}_4/4)
+U_{\mathrm{int}}^\dagger = \mathbb{I}_4/4$, conjugation by $U_{\mathrm{int}}$
+is a bijection on the set of density matrices $\rho$ (and on the Werner family
+$\rho_\mu$), leaving $\max_\rho S(\mathcal{E}_{\phi_{\mathrm{int}}}(\rho_\mu))$
+unchanged.
+\end{proof}
+
+Lemma~\ref{lem:zz_invariance} clarifies an important physical distinction
+between \emph{fixed-input} protocols and \emph{state-maximized} ceilings. If the
+initial state is fixed to an unentangled product $|+x, +x\rangle$ at
+$\gamma = 0$, an uncompensated static phase $\phi_{\mathrm{int}} = \pi/4$
+entangles the registers during Stage~3: the output correlation matrix
+$T_{ij} = \mathrm{Tr}[(\sigma_i \otimes \sigma_j)\mathcal{E}_{\pi/4}(|+x,+x\rangle)]$
+acquires non-zero entries $T_{xx} = f^2$ and $T_{yz} = T_{zy} = -f$, with
+singular values $\sigma = (f, f, f^2)$. By the Horodecki
+criterion~\cite{horodecki1995}, summing the \emph{two largest} squared singular
+values gives $S_{\mathrm{CHSH}}(\mathcal{E}_{\pi/4}(|+x,+x\rangle)) =
+2\sqrt{\sigma_1^2 + \sigma_2^2} = 2\sqrt{2}\,f$, which violates $2$ at short
+hold times $f > 1/\sqrt{2}$ yet always obeys $2\sqrt{2}\,f \le 2\sqrt{1 + f^4}$
+since $(1 - f^2)^2 \ge 0$. Maximizing over all input states $\rho$, however,
+absorbs $U_{\mathrm{int}}$ via Lemma~\ref{lem:zz_invariance} and reduces every
+$\phi_{\mathrm{int}} \in \mathbb{R}$ to $\phi_{\mathrm{int}} = 0$.
+
+\begin{theorem}[Exact Collective-Horizon Two-Qubit CHSH Bound]
+\label{thm:collective_chsh}
+Let $\mathcal{E}_{\phi_{\mathrm{int}}}$ be any parity-symmetric CPTP
+pure-dephasing channel satisfying Eqs.~\eqref{eq:gram_even_psd}--\eqref{eq:gram_odd_psd}
+with $F_-, F_+ \in [0, 1]$ and $\phi_{\mathrm{int}} \in \mathbb{R}$, and define
+$F_{\max} \equiv \max(F_-, F_+)$. For every two-qubit Werner state
+$\rho_\mu = \mu\rho + (1-\mu)\mathbb{I}_4/4$ ($\mu \in (0, 1]$) and all
+$\pm 1$-valued qubit observables with $A_1 = Z_A, B_1 = Z_B$, the two-friend
+functionals $S_{\mathrm{Bruk}}$, $S_{\mathrm{BnLF}}$, and two-friend
+$S_{\mathrm{SB}}$ satisfy
+\begin{equation}
+    S \;\le\; 2\mu\sqrt{1 + F_{\max}^2},
+    \label{eq:collective_chsh_bound}
+\end{equation}
+with equality attained by $S_{\mathrm{BnLF}}$ and two-friend $S_{\mathrm{SB}}$
+on $|\Psi^-\rangle$ when $F_- \ge F_+$ and on $|\Phi^+\rangle$ when
+$F_+ \ge F_-$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:zz_invariance}, we set $\phi_{\mathrm{int}} = 0$ without loss
+of generality. Because all three functionals are traceless CHSH-type bilinear
+forms with classical ceiling $2$, strategies substituting constant $\pm\mathbb{I}_2$
+readouts cannot exceed $2\mu \le 2\mu\sqrt{1 + F_{\max}^2}$, and for traceless
+Bloch observables the Horodecki theorem~\cite{horodecki1995} gives
+$S \le 2\mu\sqrt{\tilde{\sigma}_1^2 + \tilde{\sigma}_2^2}$, where
+$\tilde{\sigma}_1 \ge \tilde{\sigma}_2 \ge \tilde{\sigma}_3$ are the singular
+values of the output Pauli correlation matrix $\tilde{T}_{ij} = \mathrm{Tr}[
+(\sigma_i \otimes \sigma_j)\mathcal{E}_0(\rho)]$.
+
+In the $\{X, Y, Z\}$ basis, write the input correlation matrix as $T =
+\begin{pmatrix} A & \vec{u} \\ \vec{v}^T & z \end{pmatrix}$ with $A \in
+\mathbb{R}^{2 \times 2}$. Direct Pauli expansion of $\mathcal{E}_0(\rho) =
+G(0) \circ \rho$ gives
+\begin{equation}
+    \tilde{T} =
+    \begin{pmatrix}
+        a_+ A + a_- \mathrm{cof}(A) & f_A \vec{u} \\
+        f_B \vec{v}^T               & z
+    \end{pmatrix},
+    \quad a_\pm \equiv \frac{F_- \pm F_+}{2},
+    \label{eq:pauli_transfer}
+\end{equation}
+where $\mathrm{cof}\!\begin{pmatrix} A_{xx} & A_{xy} \\ A_{yx} & A_{yy}
+\end{pmatrix} = \begin{pmatrix} A_{yy} & -A_{yx} \\ -A_{xy} & A_{xx}
+\end{pmatrix}$. Every two-qubit state satisfies $\|T\|_{\mathrm{op}} \le 1$.
+Because the Ky Fan $2$-norm squared $\tilde{\sigma}_1^2 + \tilde{\sigma}_2^2$ is
+convex in $\tilde{T}$ (and thus in $T$), its maximum over the operator unit ball
+$\|T\|_{\mathrm{op}} \le 1$ is attained at an extreme point $Q \in O(3)$. Since
+$\mathrm{cof}(R_1 A R_2^T) = R_1\,\mathrm{cof}(A)\,R_2^T$ for all $R_1, R_2 \in
+SO(2)$, the map $T \mapsto \tilde{T}$ is equivariant under $(SO(2) \oplus 1)
+\times (SO(2) \oplus 1)$. Applying the Cosine--Sine decomposition to $Q \in
+O(3)$ therefore reduces $Q$, up to singular-value-preserving rotations and the
+symmetry $(F_- \leftrightarrow F_+, t \mapsto -t)$ covering $\det Q = -1$, to
+$Q(t) = 1 \oplus \begin{pmatrix} t & -s \\ s & t \end{pmatrix}$ with $t \in
+[-1, 1]$ and $s^2 = 1 - t^2$.
+
+Under $Q(t)$, $\tilde{T}(t) = d_0(t) \oplus B(t)$ block-diagonalizes into the
+scalar $d_0(t) = a_+ + a_- t$ and the $2 \times 2$ block
+\begin{equation}
+    B(t) =
+    \begin{pmatrix}
+        a_+ t + a_- & -f_A s \\
+        f_B s       & t
+    \end{pmatrix}.
+    \label{eq:cs_block_B}
+\end{equation}
+Let $s_1^2 \ge s_2^2$ denote the squared singular values of $B(t)$. First, for
+$F_- \ge F_+$ (with $F_+ > F_-$ identical under $t \mapsto -t$), exact
+polynomial expansion yields
+\begin{align}
+    &1 + F_-^2 - \|B(t)\|_F^2
+    = \frac{1 - t}{2}\bigl(F_-^2 - F_+^2\bigr) \nonumber \\
+    &\quad + (1 - t^2)\Bigl[\tfrac{1}{2}\bigl(\det G_{\mathrm{even}}
+       + \det G_{\mathrm{odd}}\bigr) + a_-^2\Bigr] \ge 0,
+    \label{eq:cert_frobenius}
+\end{align}
+proving $s_1^2 + s_2^2 = \|B(t)\|_F^2 \le 1 + F_{\max}^2 \le 2$. Second,
+grouping via Jensen convexity on $t \in [-1, 1]$ gives the identity
+\begin{align}
+    &(1 - s_1^2)(1 - s_2^2)
+    = 1 - \|B(t)\|_F^2 + (\det B(t))^2 \nonumber \\
+    &= \frac{1 - t^2}{4}\Bigl[
+       (1+t)\bigl[(1-F_-)\det G_{\mathrm{even}} \nonumber \\
+    &\qquad\qquad + (1+F_-)\det G_{\mathrm{odd}}\bigr] \nonumber \\
+    &\quad + (1-t)\bigl[(1-F_+)\det G_{\mathrm{even}} \nonumber \\
+    &\qquad\qquad + (1+F_+)\det G_{\mathrm{odd}}\bigr] \nonumber \\
+    &\quad + (1 - t^2)(F_- + F_+ - 2 f_A f_B)^2\Bigr] \ge 0.
+    \label{eq:cert_contraction}
+\end{align}
+If $s_1^2 > 1$, then $s_1^2 + s_2^2 \le 2$ implies $s_2^2 < 1$, giving
+$(1 - s_1^2)(1 - s_2^2) < 0$ in contradiction to Eq.~\eqref{eq:cert_contraction}.
+Hence $s_1^2 \le 1$ (equivalently, the Schur margin $M(t) = 1 + F_{\max}^2 -
+d_0(t)^2$ satisfies both $2 M(t) \ge \|B(t)\|_F^2$ and $M(t)^2 -
+M(t)\|B(t)\|_F^2 + (\det B(t))^2 \ge 0$). Since $d_0(t) = \frac{1+t}{2}F_- +
+\frac{1-t}{2}F_+ \in [0, F_{\max}]$, we also have $s_1^2 + d_0(t)^2 \le 1 +
+F_{\max}^2$. Thus the sum of any two squared singular values of $\tilde{T}$ is
+bounded by $1 + F_{\max}^2$, proving Eq.~\eqref{eq:collective_chsh_bound}. To
+attain equality when $F_- \ge F_+$, prepare $|\Psi^-\rangle$ (where
+$\tilde{T} = \mathrm{diag}(-F_-, -F_-, -1)$) and choose $A_2 = Z_A, A_3 = X_A$
+with $B_{2,3} = \mp\cos\varphi\,Z_B - \sin\varphi\,X_B$ at
+$\tan\varphi = F_-$.
+\end{proof}
+
+Setting $\gamma = 0$ in Eq.~\eqref{eq:F_pm_def} gives $F_+ = F_- = f_A f_B$,
+recovering Proposition~2 ($S \le 2\mu\sqrt{1 + f_A^2 f_B^2}$) of
+Ref.~\cite{baker2026a} as a special case, while setting $N_B = 0$ ($f_B = 1$)
+gives $F_+ = F_- = f_A$, recovering the exact one-friend bound
+$S_{\mathrm{SB}}^{(1\mathrm{F})} = 2\mu\sqrt{1 + f_A^2}$ independently of
+$\gamma$.
+
+\subsection{Hierarchy Inversion and Subradiant LF Plateaus}
+\label{sec:subradiant_plateaus}
+
+Although $S_{\mathrm{BnLF}}$ and two-friend $S_{\mathrm{SB}}$ saturate
+$2\mu\sqrt{1 + F_-^2} \to 2\sqrt{2}\mu$ in the subradiant window
+($f \to 0, F_- \to 1$), neither is a genuine two-friend LF facet (in
+$S_{\mathrm{SB}}$, Alice never uses her reversal settings in the functional).
+For the genuine two-friend Brukner inequality
+\begin{equation}
+    S_{\mathrm{Bruk}} = -\langle A_1 B_1 \rangle + \langle A_1 B_2 \rangle
+                        - \langle A_2 B_1 \rangle - \langle A_2 B_2 \rangle
+                        \;\le\; 2,
+    \label{eq:brukner_def}
+\end{equation}
+reaching $2\sqrt{2}$ at $f = 1$ requires tilted non-maximally entangled states
+with single-flip correlators $\langle Z_A \otimes X_B \rangle \neq 0$, which are
+wiped out by $f \to 0$ even when $\gamma \to 1$. Nevertheless, restricting to
+the protected anti-aligned subspace yields an exact analytical violation plateau.
+
+\begin{proposition}[Subradiant Hierarchy Inversion Plateaus]
+\label{prop:hierarchy_inversion}
+For symmetric laboratories ($f_A = f_B = f$, $\mu = 1$) with subradiant
+coherence $F_- = f^{2(1-\gamma)} \in (0, 1]$, the collinear strategy on
+$|\Psi^+\rangle = \frac{1}{\sqrt{2}}(|+,-\rangle + |-,+\rangle)$ (equivalently
+$|\Psi^-\rangle$ with inverted $X_B$) with $A_1 = Z_A, B_1 = Z_B$,
+$A_2 = \cos\theta\,Z_A + \sin\theta\,X_A$, and
+$B_2 = -\cos\theta\,Z_B - \sin\theta\,X_B$ at $\cos\theta = 1/(1 + F_-)$ achieves
+\begin{equation}
+    S_{\mathrm{Bruk}}(f, \gamma) \;\ge\; 2 + \frac{F_-^2}{1 + F_-} \;>\; 2.
+    \label{eq:brukner_subradiant}
+\end{equation}
+Similarly, under singlet outcome polarity ($B_y \mapsto -B_y$, belonging to the
+same Bong~\emph{et al.} facet symmetry class), Genuine LF achieves
+\begin{equation}
+    S_{\mathrm{GLF}}^{\mathrm{singlet}}(f, \gamma)
+    \;\ge\; 6 + \frac{F_-^2}{1 + F_-} \;>\; 6.
+    \label{eq:glf_subradiant}
+\end{equation}
+In the asymptotic subradiant horizon limit ($f \to 0, F_- \to 1$), the
+one-friend Semi-Brukner maximum collapses to $S_{\mathrm{SB}}^{(1\mathrm{F})}
+= 2\sqrt{1 + f^2} \to 2$, whereas two-friend Brukner locks onto
+$S_{\mathrm{Bruk}} \to 5/2 = 2.500$, standard-polarity Genuine LF reaches
+$6.4300$, and singlet-polarity Genuine LF reaches $6.6188$ (exceeding the
+collinear value $13/2 = 6.500$).
+\end{proposition}
+
+\begin{proof}
+On $|\Psi^+\rangle$, $\mathcal{E}_0(|\Psi^+\rangle\langle\Psi^+|)$ has
+$\langle Z_A \otimes Z_B \rangle = -1$, $\langle X_A \otimes X_B \rangle =
++F_-$, and $\langle Z_A \otimes X_B \rangle = \langle X_A \otimes Z_B \rangle
+= 0$. Evaluating Eq.~\eqref{eq:brukner_def} gives $S_{\mathrm{Bruk}}(\theta) =
+1 + 2\cos\theta - \cos^2\theta + F_-\sin^2\theta$. Setting $\cos\theta =
+1/(1 + F_-) \in (0, 1]$ and $\sin^2\theta = F_-(2 + F_-)/(1 + F_-)^2$ yields
+Eq.~\eqref{eq:brukner_subradiant}, and adding the four remaining deterministic
+correlators of the singlet-relabeled Genuine LF functional adds $+4$ to give
+Eq.~\eqref{eq:glf_subradiant}. In the $f \to 0, F_- = 1$ limit, $G_{\infty} =
+\mathbb{I}_4 + |+,-\rangle\langle -,+| + |-,+\rangle\langle +,-|$ kills all
+coherences outside $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$, where any pure
+state $|\psi_\beta\rangle = \cos\beta|+,-\rangle + \sin\beta|-,+\rangle$ stays
+pure; maximizing Eq.~\eqref{eq:brukner_def} over $\beta$ and planar observables
+is strictly maximized at $\beta = \pi/4$, making $5/2$ exact, while multi-start
+seesaw optimization over $\beta$ and non-collinear observables on the Genuine
+LF facet yields $6.430045$ (standard polarity) and $6.618803$ (singlet
+polarity).
+\end{proof}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\columnwidth]{figures/fig1_horizon_inversion.pdf}
+    \caption{Subradiant hierarchy inversion across single-laboratory horizon
+    soft-quantum count $\langle N_1(T) \rangle = 2\ln(1/f)$ at shared-horizon
+    spatial overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, $\mu = 1$). The
+    one-friend Semi-Brukner violation excess $\Delta S = S_{\max} - 2$ decays
+    exponentially as $e^{-N_1}$, whereas two-friend Brukner and
+    singlet-polarity Genuine LF lock onto the Dicke-subradiant anti-aligned
+    sector ($F_- = e^{-0.02 N_1}$) and remain strongly violated throughout the
+    holding window.}
+    \label{fig:horizon_inversion}
+\end{figure}
+
+\begin{table}[t]
+\caption{Violation excesses $\Delta S = S_{\max} - B$ across single-laboratory
+horizon soft-quantum count $N_1(T) = 2\ln(1/f)$ at shared-horizon spatial
+overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, corresponding to $L/R_H \approx
+0.14$ and $\mu = 1$). Whereas the one-friend Semi-Brukner violation decays
+exponentially as $\Delta S \approx f^2 = e^{-N_1} \to 0$, all two-friend
+functionals lock onto the protected singlet subspace ($F_- = e^{-0.02 N_1}$)
+and remain strongly violated past $N_1 = 16$ ($f = 3.4 \times 10^{-4}$).}
+\label{tab:inversion_sweep}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$N_1(T)$ & $f$ & $F_-$ &
+$\Delta S_{\mathrm{SB}}^{(1\mathrm{F})}$ &
+$\Delta S_{\mathrm{Bruk}}^{(2\mathrm{F})}$ &
+$\Delta S_{\mathrm{GLF}}^{\mathrm{Eq.9}}$ &
+$\Delta S_{\mathrm{GLF}}^{\mathrm{sing}}$ \\
+\colrule
+$0.0$  & $1.00000$ & $1.00000$ & $+0.8284$ & $+0.8284$ & $+1.3449$ & $+1.3449$ \\
+$0.5$  & $0.77880$ & $0.99005$ & $+0.5350$ & $+0.6538$ & $+0.7104$ & $+0.6197$ \\
+$1.0$  & $0.60653$ & $0.98020$ & $+0.3391$ & $+0.5668$ & $+0.5379$ & $+0.6028$ \\
+$2.0$  & $0.36788$ & $0.96079$ & $+0.1310$ & $+0.4957$ & $+0.4163$ & $+0.5810$ \\
+$4.0$  & $0.13534$ & $0.92312$ & $+0.0182$ & $+0.4461$ & $+0.3319$ & $+0.5438$ \\
+$8.0$  & $0.01832$ & $0.85214$ & $+0.0003$ & $+0.3921$ & $+0.2424$ & $+0.4769$ \\
+$16.0$ & $0.00034$ & $0.72615$ & $+0.0000$ & $+0.3055$ & $+0.1187$ & $+0.3653$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Figure~\ref{fig:horizon_inversion} and Table~\ref{tab:inversion_sweep}
+illustrate the resulting inversion across holding depth $N_1(T)$ at
+$\gamma = 0.98$: by $N_1 = 8$ ($f = 0.0183$), the one-friend excess has dropped
+below $4 \times 10^{-4}$, whereas two-friend Brukner retains $+0.3921$ and
+singlet-polarity Genuine LF retains $+0.4769$. All polynomial and
+Schur-complement certificates in Theorem~\ref{thm:collective_chsh} and
+Proposition~\ref{prop:hierarchy_inversion} are machine-checked in Lean~4
+(\texttt{HorizonSubradianceBounds.lean}).

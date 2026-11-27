@@ -1,0 +1,188 @@
+\section{Curved-Spacetime Regimes and Superconducting Hardware Realization}
+\label{sec:regimes_and_analog}
+
+\subsection{Gravitational vs.\ Electromagnetic Horizon Regimes}
+\label{sec:spacetime_regimes}
+
+Equations~\eqref{eq:N_em_anti}--\eqref{eq:N_gr_anti} apply identically to any
+stationary Killing horizon---including uniform Rindler acceleration ($R_H =
+c^2/a$), Schwarzschild black holes ($R_H \sim r_s$), and static de Sitter
+patches ($R_H = c/H$)---while inheriting the sharp quantitative contrast between
+electromagnetic and gravitational couplings noted in Ref.~\cite{baker2026a}.
+For purely gravitational mass-quadrupole records of mesoscopic or macroscopic
+scale, Planck-scale suppression ($G/\hbar$) renders even single-laboratory
+horizon decoherence times astronomically long unless $m$ approaches asteroid
+scales or hover distances approach the Planck regime (whereas objective
+gravitational-collapse models~\cite{diosi1989, penrose1996} depend only on the
+self-energy of the mass difference and are \emph{not} shielded by $R_H \to
+\infty$, though two nearby opposite displacements at $L \sim s$ partially alter
+the cross-gravitational self-energy). By contrast, for mesoscopic charge-dipole
+superpositions ($q \sim 10^3 e$, $s \sim 1\,\mu\mathrm{m}$) near rapid
+acceleration or small-radius horizons, $N_{\mathrm{EM},1}(T)$ reaches order
+unity far earlier while multipole cancellation extends the two-friend coherence
+lifetime from $\tau_{1\mathrm{F}} \sim \varepsilon_0 \hbar R_H^3 / (q^2 s^2)$
+to $\tau_{2\mathrm{F}}^{\mathrm{anti}} \sim \tau_{1\mathrm{F}} (R_H/L)^2$.
+
+\subsection{Superconducting Waveguide and Bus-Resonator Analog}
+\label{sec:circuit_qed_analog}
+
+Testing subradiant hierarchy inversion experimentally does not require
+relativistic acceleration. By the DSW local equivalence theorem~\cite{danielson2025},
+horizon decoherence of stationary multipoles is locally isomorphic to coupling
+the laboratories' record operators $Z_A, Z_B$ linearly to a low-frequency
+bosonic bath. Consider two superconducting friend qubits $F_A, F_B$ subject to
+both intrinsic local pure dephasing at rate $\Gamma_{\mathrm{loc}}$ and
+collective pure dephasing at rate $\Gamma_{\mathrm{coll}}$ mediated by a shared
+microwave channel, governed by the Lindblad master equation
+\begin{align}
+    \frac{d\rho}{dt}
+    &= -i\bigl[J Z_A Z_B,\, \rho\bigr] \nonumber \\
+    &\quad + \sum_{j,k \in \{A, B\}} \frac{\Gamma_{jk}}{2}
+         \left(Z_j \rho Z_k - \frac{1}{2}\{Z_j Z_k, \rho\}\right),
+    \label{eq:lindblad_collective}
+\end{align}
+with $\Gamma_{AA} = \Gamma_{BB} = \Gamma_{\mathrm{coll}} +
+\Gamma_{\mathrm{loc}}$ and $\Gamma_{AB} = \Gamma_{BA} =
+\gamma_{\mathrm{wg}}\,\Gamma_{\mathrm{coll}}$. Integrating
+Eq.~\eqref{eq:lindblad_collective} over hold duration $T$ yields the \emph{exact}
+four-branch Gram channel~\eqref{eq:schur_channel} with $\phi_{\mathrm{int}} =
+J T$ and
+\begin{equation}
+    N_1(T) = 2(\Gamma_{\mathrm{coll}} + \Gamma_{\mathrm{loc}})T, \quad
+    \gamma = \frac{\gamma_{\mathrm{wg}}\,\Gamma_{\mathrm{coll}}}
+                  {\Gamma_{\mathrm{coll}} + \Gamma_{\mathrm{loc}}}.
+    \label{eq:cqed_mapping}
+\end{equation}
+
+Two standard circuit-QED architectures realize $\gamma \to 1$ with vanishing
+parasitic coupling $J = 0$:
+\begin{enumerate}
+    \item \textbf{1D transmission line at magic spacing:} Coupling $F_A$ and
+    $F_B$ longitudinally (via two-tone or parametric flux modulation at carrier
+    wavenumber $k_0 = 2\pi/\lambda_0$~\cite{lalumiere2013, didier2015}) at
+    waveguide separation $d$ gives $\gamma_{\mathrm{wg}} = \cos(k_0 d)$ and
+    Kramers--Kronig exchange rate $J = \frac{1}{2}\Gamma_{\mathrm{coll}}
+    \sin(k_0 d)$. Choosing integer wavelength spacing $k_0 d = 2\pi n$
+    ($d = n\lambda_0$, or half-wavelength spacing $d = n\lambda_0/2$ under
+    two-photon dispersive coupling where phase doubles to $2 k_0 d$)
+    simultaneously achieves maximal subradiant overlap $\gamma_{\mathrm{wg}} =
+    +1$ and $J = 0$ without spin echoes.
+    \item \textbf{Shared driven bus resonator:} Coupling $F_A$ and $F_B$ with
+    matched dispersive shifts $\chi_A = \chi_B = \chi$ to a shared lossy bus or
+    readout cavity driven strictly on resonance ($\Delta_c = 0$) imprints
+    coherent cavity pointer states $|\alpha_{c,d}\rangle$ proportional to
+    $(c + d)\chi$~\cite{gambetta2006, blais2021}. On-resonance driving sets the
+    photon-mediated $ZZ$ shift $J = 0$, while anti-aligned singlet branches
+    satisfy $c + d = 0$ and leave the cavity unexcited ($\gamma_{\mathrm{wg}} =
+    +1$). For $\Gamma_{\mathrm{coll}}/(2\pi) = 250\,\mathrm{kHz}$ against
+    typical transmon intrinsic dephasing $\Gamma_{\mathrm{loc}}/(2\pi) \approx
+    5\,\mathrm{kHz}$, Eq.~\eqref{eq:cqed_mapping} yields $\gamma \approx 0.980$.
+\end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig2_waveguide_phase_diagram.pdf}
+    \caption{Circuit-level hierarchy inversion on a Willow-class superconducting
+    processor ($r_{2q} = 0.33\%$, $\varepsilon = 0.77\%$~\cite{willowspec2024}).
+    (a) Readout-relaxed violation margins $S_{\max} - B_{\mathrm{rel}}$ versus
+    collective bath depth $N_1(T)$ at $\gamma = 0.98$: two-friend Brukner
+    overtakes one-friend Semi-Brukner at $N_1 \approx 0.071$, and beyond
+    $N_1^* \approx 2.14$ the one-friend violation is extinguished while both
+    two-friend Brukner and singlet-polarity Genuine LF remain violated.
+    (b) Phase diagram across $(N_1(T), 1 - \gamma)$ showing the broad subradiant
+    inversion window ($\gamma > \gamma_{\min}(N_1^*) \approx 0.588$) where
+    two-friend LF violations survive after single-friend tests fail.}
+    \label{fig:waveguide_phase}
+\end{figure*}
+
+\begin{table}[t]
+\caption{Predicted hardware crossover on a Willow-class superconducting
+processor (two-qubit CZ infidelity $r_{2q} = 0.33\%$, readout assignment error
+$\varepsilon = 0.77\%$~\cite{willowspec2024, baker2026a}) coupled to a shared
+dephasing bus or waveguide with $\gamma = 0.98$. Reported margins
+$S_{\max} - B_{\mathrm{rel}}$ are measured relative to the exact readout-relaxed
+LF bounds $B_{\mathrm{rel}} = 2 + 4\varepsilon = 2.0308$ (Semi-Brukner and
+Brukner) and $6 + 8\varepsilon = 6.0616$ (Genuine LF, singlet outcome
+polarity). At $N_1 = 0$, the one-friend test leads because two friends pay
+double the CNOT gate penalty; past $N_1 \approx 0.071$, the hierarchy inverts,
+and past $N_1^* \approx 2.14$ ($N_1 \ge 3$ shown) the one-friend violation is
+extinguished while both two-friend LF tests remain cleanly violated.}
+\label{tab:hardware_crossover}
+\begin{ruledtabular}
+\begin{tabular}{cccccc}
+$N_1(T)$ & $f$ & $F_-$ &
+1F SB &
+2F Brukner &
+2F GLF \\
+\colrule
+$0.00$  & $1.0000$ & $1.0000$ & $+0.6811$ & $+0.6633$ & $+0.9239$ \\
+$0.05$  & $0.9753$ & $0.9990$ & $+0.6480$ & $+0.6429$ & $+0.6788$ \\
+$0.20$  & $0.9048$ & $0.9960$ & $+0.5559$ & $+0.5858$ & $+0.2592$ \\
+$1.00$  & $0.6065$ & $0.9802$ & $+0.2143$ & $+0.4158$ & $+0.2083$ \\
+$3.00$  & $0.2231$ & $0.9418$ & $-0.0621$ & $+0.3196$ & $+0.1695$ \\
+$6.00$  & $0.0498$ & $0.8869$ & $-0.1066$ & $+0.2743$ & $+0.1196$ \\
+$12.00$ & $0.0025$ & $0.7866$ & $-0.1089$ & $+0.2073$ & $+0.0328$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Combining the circuit-level depolarizing gate and readout-relaxation model of
+Ref.~\cite{baker2026a} with Eq.~\eqref{eq:lindblad_collective} yields a striking
+experimental signature on current processors (Fig.~\ref{fig:waveguide_phase} and
+Table~\ref{tab:hardware_crossover}). At nominal Willow error rates
+($r_{2q} = 0.33\%$, $\varepsilon = 0.77\%$~\cite{willowspec2024}) and zero
+holding time ($N_1 = 0$), the one-friend Semi-Brukner margin ($+0.6811$)
+exceeds two-friend Brukner ($+0.6633$) because adding a second friend doubles
+the CNOT measurement-and-reversal noise. Sweeping the hold duration $T$ with the
+shared bus tone active ($\gamma = 0.98$) causes the two curves to cross at
+$N_1 \approx 0.071$ and extinguishes the one-friend violation altogether past
+$N_1^* \approx 2.14$, where two-friend Brukner remains violated whenever
+$\gamma > \gamma_{\min}(N_1^*) \approx 0.588$: by $N_1 = 3.0$ ($T \approx
+0.95\,\mu\mathrm{s}$ at $\Gamma_{\mathrm{coll}}/(2\pi) = 250\,\mathrm{kHz}$),
+one-friend Semi-Brukner drops below its readout-relaxed threshold ($-0.0621$),
+whereas two-friend Brukner ($+0.3196$) and singlet-polarity Genuine LF
+($+0.1695$) continue to violate their respective LF bounds all the way past
+$N_1 = 12$ ($f = 0.0025$). Even at the higher effective noise calibrated from a
+recent superconducting one-friend run ($r_{\mathrm{eff}} = 2.00\%$,
+$\varepsilon = 1.75\%$ on \texttt{ibm\_marrakesh}~\cite{laux2026, baker2026a}),
+two-friend Brukner overtakes one-friend Semi-Brukner at $N_1 \approx 0.449$
+and sustains a violation past the one-friend extinction point $N_1^* \approx
+0.923$ whenever $\gamma > \gamma_{\min}(N_1^*) \approx 0.814$.
+
+\subsection{Discussion and Open Problems}
+\label{sec:discussion}
+
+Our results show that observer-relative quantum foundations and Dicke
+subradiance intersect in an unexpectedly constructive way: while individual
+laboratories lose coherence to horizon or bath modes at rate $N_1(T)$, pairs of
+observers sharing an anti-aligned conservation symmetry screen their leading
+multipole wake and sustain Local Friendliness violations across long holding
+times. Three open problems follow naturally:
+\begin{enumerate}
+    \item \textbf{Exact analytic upper bound for Genuine LF across $(f, \gamma)$:}
+    Theorem~\ref{thm:collective_chsh} closes all CHSH-type two-friend
+    functionals via $2\mu\sqrt{1 + F_{\max}^2}$, whereas for the full
+    $15$-parameter Genuine LF facet only the collinear lower bound
+    $6 + F_-^2/(1 + F_-)$ and tight seesaw optima ($6.4300$ and $6.6188$ as
+    $f \to 0, F_- \to 1$) are currently established.
+    \item \textbf{$N$-friend multipole cancellation near horizons:} Four
+    suitably arranged laboratories in an alternating quadrupole configuration
+    ($+ - - +$) can cancel \emph{both} electric dipole and electric quadrupole
+    moments (or both mass quadrupole and mass octupole moments), pushing
+    multipartite LF survival~\cite{haddara2024} to $(L/R_H)^4$ suppression.
+    \item \textbf{Higher-dimensional coarse-grained friends ($d \ge 3$):}
+    Combining subradiant collective shielding ($\gamma \to 1$) with
+    coarse-grained friend registers of local dimension $d \ge
+    3$~\cite{baker2026a} may allow two-friend Genuine LF to approach its full
+    noiseless quantum maximum even in the infinite-hold limit $N_1 \to \infty$.
+\end{enumerate}
+
+\subsection*{Code and Data Availability}
+Open-source Python verification suites (\texttt{lf\_horizon\_subradiance.py}
+and \texttt{lf\_waveguide\_analog.py}) reproduce all CPTP Kraus decompositions,
+numerical seesaw bounds, and hardware crossover tables and figures reported
+here, and Lean~4 with \texttt{Mathlib}
+(\texttt{HorizonSubradianceBounds.lean} in \texttt{lean/SubradiantHorizonLF/})
+formally verifies the algebraic Cosine--Sine, Schur-complement, static-$ZZ$,
+and subradiant plateau theorems with zero \texttt{sorry} axioms at
+\url{https://github.com/dispunge/SubradiantHorizonLF}.

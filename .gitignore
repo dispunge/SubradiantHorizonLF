@@ -1,0 +1,97 @@
+# Python virtual environments and local interpreter state
+.venv/
+venv/
+env/
+ENV/
+.venv*/
+.python-version
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.pytype/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+
+# Python packaging/build output
+build/
+dist/
+*.egg-info/
+*.egg
+sdist/
+wheels/
+
+# Test, lint, and type-checker state
+.tox/
+.nox/
+coverage.xml
+*.cover
+*.py,cover
+
+# Jupyter state
+.ipynb_checkpoints/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# Numerical verification and figure outputs
+lf_horizon_subradiance.json
+lf_horizon_subradiance.pdf
+lf_horizon_subradiance.png
+lf_waveguide_analog.json
+lf_waveguide_analog.pdf
+lf_waveguide_analog.png
+fig1_horizon_inversion.pdf
+fig1_horizon_inversion.png
+fig2_waveguide_phase_diagram.pdf
+fig2_waveguide_phase_diagram.png
+manuscript/figures/*.pdf
+manuscript/figures/*.png
+manuscript/data/lf_*.json
+
+# Lean/Lake build artifacts
+lake-packages/
+**/.lake/
+
+# Editor and OS files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# LaTeX build artifacts and temporary files
+**/*.aux
+**/*.bbl
+**/*.bcf
+**/*.blg
+**/*.fdb_latexmk
+**/*.fls
+**/*.log
+**/*.out
+**/*Notes.bib
+**/*.run.xml
+**/*.synctex.gz
+**/*.toc
+manuscript/*.pdf
+manuscript/build/
