@@ -2,6 +2,9 @@ cff-version: 1.2.0
 message: "If you use or extend this verification suite, please cite it using the metadata below."
 title: "Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness"
 type: software
+doi: "10.5281/zenodo.24614334"
+version: "1.0.0"
+date-released: "2026-11-28"
 authors:
   - family-names: "Baker"
     given-names: "Kevin J."

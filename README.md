@@ -1,6 +1,7 @@
 # Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness
 **Exact Collective Dephasing Bounds, Multipole Shielding, and Circuit-QED Realization**
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24614334.svg)](https://doi.org/10.5281/zenodo.24614334)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](https://www.python.org/)
 [![Lean 4](https://img.shields.io/badge/Verified%20in-Lean%204-5A67D8.svg)](https://lean-lang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -10,7 +11,8 @@ Companion numerical simulation, waveguide noise-budget, and formal machine-check
 > **Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness**  
 > *Exact Collective Dephasing Bounds, Multipole Shielding, and Circuit-QED Realization*  
 > *(Follow-up companion to [`CovariantRecordHorizonsAAE`](https://github.com/dispunge/CovariantRecordHorizonsAAE) v1.1.1, [doi:10.5281/zenodo.24435914](https://doi.org/10.5281/zenodo.24435914))*  
-> **Author:** Kevin J. Baker ([ORCID: 0009-0002-4464-6391](https://orcid.org/0009-0002-4464-6391))
+> **Author:** Kevin J. Baker ([ORCID: 0009-0002-4464-6391](https://orcid.org/0009-0002-4464-6391))  
+> **Preprint:** [doi:10.5281/zenodo.24614334](https://doi.org/10.5281/zenodo.24614334)
 
 ---
 
