@@ -111,6 +111,27 @@ jobs:
           done
           (cd dist && sha256sum * > SHA256SUMS.txt)
 
+      - name: Dry-run Zenodo check (manual runs only)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
+        run: |
+          VERSION="${GITHUB_REF_NAME:-dryrun}"
+          EXTRA_ARGS=()
+          for extra in dist/lf_*.json dist/fig*.pdf; do
+            if [ -s "$extra" ]; then
+              EXTRA_ARGS+=(--extra-file "$extra")
+            fi
+          done
+          python3 scripts/publish_zenodo.py \
+            --dry-run \
+            --create-new \
+            --record-id "${{ vars.ZENODO_RECORD_ID }}" \
+            --version "$VERSION" \
+            --pdf "dist/SubradiantHorizonLF-${VERSION}.pdf" \
+            --source-zip "dist/SubradiantHorizonLF-${VERSION}.zip" \
+            "${EXTRA_ARGS[@]}"
+
       - name: Upload dry-run preview artifact (manual runs only)
         if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -126,10 +147,14 @@ jobs:
           files: dist/*
 
       - name: Publish compiled PDF and source archive to Zenodo (tag pushes)
-        if: startsWith(github.ref, 'refs/tags/v') && vars.ZENODO_RECORD_ID != ''
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
         run: |
+          if [ -z "${ZENODO_TOKEN:-}" ]; then
+            echo "ERROR: ZENODO_TOKEN secret is not set on this repository!" >&2
+            exit 1
+          fi
           EXTRA_ARGS=()
           for extra in dist/lf_*.json dist/fig*.pdf; do
             if [ -s "$extra" ]; then
@@ -137,6 +162,7 @@ jobs:
             fi
           done
           python3 scripts/publish_zenodo.py \
+            --create-new \
             --record-id "${{ vars.ZENODO_RECORD_ID }}" \
             --version "${{ github.ref_name }}" \
             --pdf "dist/SubradiantHorizonLF-${{ github.ref_name }}.pdf" \

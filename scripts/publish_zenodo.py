@@ -30,6 +30,16 @@ DEFAULT_DESCRIPTION = (
     "machine-checked formal proofs (HorizonSubradianceBounds.lean) for "
     '"Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness".'
 )
+DEFAULT_KEYWORDS = [
+    "quantum foundations",
+    "Wigner's friend",
+    "Local Friendliness",
+    "Killing horizons",
+    "Dicke subradiance",
+    "waveguide QED",
+    "Lean 4",
+]
+COMPANION_CONCEPT_DOI = "10.5281/zenodo.24435914"
 
 
 def api_request(
@@ -114,9 +124,56 @@ def get_or_create_newversion_draft(
         raise
 
 
+def create_initial_draft(token: str, repo_url: str, title: str, description: str) -> dict:
+    """Create a brand-new Zenodo deposition when no seed/concept record exists yet."""
+    seed_meta = {
+        "metadata": {
+            "upload_type": "publication",
+            "publication_type": "preprint",
+            "title": title,
+            "creators": [
+                {
+                    "name": "Baker, Kevin J.",
+                    "orcid": "0009-0002-4464-6391",
+                }
+            ],
+            "description": description,
+            "access_right": "open",
+            "license": "cc-by-4.0",
+            "keywords": DEFAULT_KEYWORDS,
+            "notes": "Companion Python verification scripts and Lean 4 formal proofs are MIT-licensed at "
+            + repo_url,
+            "related_identifiers": [
+                {
+                    "identifier": COMPANION_CONCEPT_DOI,
+                    "relation": "continues",
+                    "scheme": "doi",
+                }
+            ],
+        }
+    }
+    created = api_request(
+        "POST",
+        f"{API_BASE}/deposit/depositions",
+        token=token,
+        json_body=seed_meta,
+    )
+    assert isinstance(created, dict)
+    return created
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--record-id", required=True, help="Seed or Concept Zenodo Record ID")
+    parser.add_argument(
+        "--record-id",
+        default="",
+        help="Seed or Concept Zenodo Record ID (if omitted with --create-new, creates initial record)",
+    )
+    parser.add_argument(
+        "--create-new",
+        action="store_true",
+        help="Allow creating a brand-new Zenodo record when --record-id is empty",
+    )
     parser.add_argument("--version", required=True, help="Release tag (e.g. v1.0.0)")
     parser.add_argument("--pdf", required=True, type=pathlib.Path, help="Compiled manuscript PDF")
     parser.add_argument("--source-zip", required=True, type=pathlib.Path, help="Clean git archive zip")
@@ -132,21 +189,32 @@ def main() -> int:
             raise FileNotFoundError(f"Missing or empty release artifact: {required_path}")
 
     token = os.environ.get("ZENODO_TOKEN", "").strip()
-    latest_id, concept_id = resolve_latest_record_id(args.record_id.strip(), token or None)
-    print(f"Resolved Zenodo seed {args.record_id} -> latest published ID {latest_id} (concept {concept_id})")
+    rec_id_arg = args.record_id.strip()
+
+    if rec_id_arg:
+        latest_id, concept_id = resolve_latest_record_id(rec_id_arg, token or None)
+        print(f"Resolved Zenodo seed {rec_id_arg} -> latest published ID {latest_id} (concept {concept_id})")
+    elif args.create_new:
+        latest_id, concept_id = "", ""
+        print("No --record-id provided; --create-new enabled for initial v1.0.0 Zenodo record creation.")
+    else:
+        raise ValueError("Either --record-id must be provided or --create-new must be set.")
 
     if args.dry_run:
         if token:
             api_request("GET", f"{API_BASE}/deposit/depositions?size=1", token=token)
             print("Dry-run OK: ZENODO_TOKEN authenticated and local PDF/ZIP artifacts verified.")
         else:
-            print("Dry-run OK: Local PDF/ZIP artifacts & public Zenodo record verified (ZENODO_TOKEN not set).")
+            print("Dry-run OK: Local PDF/ZIP artifacts verified (ZENODO_TOKEN not set).")
         return 0
 
     if not token:
         raise RuntimeError("ZENODO_TOKEN environment variable is required to publish to Zenodo.")
 
-    draft = get_or_create_newversion_draft(latest_id, concept_id, token)
+    if latest_id:
+        draft = get_or_create_newversion_draft(latest_id, concept_id, token)
+    else:
+        draft = create_initial_draft(token, args.repo_url, args.title, args.description)
     draft_id = draft["id"]
     print(f"Preparing Zenodo draft {draft_id}...")
 
@@ -229,11 +297,17 @@ def main() -> int:
         token=token,
     )
     assert isinstance(published, dict)
+    pub_id = published.get("id")
+    concept_recid = published.get("conceptrecid", "")
+    concept_doi = published.get("conceptdoi", "")
     doi = published.get("doi") or published.get("metadata", {}).get("prereserve_doi", {}).get("doi")
     record_url = published.get("links", {}).get(
-        "record_html", f"https://zenodo.org/records/{published['id']}"
+        "record_html", f"https://zenodo.org/records/{pub_id}"
     )
-    print(f"Successfully published Zenodo version {clean_ver}: DOI={doi} URL={record_url}")
+    print(
+        f"Successfully published Zenodo version {clean_ver}: "
+        f"RecordID={pub_id} ConceptID={concept_recid} ConceptDOI={concept_doi} VersionDOI={doi} URL={record_url}"
+    )
 
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
@@ -241,7 +315,10 @@ def main() -> int:
             sf.write(
                 f"### Zenodo Release Published\n"
                 f"- **Version:** `{args.version}`\n"
+                f"- **Concept DOI (use in README / citations):** `{concept_doi}`\n"
                 f"- **Version DOI:** `{doi}`\n"
+                f"- **Concept Record ID (set as `ZENODO_RECORD_ID` repo variable):** `{concept_recid}`\n"
+                f"- **Version Record ID:** `{pub_id}`\n"
                 f"- **Zenodo Record:** {record_url}\n"
             )
     return 0
