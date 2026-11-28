@@ -232,12 +232,20 @@ def main() -> int:
     assert isinstance(draft, dict)
     bucket_url = draft["links"]["bucket"]
 
+    pdf_remote_name = "SubradiantHorizonLF.pdf"
+    # Use `_v...` (`_` ASCII 95 > `.` ASCII 46) so `SubradiantHorizonLF.pdf` sorts
+    # strictly ahead of the source archive as well as `supp_*` (`b` < `p`).
+    zip_remote_name = args.source_zip.name.replace("SubradiantHorizonLF-", "SubradiantHorizonLF_", 1)
     uploads: list[tuple[str, pathlib.Path]] = [
-        ("SubradiantHorizonLF.pdf", args.pdf),
-        (args.source_zip.name, args.source_zip),
+        (pdf_remote_name, args.pdf),
+        (zip_remote_name, args.source_zip),
     ]
     for extra in args.extra_file:
-        uploads.append((extra.name, extra))
+        # Prefix standalone supplementary assets with `supp_` so that even under
+        # Zenodo's case-insensitive alphabetical file sort (`sub...` < `sup...`),
+        # `SubradiantHorizonLF.pdf` always appears first above supplementary charts/JSON.
+        extra_name = extra.name if extra.name.startswith("supp_") else f"supp_{extra.name}"
+        uploads.append((extra_name, extra))
 
     for remote_name, local_path in uploads:
         raw = local_path.read_bytes()
@@ -290,6 +298,22 @@ def main() -> int:
         token=token,
         json_body={"metadata": meta},
     )
+
+    # Set `default_preview` explicitly via Zenodo's InvenioRDM draft API so the
+    # manuscript PDF is pinned as the top inline preview regardless of filename order.
+    try:
+        rdm_draft = api_request("GET", f"{API_BASE}/records/{draft_id}/draft", token=token)
+        if isinstance(rdm_draft, dict) and isinstance(rdm_draft.get("files"), dict):
+            rdm_draft["files"]["default_preview"] = pdf_remote_name
+            api_request(
+                "PUT",
+                f"{API_BASE}/records/{draft_id}/draft",
+                token=token,
+                json_body=rdm_draft,
+            )
+            print(f"Pinned Zenodo default_preview -> {pdf_remote_name}")
+    except RuntimeError as preview_err:
+        print(f"Note: RDM default_preview update skipped ({preview_err}); alphabetical prefix ensures PDF is first.")
 
     published = api_request(
         "POST",
