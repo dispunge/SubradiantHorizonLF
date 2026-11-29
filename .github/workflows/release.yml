@@ -39,6 +39,15 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Run standalone mathematical and physical checks
+        run: |
+          python checks/lf_rindler_overlap.py quick
+          python checks/lf_optical_geometry_check.py quick
+          python checks/lf_t1_check.py
+          python checks/lf_cut_exact_check.py
+          python checks/lf_printed_algebra_check.py
+          python checks/lf_subradiant_checks.py B C E F
+
       - name: Install TeX Live (REVTeX 4.2 & latexmk)
         run: |
           sudo apt-get update

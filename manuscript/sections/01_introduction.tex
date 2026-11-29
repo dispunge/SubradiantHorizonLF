@@ -92,14 +92,14 @@ $\mathcal{O}(e^{-N_1/2})$, whereas collapsing either friend's individual outcome
 $c$ or $d$ destroys an observable LF violation of up to $2\sqrt{2} - 2$
 (partner-shielded Semi-Brukner) or $1/2$ (symmetric two-friend Brukner). Within
 frameworks tying actuality to irreversible record
-stabilization~\cite{dibiagio2021, baker2026a}, the relational fact that two
-outcomes are opposite stabilizes in the exterior algebra $(R_H/L)^2/(2\kappa)$
-times faster than either outcome stabilizes individually---an operational
-realization of ``correlations without correlata''~\cite{mermin1998}. At the same
-time, this mechanism is a collective decoherence-free subspace: it governs
-\emph{which} records stabilize in the horizon algebra rather than why single
-outcomes occur, and relativistic no-signaling holds independently via
-microcausality. Because horizon decoherence is governed locally by the
+stabilization~\cite{dibiagio2021, baker2026a}, the relation that the two
+outcomes are opposite becomes \emph{latent}---insensitive to an inserted cut
+(Sec.~\ref{sec:cut})---$(R_H/L)^2/(2\kappa)$ times sooner than either outcome
+does individually, an operational realization of ``correlations without
+correlata''~\cite{mermin1998}. At the same time, this mechanism is a collective
+decoherence-free subspace: it governs \emph{which} record information reaches
+the horizon rather than why single outcomes occur, and relativistic
+no-signaling holds independently via microcausality. Because horizon decoherence is governed locally by the
 low-frequency field correlator~\cite{danielson2025, biggs2024}, the same
 four-branch channel can be emulated on current superconducting processors using
 a shared microwave resonator~\cite{riste2013, roch2014, laux2026}.
@@ -151,19 +151,19 @@ Concretely, we establish four results:
     \le 2 + F_-^2/(1 + F_-) + 2(f_A + f_B) + F_+$, locking onto $5/2 = 2.500$ as
     $f \to 0, F_- \to 1$ (Theorem~\ref{thm:exact_plateau}), while Genuine LF
     reaches $6.619$ ($6.430$ in fixed Eq.~9 orientation; Proposition~\ref{prop:hierarchy_inversion}).
-    Diamond-norm bounds (Proposition~\ref{prop:cut}) certify that collective
-    parity/sum cuts incur $\mathcal{O}(f)$ error while single-outcome cuts fail
-    by $\ge F_{\max}$.
+    Diamond-norm formulas (Proposition~\ref{prop:cut}) certify that collective
+    parity/sum cuts incur $\mathcal{O}(f)$ error while single-outcome cuts
+    incur $F_{\max}$.
 
     \item \textbf{Circuit-QED Realizations and Machine-Checked Proofs
     (Sec.~\ref{sec:regimes_and_analog}):} We analyze a shared on-resonance
-    driven bus resonator ($\chi \ll \kappa_c$), a parametrically modulated 1D
-    waveguide at magic spacing $d = n\lambda_0$, $T_1$ amplitude-damping
-    tolerances ($\Gamma_{\mathrm{coll}} T_1 \gg 1$), and a zero-overhead
-    correlated virtual-$Z$ unitary emulation benchmark. Core scalar inequalities
-    are formally verified in Lean~4 (\texttt{HorizonSubradianceBounds.lean} and
-    \texttt{ExactPlateau.lean} with \texttt{Mathlib}, zero \texttt{sorry}
+    driven bus resonator ($\chi \ll \kappa_c$), a proposed parametrically
+    modulated 1D waveguide at magic spacing $d = n\lambda_0$, $T_1$
+    amplitude-damping tolerances ($\Gamma_{\mathrm{coll}} T_1 \gg 1$), and a
+    zero-overhead correlated virtual-$Z$ unitary emulation benchmark. Core scalar inequalities
+    are formally verified in Lean~4 (\path{HorizonSubradianceBounds.lean} and
+    \path{ExactPlateau.lean} with \texttt{Mathlib}, zero \texttt{sorry}
     axioms) and cross-checked by open-source Python/SymPy suites
-    (\texttt{lf\_horizon\_subradiance.py}, \texttt{lf\_waveguide\_analog.py},
-    \texttt{checks/}).
+    (\path{lf_horizon_subradiance.py}, \path{lf_waveguide_analog.py},
+    \path{checks/}).
 \end{enumerate}

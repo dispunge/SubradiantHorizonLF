@@ -337,7 +337,7 @@ with $L \equiv \ell$) expand $1 - \gamma$ in $(\ell/R_H)^2$ along unit record
 axis $\hat{e}$.}
 \label{tab:kappa}
 \begin{ruledtabular}
-\begin{tabular}{lccccc}
+\begin{tabular}{lccc@{\hspace{10pt}}cc}
  & \multicolumn{3}{c}{Transverse ($\vec{L}\perp\vec{a}$)}
  & \multicolumn{2}{c}{Longitudinal ($\vec{\ell}\parallel\vec{a}$)} \\
 \cline{2-4}\cline{5-6}
@@ -364,35 +364,41 @@ define the integrated phase operators $\Theta_j \equiv \hbar^{-1}\!\int_0^T
 \begin{lemma}[Tagged Record Operators]
 \label{lem:tags}
 In the interaction picture over $[0, T]$, the friend record projections are
-constants of motion, $Z_j(T) = Z_j$, whereas the record-lowering operators
+constants of motion, $Z_j(T) = Z_j$, whereas for time-symmetric switching
+($[\Theta_A, \Theta_B] = 0$) the record-lowering operators
 $\sigma_j^- = |-\rangle\langle +|_j$ acquire local field tags
 \begin{align}
-    \sigma_A^-(T) &= e^{i\phi_{\mathrm{int}} Z_B}\,\sigma_A^- \otimes W_A,
+    \sigma_A^-(T) &= e^{-2 i\phi_{\mathrm{int}} Z_B}\,\sigma_A^- \otimes W_A,
     \nonumber \\
-    \sigma_B^-(T) &= e^{i\phi_{\mathrm{int}} Z_A}\,\sigma_B^- \otimes W_B,
+    \sigma_B^-(T) &= e^{-2 i\phi_{\mathrm{int}} Z_A}\,\sigma_B^- \otimes W_B,
     \label{eq:heisenberg_tags}
 \end{align}
-where $\phi_{\mathrm{int}}$ collects the c-number Magnus commutator and static
-interaction phases. In any quasi-free stationary field state $\omega$,
-single-laboratory coherence decays as $f_j = |\omega(W_j)| =
-e^{-\omega(\Theta_j^2)/2}$ ($N_j = \omega(\Theta_j^2)$), while the anti-aligned
-two-record flip operator $\sigma_A^- \sigma_B^+$ evolves with the differential
-tag $\sigma_A^-(T)\sigma_B^+(T) = \sigma_A^- \sigma_B^+ \otimes W_A W_B^\dagger$
-(up to the trivial c-number Baker--Campbell--Hausdorff phase
-$e^{-\frac{1}{2}[\Theta_A, \Theta_B]} = 1$ for time-symmetric switching), whose
-expectation magnitude is $F_- = |\omega(W_A W_B^\dagger)| =
+where $\phi_{\mathrm{int}}$ is the static $ZZ$ phase (a non-zero c-number
+commutator $[\Theta_A, \Theta_B]$ multiplies Eq.~\eqref{eq:heisenberg_tags} by
+$e^{\mp \frac{1}{4}[\Theta_A, \Theta_B] Z_{B,A}}$ and
+$\sigma_A^-(T)\sigma_B^+(T)$ by $e^{-\frac{1}{2}[\Theta_A, \Theta_B]}$). In any
+quasi-free stationary field state $\omega$, single-laboratory coherence decays
+as $f_j = |\omega(W_j)| = e^{-\omega(\Theta_j^2)/2}$ ($N_j =
+\omega(\Theta_j^2)$), while the anti-aligned two-record flip operator
+$\sigma_A^- \sigma_B^+$ evolves with the differential tag
+$\sigma_A^-(T)\sigma_B^+(T) = \sigma_A^- \sigma_B^+ \otimes W_A W_B^\dagger$,
+whose expectation magnitude is $F_- = |\omega(W_A W_B^\dagger)| =
 \exp[-\frac{1}{2}\omega((\Theta_A - \Theta_B)^2)]$.
 \end{lemma}
 
 \begin{proof}
 Because $[Z_j, H_{\mathrm{int}}(t)] = 0$, $Z_j(T) = Z_j$. Since $[\Phi_j(t),
 \Phi_k(t')]$ is a c-number in linear Bosonic field theory, the Magnus expansion
-truncates at second order to $U(T) = e^{-i\phi_{\mathrm{int}} Z_A Z_B}
-\exp[-\frac{i}{2}(Z_A \Theta_A + Z_B \Theta_B)]$ up to a global scalar phase.
-Using $e^{+\frac{i}{2}\Theta_j Z_j}\sigma_j^- e^{-\frac{i}{2}\Theta_j Z_j} =
-\sigma_j^- e^{-i\Theta_j}$ and $Z_A \sigma_A^- = -\sigma_A^-$ yields
-Eq.~\eqref{eq:heisenberg_tags}; on $\sigma_A^- \sigma_B^+$, the $Z_A, Z_B$
-phases cancel and the quasi-free Weyl expectation gives $F_-$.
+truncates at second order; for $[\Theta_A, \Theta_B] = 0$, $U(T) =
+e^{-i\phi_{\mathrm{int}} Z_A Z_B} \exp[-\frac{i}{2}(Z_A \Theta_A +
+Z_B \Theta_B)]$ up to a global scalar phase. Using
+$e^{+\frac{i}{2}\Theta_j Z_j}\sigma_j^- e^{-\frac{i}{2}\Theta_j Z_j} =
+\sigma_j^- e^{-i\Theta_j}$ and $e^{i\phi_{\mathrm{int}} Z_A Z_B}\sigma_A^-
+e^{-i\phi_{\mathrm{int}} Z_A Z_B} = e^{-2i\phi_{\mathrm{int}} Z_B}\sigma_A^-$
+(since $Z_A\sigma_A^- = -\sigma_A^-$ and $\sigma_A^- Z_A = +\sigma_A^-$) yields
+Eq.~\eqref{eq:heisenberg_tags}; on $\sigma_A^- \sigma_B^+$, the $e^{-2i\phi_{\mathrm{int}} Z_B}$
+and $e^{+2i\phi_{\mathrm{int}} Z_A}$ phases cancel on $\mathrm{span}\{|+,-\rangle,
+|-,+\rangle\}$ and the quasi-free Weyl expectation gives $F_-$.
 \end{proof}
 
 Lemma~\ref{lem:tags} makes common-mode rejection explicit: long-wavelength

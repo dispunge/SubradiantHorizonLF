@@ -59,19 +59,21 @@ angular separation $\psi$, with
 \end{equation}
 \end{proposition}
 
-\begin{proof}[Proof sketch and symbolic/numerical verification]
-Conformal covariance maps the correlators onto the $\mathbb{H}^3$-isometric
-thermal state on $\mathbb{R}\times\mathbb{H}^3$, with local conformal scale
-factors canceling in the normalized ratio $\gamma$. Rotational $O(2)$ symmetry
-around the connecting geodesic leaves one, two, and three radial functions of
-$d$ for spin-$0$, vector, and symmetric traceless rank-$2$ probes, which are
-fixed in closed form from the longitudinal KMS integrals of
-\texttt{checks/lf\_rindler\_overlap.py} (plus one transverse family for $c_1$).
-In \texttt{checks/lf\_optical\_geometry\_check.py}, computer algebra verifies
-exact zero symbolic residual across all remaining transverse dipole and
-quadrupole families, while direct $30$-digit quadrature confirms
-Eq.~\eqref{eq:optical_gamma} across oblique positions with non-parallel axes in
-Rindler ($< 10^{-15}$) and across the de Sitter static patch ($< 10^{-17}$).
+\begin{proof}[Proof sketch and verification]
+For the conformally invariant scalar and Maxwell fields, conformal covariance
+maps the correlators onto the $\mathbb{H}^3$-isometric thermal state on
+$\mathbb{R}\times\mathbb{H}^3$, with local conformal scale factors canceling in
+the normalized ratio $\gamma$; for linearized gravity the same dependence on $d$
+is verified by the symbolic and numerical checks cited below. Rotational $O(2)$
+symmetry around the connecting geodesic leaves one, two, and three radial
+functions of $d$ for spin-$0$, vector, and symmetric traceless rank-$2$ probes.
+These are fixed in closed form from the longitudinal KMS integrals, plus one
+transverse family for $c_1$ (\path{checks/lf_rindler_overlap.py}). Computer
+algebra then verifies exact zero symbolic residual across all remaining
+transverse dipole and quadrupole families, while direct $30$-digit quadrature
+confirms Eq.~\eqref{eq:optical_gamma} across oblique positions with non-parallel
+axes in Rindler ($< 10^{-15}$) and across the de Sitter static patch
+($< 10^{-17}$); see \path{checks/lf_optical_geometry_check.py}.
 \end{proof}
 
 All six functions in Eq.~\eqref{eq:optical_functions} are strictly positive for

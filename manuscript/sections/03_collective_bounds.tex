@@ -178,14 +178,14 @@ $\tan\varphi = F_-$.
 \end{proof}
 
 Setting $\gamma = 0$ in Eq.~\eqref{eq:F_pm_def} gives $F_+ = F_- = f_A f_B$,
-recovering Proposition~2 ($S \le \max\{2,\, 2\mu\sqrt{1 + f_A^2 f_B^2}\}$) of
-Ref.~\cite{baker2026a} as a special case, while setting $N_B = 0$ ($f_B = 1$)
+recovering Proposition~2 ($S \le 2\mu\sqrt{1 + f_A^2 f_B^2}$ for traceless
+observables) of Ref.~\cite{baker2026a} as a special case, while setting $N_B = 0$ ($f_B = 1$)
 gives $F_+ = F_- = f_A$, recovering the exact one-friend bound
 $S_{\mathrm{SB}}^{(1\mathrm{F})} = 2\mu\sqrt{1 + f_A^2}$ (for $S > 2$)
 independently of $\gamma$. Numerical optimization across random Stinespring
 environments of dimensions $2, 3, 4$ and coherent states with non-vanishing
 symplectic cross-phase $\mathrm{Im}\langle\Delta_A, \Delta_B\rangle \neq 0$
-(\texttt{checks/lf\_subradiant\_checks.py}, discrepancy $< 2 \times 10^{-14}$)
+(\path{checks/lf_subradiant_checks.py}, discrepancy $< 2 \times 10^{-14}$)
 indicates that parity symmetry is not required for the two-flip ceiling:
 
 \begin{conjecture}[General Four-Branch Gram Ceiling]
@@ -311,43 +311,7 @@ F_+ \Delta_+$ gives $\Delta_A = -a_\perp(1 - y) X_A \otimes Z_B$
 \otimes X_B$ ($\|\Delta_B\| = (1 - x)|b_\perp| \le 2$), and
 $\|\Delta_+\| = |a_\perp b_\perp| \le 1$, proving
 Eq.~\eqref{eq:brukner_two_sided} (scalar core verified in
-\texttt{ExactPlateau.lean}).
-\end{proof}
-
-\begin{proposition}[Genuine LF Subradiant Bounds and Orientation Symmetry]
-\label{prop:hierarchy_inversion}
-For symmetric laboratories ($f_A = f_B = f$, $\mu = 1$) with $F_- =
-f^{2(1-\gamma)} \in (0, 1]$, relabeling Bob's outcomes $B_y \mapsto -B_y$ maps
-Bong~\emph{et al.}'s standard Eq.~9 Genuine LF inequality to its
-singlet-oriented representative within the same LF facet symmetry class, on
-which the collinear singlet strategy at $\cos\theta = 1/(1 + F_-)$ achieves
-\begin{equation}
-    S_{\mathrm{GLF}}(f, \gamma)
-    \;\equiv\; \max\bigl(S_{\mathrm{GLF}}^{\mathrm{Eq.9}},\,
-                         S_{\mathrm{GLF}}^{\mathrm{sing}}\bigr)
-    \;\ge\; 6 + \frac{F_-^2}{1 + F_-} \;>\; 6.
-    \label{eq:glf_subradiant}
-\end{equation}
-In the asymptotic subradiant limit ($f \to 0, F_- \to 1$), where
-$S_{\mathrm{SB}}^{(1\mathrm{F})} \to 2$, $S_{\mathrm{SB}}^{(2\mathrm{F})} \to
-2\sqrt{2}$ (Corollary~\ref{cor:sb_inversion}), and $S_{\mathrm{Bruk}} \to 5/2 =
-2.500$ (Theorem~\ref{thm:exact_plateau}), non-collinear two-qubit strategies on
-$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ reach $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}
-\to 6.4300$ and $S_{\mathrm{GLF}}^{\mathrm{sing}} \to 6.6188$ (exceeding the
-collinear value $13/2 = 6.500$).
-\end{proposition}
-
-\begin{proof}
-Evaluating the singlet-oriented Genuine LF functional on $|\Psi^+\rangle$
-with $A_1 = Z_A$, $A_2 = -Z_A$, $A_3 = \sin\theta\,X_A + \cos\theta\,Z_A$ and
-$B_1 = Z_B$, $B_2 = -Z_B$, $B_3 = \sin\theta\,X_B + \cos\theta\,Z_B$ yields
-vanishing single-body marginals, $+5$ from the four $\{1, 2\} \times \{1, 2\}$
-correlators, and $+2\cos\theta - \cos^2\theta + F_-\sin^2\theta$ from the
-$(2,3), (3,2), (3,3)$ terms, giving $5 + 2\cos\theta - \cos^2\theta +
-F_-\sin^2\theta = 6 + F_-^2/(1 + F_-)$ at $\cos\theta = 1/(1 + F_-)$
-(\texttt{HorizonSubradianceBounds.lean}). At $f = 0, F_- = 1$, multi-start BFGS
-and seesaw optimization on $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ yield
-$6.430045$ (Eq.~9 orientation) and $6.618803$ (singlet orientation).
+\path{ExactPlateau.lean}).
 \end{proof}
 
 \begin{figure}[t]
@@ -368,13 +332,14 @@ $6.430045$ (Eq.~9 orientation) and $6.618803$ (singlet orientation).
 \caption{Violation excesses $\Delta S = S_{\max} - B$ across single-laboratory
 horizon soft-quantum count $N_1(T) = 2\ln(1/f)$ at shared-horizon spatial
 overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, corresponding to $L/R_H =
-\sqrt{0.02/\kappa} \in [0.10, 0.26]$ across the orientations of
-Table~\ref{tab:kappa}, with $\mu = 1$). One-friend Semi-Brukner decays as
-$\Delta S \approx f^2 = e^{-N_1} \to 0$, whereas partner-shielded two-friend
-Semi-Brukner ($\Delta S_{\mathrm{SB}}^{(2\mathrm{F})} = 2\sqrt{1 + F_-^2} - 2$),
-two-friend Brukner, and Genuine LF ($\Delta S_{\mathrm{GLF}} = \max(\Delta
-S_{\mathrm{GLF}}^{\mathrm{Eq.9}}, \Delta S_{\mathrm{GLF}}^{\mathrm{sing}})$,
-with both fixed orientations listed) remain strongly violated past $N_1 = 16$.}
+\sqrt{0.02/\kappa} \in [0.10, 0.26]$ across the dipole and quadrupole
+orientations of Table~\ref{tab:kappa}, with $\mu = 1$). One-friend Semi-Brukner
+decays as $\Delta S \approx f^2 = e^{-N_1} \to 0$, whereas partner-shielded
+two-friend Semi-Brukner ($\Delta S_{\mathrm{SB}}^{(2\mathrm{F})} = 2\sqrt{1 +
+F_-^2} - 2$), two-friend Brukner, and Genuine LF ($\Delta S_{\mathrm{GLF}} =
+\max(\Delta S_{\mathrm{GLF}}^{\mathrm{Eq.9}}, \Delta
+S_{\mathrm{GLF}}^{\mathrm{sing}})$, with both fixed orientations listed) remain
+strongly violated past $N_1 = 16$.}
 \label{tab:inversion_sweep}
 \begin{ruledtabular}
 \begin{tabular}{ccccccccc}
@@ -396,6 +361,53 @@ $16.0$ & $0.00034$ & $0.72615$ & $+0.0000$ & $+0.4717$ & $+0.3055$ & $+0.3653$ &
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
+
+\begin{proposition}[Genuine LF Subradiant Bounds and Orientation Symmetry]
+\label{prop:hierarchy_inversion}
+For symmetric laboratories ($f_A = f_B = f$, $\mu = 1$) with $F_- =
+f^{2(1-\gamma)} \in (0, 1]$, relabeling Bob's outcomes $B_y \mapsto -B_y$ maps
+Bong~\emph{et al.}'s standard Eq.~9 Genuine LF inequality to its
+singlet-oriented representative within the same LF facet symmetry class, on
+which the collinear singlet strategy at $\cos\theta = 1/(1 + F_-)$ achieves
+\begin{equation}
+    S_{\mathrm{GLF}}(f, \gamma)
+    \;\equiv\; \max\bigl(S_{\mathrm{GLF}}^{\mathrm{Eq.9}},\,
+                         S_{\mathrm{GLF}}^{\mathrm{sing}}\bigr)
+    \;\ge\; 6 + \frac{F_-^2}{1 + F_-} \;>\; 6.
+    \label{eq:glf_subradiant}
+\end{equation}
+In the asymptotic subradiant limit ($f \to 0, F_- \to 1$), where
+$S_{\mathrm{SB}}^{(1\mathrm{F})} \to 2$, $S_{\mathrm{SB}}^{(2\mathrm{F})} \to
+2\sqrt{2}$ (Corollary~\ref{cor:sb_inversion}), and $S_{\mathrm{Bruk}} \to 5/2 =
+2.500$ (Theorem~\ref{thm:exact_plateau}), non-collinear two-qubit strategies on
+$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ reach $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}
+\to 6.4300$ (the largest root of $2 s^5 - 12 s^4 + 12 s^3 + 31 s^2 - 60 s - 93
+= 0$, $s \approx 6.4300449$) and $S_{\mathrm{GLF}}^{\mathrm{sing}} \to 6.6188$
+(an algebraic number of degree~$18$, $s \approx 6.6188031$, exceeding the
+collinear value $13/2 = 6.500$).
+\end{proposition}
+
+\begin{proof}
+Evaluating the singlet-oriented Genuine LF functional on $|\Psi^+\rangle$
+with $A_1 = Z_A$, $A_2 = -Z_A$, $A_3 = \sin\theta\,X_A + \cos\theta\,Z_A$ and
+$B_1 = Z_B$, $B_2 = -Z_B$, $B_3 = \sin\theta\,X_B + \cos\theta\,Z_B$ yields
+vanishing single-body marginals, $+5$ from the four $\{1, 2\} \times \{1, 2\}$
+correlators, and $+2\cos\theta - \cos^2\theta + F_-\sin^2\theta$ from the
+$(2,3), (3,2), (3,3)$ terms, giving $5 + 2\cos\theta - \cos^2\theta +
+F_-\sin^2\theta = 6 + F_-^2/(1 + F_-)$ at $\cos\theta = 1/(1 + F_-)$
+(\path{HorizonSubradianceBounds.lean}). At $f = 0, F_- = 1$, for the Eq.~9
+functional, $|\Psi^+\rangle$ with $A_k = \sin\alpha_k X_A + \cos\alpha_k Z_A$
+and $B_k = \sin\beta_k X_B + \cos\beta_k Z_B$ at $(\alpha_2, \alpha_3, \beta_2,
+\beta_3) = (2\pi - 2\varphi,\, \pi - 3\varphi,\, 2\varphi,\, \pi + 3\varphi)$
+gives $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}(\varphi) = 1 + 3\cos 2\varphi +
+4\cos 3\varphi - 2\cos 6\varphi$, maximized at $\cos\varphi =
+\tfrac{1}{4}\sqrt{7 + \sqrt{17}}$ where the resultant gives the quintic above
+($6.4300449$); for the singlet functional, taking $|\psi\rangle = \cos\chi|+,-\rangle
++ \sin\chi|-,+\rangle$ with $\alpha_2 = -\beta_2$, $\alpha_3 = -\beta_3$ reduces
+stationarity to a polynomial system whose resultant has degree~$18$ and largest
+real root $6.6188031$, both matched by unconstrained multi-start optimization
+over all Bloch directions (\path{checks/lf_printed_algebra_check.py}).
+\end{proof}
 
 Figure~\ref{fig:horizon_inversion} and Table~\ref{tab:inversion_sweep}
 illustrate both tiers across holding depth $N_1(T)$ at $\gamma = 0.98$: by
@@ -427,18 +439,28 @@ with $|G_{hh}| = 1$, let $\nu_R \equiv \max\{|G_{hh'}| : R(h) \neq R(h')\}$.
         \sum_{\{h, h'\}:\, R(h) \neq R(h')} |G_{hh'}|.
         \label{eq:cut_sandwich}
     \end{equation}
-    \item \emph{Collective sum $S = (c + d)/2$:} Because $S = 0$ on both
-    anti-aligned branches $(+1, -1)$ and $(-1, +1)$, $\mathcal{D}_S$ preserves
-    $F_-$ identically and satisfies
+    \item \emph{Parity $P = c d$ and collective sum $S = (c + d)/2$:} On the
+    channel~\eqref{eq:gram_matrix_explicit} with $f_A, f_B, F_+, F_- \ge 0$,
+    $\delta_P = \max(f_A, f_B)$ and
     \begin{equation}
-        \max(f_A, f_B, F_+) \;\le\; \delta_S \;\le\; 2(f_A + f_B) + F_+,
+        \max(f_A, f_B, F_+) \;\le\; \delta_S \;\le\; \max(f_A, f_B) + F_+,
         \label{eq:cut_collective}
     \end{equation}
-    independent of $F_-$. (For parity $P = c d$, $\max(f_A, f_B) \le \delta_P
-    \le 2(f_A + f_B)$.)
+    both independent of $F_-$, with exact value at $f_A = f_B = f$:
+    \begin{equation}
+        \delta_S =
+        \begin{cases}
+            \dfrac{4 f^2}{4 f - F_+}, & F_+ \le 2 f \text{ ($0$ if $f = F_+ = 0$)}, \\[6pt]
+            F_+, & F_+ > 2 f.
+        \end{cases}
+        \label{eq:cut_S_exact}
+    \end{equation}
     \item \emph{Individual friend outcomes:} Collapsing Charlie's or Debbie's
-    individual record incurs error $\delta_c \ge \max(f_A, F_-, F_+)$ and
-    $\delta_d \ge \max(f_B, F_-, F_+)$.
+    record incurs $\delta_c \ge \max(f_A, F_-, F_+)$ and $\delta_d \ge
+    \max(f_B, F_-, F_+)$, with equality $\delta_c = F_{\max}$ whenever
+    $2 f_A^2 \le F_{\max}(F_- + F_+)$ and $\delta_d = F_{\max}$ whenever
+    $2 f_B^2 \le F_{\max}(F_- + F_+)$ (in particular, across the entire
+    subradiant Gaussian region $N_1(1 - \gamma) \le \ln 2$ at $\gamma \ge 0$).
     \item \emph{LF witness of non-collapsibility:} If $\delta_c = 0$ or
     $\delta_d = 0$, every Local Friendliness inequality holds; conversely, any
     CHSH-type violation $S > 2$ under $\mathcal{E}$ certifies
@@ -447,24 +469,56 @@ with $|G_{hh}| = 1$, let $\nu_R \equiv \max\{|G_{hh'}| : R(h) \neq R(h')\}$.
 \end{proposition}
 
 \begin{proof}
-Write $(\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R)(\rho) = \sum_{\{h, h'\}:
-R(h) \neq R(h')} |G_{hh'}|\,\Phi_{\{h,h'\}}(\rho)$, where $\Phi_{\{h,h'\}}(\rho)
-= e^{i\arg G_{hh'}} \rho_{hh'} |h\rangle\langle h'| + e^{-i\arg G_{hh'}}
-\rho_{h'h} |h'\rangle\langle h|$. For any pair $(h, h')$ with $R(h) \neq R(h')$,
-testing $|\psi\rangle = \frac{1}{\sqrt{2}}(|h\rangle + |h'\rangle)$ gives
-$\|(\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R)(|\psi\rangle\langle\psi|)\|_1
-= |G_{hh'}|$, proving $\delta_R \ge \nu_R$. Conversely, by Cauchy--Schwarz on
-$(\Phi_{\{h,h'\}} \otimes \mathbb{I})(|\Psi\rangle\langle\Psi|)$ for any
-purified input $|\Psi\rangle = \sum_k c_k |k\rangle \otimes |\chi_k\rangle$, the
-two nonzero singular values equal $|c_h c_{h'}|$, so $\|\Phi_{\{h,h'\}}\|_\diamond
-= \max_{|c_h|^2 + |c_{h'}|^2 \le 1} 2|c_h c_{h'}| = 1$; the triangle inequality
-yields Eq.~\eqref{eq:cut_sandwich}. Counting the five unordered pairs with
-$S(h) \neq S(h')$ gives $2(f_A + f_B) + F_+$ in Eq.~\eqref{eq:cut_collective},
-while $R = c$ separates $(+1, -1)$ from $(-1, +1)$ (giving $\delta_c \ge F_-$)
-as well as $(+1, +1)$ from $(-1, \pm 1)$ (giving $\delta_c \ge f_A, F_+$). If $\delta_c = 0$, then $\mathcal{E} = \mathcal{E} \circ \mathcal{D}_c$ pinches
-onto $c$ prior to Alice's choice, satisfying LF; for $S > 2$,
-Theorem~\ref{thm:collective_chsh} gives $F_{\max} \ge \sqrt{S^2/(4\mu^2) - 1}$
-and Item~3 gives $\min(\delta_c, \delta_d) \ge F_{\max}$.
+Write $(\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R)(\rho) = M_R \circ \rho =
+\sum_{\{h, h'\}: R(h) \neq R(h')} |G_{hh'}|\,\Phi_{\{h,h'\}}(\rho)$, where $M_R$
+zeroes the entries of $G$ with $R(h) = R(h')$ and
+\begin{equation*}
+    \Phi_{\{h,h'\}}(\rho)
+    = e^{i\arg G_{hh'}} \rho_{hh'} |h\rangle\langle h'|
+      + e^{-i\arg G_{hh'}} \rho_{h'h} |h'\rangle\langle h|.
+\end{equation*}
+Testing $|\psi\rangle = \frac{1}{\sqrt{2}}(|h\rangle + |h'\rangle)$ gives
+$\|(M_R \circ |\psi\rangle\langle\psi|)\|_1 = |G_{hh'}|$, proving $\delta_R \ge
+\nu_R$, while for any purified input $|\Psi\rangle = \sum_k c_k |k\rangle
+\otimes |\chi_k\rangle$ the two nonzero singular values of $(\Phi_{\{h,h'\}}
+\otimes \mathbb{I})(|\Psi\rangle\langle\Psi|)$ equal $|c_h c_{h'}|$, giving
+$\|\Phi_{\{h,h'\}}\|_\diamond = \max_{|c_h|^2 + |c_{h'}|^2 \le 1} 2|c_h c_{h'}|
+= 1$ and Eq.~\eqref{eq:cut_sandwich}.
+
+For the exact values in Items~2--3, note that if a real symmetric matrix $P$
+satisfies $P \pm M_R \succeq 0$, then $Q_\pm \equiv \tfrac{1}{2}(P \pm M_R)
+\succeq 0$ define completely positive Schur maps $Q_\pm \circ (\cdot)$ with
+$\|(Q_\pm \circ \cdot)\|_\diamond = \max_h (Q_\pm)_{hh} = \tfrac{1}{2}\max_h
+P_{hh}$, so $\|M_R \circ (\cdot)\|_\diamond = \|(Q_+ - Q_-) \circ
+(\cdot)\|_\diamond \le \max_h P_{hh}$
+(\path{checks/lf_cut_exact_check.py}). For parity, $M_P = f_A X_A + f_B X_B$:
+choosing $P = \max(f_A, f_B)\,\mathbb{I}_4 + \min(f_A, f_B)\,X_A X_B$ gives
+$P \pm M_P \succeq 0$ on every joint eigenstate of $(X_A, X_B)$ and $P_{hh} =
+\max(f_A, f_B) = \nu_P$, so $\delta_P = \max(f_A, f_B)$; since $M_S - M_P$ is a
+single pair $F_+ \Phi_{\{++,--\}}$, Eq.~\eqref{eq:cut_collective} follows. At
+$f_A = f_B = f$ with $F_+ \le 2 f$ ($f > 0$), let $J$ be the $4 \times 4$
+all-ones matrix and $P = t J - M_S$ with $t = 4 f^2 / (4 f - F_+)$: then $P +
+M_S = t J \succeq 0$, while $P - M_S = t J - 2 M_S$ has eigenvalue $0$ on
+$|+,-\rangle - |-,+\rangle$, eigenvalue $2 F_+ \ge 0$ on $|+,+\rangle -
+|-,-\rangle$, and determinant $4 t(4 f - F_+) - 16 f^2 = 0$ (trace $4 t - 2 F_+
+> 0$) on $\mathrm{span}\{u_1, v_1\}$ with $u_1 = \tfrac{1}{\sqrt{2}}(|+,+\rangle
++ |-,-\rangle)$ and $v_1 = \tfrac{1}{\sqrt{2}}(|+,-\rangle + |-,+\rangle)$,
+giving $\delta_S \le t$; conversely, the pure state $|r\rangle = \sqrt{p}\,u_1 +
+\sqrt{1 - p}\,v_1$ achieves $\|M_S \circ |r\rangle\langle r|\|_1 = 4 f\sqrt{p(1
+- p)} + p F_+ = t$ at $p = 2 f/(4 f - F_+) \in (0, 1]$ (while $P = F_+(\mathbb{I}_4
++ |+,-\rangle\langle -,+| + |-,+\rangle\langle +,-|)$ certifies $\delta_S = F_+$
+when $F_+ > 2 f$). For $R = c$ with $F_- \ge F_+$ ($F_+ > F_-$ is symmetric),
+$M_c$ couples the two branches with $c = +1$ to the two with $c = -1$ through
+the $2 \times 2$ block $B = \bigl(\begin{smallmatrix} f_A & F_+ \\ F_- & f_A
+\end{smallmatrix}\bigr)$, with rows and columns ordered by $d = +1, -1$. Setting
+$x_1 = (f_A/\sqrt{F_-},\, \alpha)$, $x_2 = (\sqrt{F_-},\, 0)$, $y_1 =
+(\sqrt{F_-},\, 0)$, and $y_2 = (f_A/\sqrt{F_-},\, \beta)$ with $\alpha\beta =
+F_+ - f_A^2/F_-$ and $|\alpha| = |\beta|$ gives $B_{ij} = \langle x_i, y_j
+\rangle$, so $P = \mathrm{Gram}(x_1, x_2) \oplus \mathrm{Gram}(y_1, y_2)$
+satisfies $P \pm M_c \succeq 0$ with $\max_h P_{hh} = \max\bigl(F_-,\,
+f_A^2/F_- + |F_+ - f_A^2/F_-|\bigr) = F_-$ whenever $2 f_A^2 \le F_-(F_- +
+F_+)$. Item~4 follows from $\mathcal{E} = \mathcal{E} \circ \mathcal{D}_c$ at
+$\delta_c = 0$ and Theorem~\ref{thm:collective_chsh}.
 \end{proof}
 
 \begin{corollary}[No Completion of a Recorded Relation]
@@ -489,10 +543,10 @@ arithmetically, yet $d$ cannot be an event in every run unless whether it is an
 event depends on Alice's distant setting choice.
 
 \paragraph*{Relation to the valuation of Ref.~\cite{baker2026a}.}
-At $N_1 = 8$ and $\gamma = 0.98$, $S = (c + d)/2$ has lower bound $\nu_S =
-0.0183$ and exact semidefinite-program diamond distance $\delta_S = 0.0366 \le
-2(f_A + f_B) + F_+ = 0.0733$, whereas collapsing either individual outcome
-incurs $\delta_c = \delta_d = 0.8521$ (\texttt{checks/lf\_subradiant\_checks.py}),
+At $N_1 = 8$ and $\gamma = 0.98$, Proposition~\ref{prop:cut} gives the exact cut
+errors $\delta_S = 4 f^2/(4 f - F_+) = 0.0183$ (and $\delta_P = f = 0.0183$),
+whereas collapsing either individual outcome incurs $\delta_c = \delta_d = F_- =
+0.8521$ (\path{checks/lf_cut_exact_check.py}),
 giving a diamond-norm form of ``correlations without
 correlata''~\cite{mermin1998}. Within the observer-relative framework of
 Refs.~\cite{dibiagio2021, baker2026a}, an exterior observer holding no record of

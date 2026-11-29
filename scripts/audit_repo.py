@@ -132,6 +132,14 @@ def check_latex_overfull() -> None:
         raise RuntimeError("Overfull \\hbox > 2.0pt detected:\n  " + "\n  ".join(bad))
     print("OK: Zero Overfull \\hbox > 2.0pt in manuscript/main.log.")
 
+    underfull_bad = re.findall(r"Underfull \\hbox \(badness 10000\).*", log_text)
+    if len(underfull_bad) > 3:
+        raise RuntimeError(
+            f"{len(underfull_bad)} Underfull \\hbox (badness 10000) lines (> 3 budget):\n  "
+            + "\n  ".join(underfull_bad[:10])
+        )
+    print(f"OK: {len(underfull_bad)} Underfull \\hbox (badness 10000) line(s) (<= 3 budget).")
+
 
 def check_json_summaries() -> None:
     horizon_json = REPO_ROOT / "manuscript" / "data" / "lf_horizon_subradiance.json"

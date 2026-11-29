@@ -28,6 +28,7 @@ DEFAULT_DESCRIPTION = (
     "Companion Python/SymPy numerical and symbolic verification suites "
     "(lf_horizon_subradiance.py, lf_waveguide_analog.py, checks/lf_rindler_overlap.py, "
     "checks/lf_optical_geometry_check.py, checks/lf_t1_check.py, "
+    "checks/lf_cut_exact_check.py, checks/lf_printed_algebra_check.py, "
     "checks/lf_subradiant_checks.py) and Lean 4 machine-checked formal proofs "
     "(HorizonSubradianceBounds.lean, ExactPlateau.lean) for "
     '"Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness".'

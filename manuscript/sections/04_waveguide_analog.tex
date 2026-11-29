@@ -37,7 +37,7 @@ hyperbolic distance between the laboratories: for one laboratory at the origin
 and a second at static radius $r$, $d = \operatorname{artanh}(r/R_H)$, giving
 $1 - \gamma = \kappa(r/R_H)^2 + \mathcal{O}(r^4/R_H^4)$ with $\kappa = 2/5$ for
 dipoles along the line of separation, $3/10$ perpendicular to it, and $1/6$ for
-scalar records (\texttt{checks/lf\_optical\_geometry\_check.py}). The
+scalar records (\path{checks/lf_optical_geometry_check.py}). The
 single-laboratory count at the origin equals Eq.~\eqref{eq:N_em_exact} with
 $R_H = c/H$, matching the local calculation of Ref.~\cite{li2025}; for
 $q = 10^3 e$, $s = 1\,\mu\mathrm{m}$, and Hubble radius $R_H = c/H_0 \approx
@@ -95,22 +95,77 @@ exchange $J = 0$:
     against typical transmon intrinsic dephasing $\Gamma_{\mathrm{loc}}/(2\pi)
     \approx 5\,\mathrm{kHz}$, Eq.~\eqref{eq:cqed_mapping} gives $\gamma \approx
     0.980$.
-    \item \textbf{Parametrically modulated 1D waveguide at magic spacing:}
-    Modulating longitudinal $Z_j$ qubit-waveguide couplings parametrically at
-    carrier frequency $\omega_{\mathrm{mod}} = v_g k_0$ ($k_0 =
-    2\pi/\lambda_0$)~\cite{didier2015} imprints propagation phases
-    $\gamma_{\mathrm{wg}} = \cos(k_0 d)$ and Kramers--Kronig exchange $J =
-    \frac{1}{2}\Gamma_{\mathrm{coll}}\sin(k_0 d)$ across inter-qubit spacing
-    $d$~\cite{vanloo2013, lalumiere2013}, achieving $\gamma_{\mathrm{wg}} = +1$
-    and $J = 0$ simultaneously at $d = n\lambda_0$ without spin echoes.
+    \item \textbf{Parametrically modulated 1D waveguide at magic spacing
+    (theoretical proposal):}
+    Replacing the single-oscillator longitudinal coupling of
+    Ref.~\cite{didier2015} by an open 1D waveguide and modulating the
+    longitudinal $Z_j$ qubit-waveguide couplings parametrically at carrier
+    frequency $\omega_{\mathrm{mod}} = v_g k_0$ ($k_0 = 2\pi/\lambda_0$) would
+    imprint propagation phases $\gamma_{\mathrm{wg}} = \cos(k_0 d)$ and
+    Kramers--Kronig exchange $J = \frac{1}{2}\Gamma_{\mathrm{coll}}\sin(k_0 d)$
+    across inter-qubit spacing $d$ (cf.\ the transverse waveguide input--output
+    theory of Refs.~\cite{vanloo2013, lalumiere2013}), achieving
+    $\gamma_{\mathrm{wg}} = +1$ and $J = 0$ simultaneously at $d = n\lambda_0$
+    without spin echoes. To our knowledge this longitudinal variant has not been
+    realized experimentally; all numerical hardware predictions below use
+    Architecture~1.
 \end{enumerate}
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\textwidth]{figures/fig2_waveguide_phase_diagram.pdf}
+    \caption{Circuit-level hierarchy inversion on a Willow-class superconducting
+    processor ($r_{2q} = 0.33\%$, $\varepsilon = 0.77\%$~\cite{willowspec2024}).
+    (a) Readout-relaxed violation margins $S_{\max} - B_{\mathrm{rel}}$ versus
+    collective bath depth $N_1(T)$ at $\gamma = 0.98$: partner-shielded
+    two-friend Semi-Brukner and two-friend Brukner overtake one-friend
+    Semi-Brukner at $N_1 \approx 0.037$ and $N_1 \approx 0.071$, and beyond
+    $N_1^* \approx 2.14$ the one-friend violation is extinguished while all
+    three two-friend LF tests remain violated. (b) Phase diagram across
+    $(N_1(T), 1 - \gamma)$ showing the subradiant inversion window ($\gamma >
+    \gamma_{\min}(N_1^*) \approx 0.588$) where two-friend Brukner survives after
+    the single-friend test fails.}
+    \label{fig:waveguide_phase}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Predicted hardware crossover on a Willow-class superconducting
+processor (two-qubit CZ infidelity $r_{2q} = 0.33\%$, readout assignment error
+$\varepsilon = 0.77\%$~\cite{willowspec2024, baker2026a}) coupled to a shared
+dephasing bus or waveguide with $\gamma = 0.98$. Reported margins
+$S_{\max} - B_{\mathrm{rel}}$ are measured relative to the exact readout-relaxed
+LF bounds $B_{\mathrm{rel}} = 2 + 4\varepsilon = 2.0308$ (Semi-Brukner and
+Brukner) and $6 + 8\varepsilon = 6.0616$ (Genuine LF, facet-class maximum over
+Eq.~9 and singlet outcome orientations). Past $N_1^* \approx 2.14$ ($N_1 \ge 3$
+shown), the one-friend violation is extinguished while partner-shielded
+two-friend Semi-Brukner, two-friend Brukner, and Genuine LF remain cleanly
+violated.}
+\label{tab:hardware_crossover}
+\begin{ruledtabular}
+\begin{tabular}{ccccccc}
+$N_1(T)$ & $f$ & $F_-$ &
+1F Semi-Brukner &
+2F Semi-Brukner &
+2F Brukner &
+2F Genuine LF \\
+\colrule
+$0.00$  & $1.0000$ & $1.0000$ & $+0.6811$ & $+0.6573$ & $+0.6633$ & $+0.9239$ \\
+$0.05$  & $0.9753$ & $0.9990$ & $+0.6480$ & $+0.6560$ & $+0.6429$ & $+0.8201$ \\
+$0.20$  & $0.9048$ & $0.9960$ & $+0.5559$ & $+0.6520$ & $+0.5858$ & $+0.5762$ \\
+$1.00$  & $0.6065$ & $0.9802$ & $+0.2143$ & $+0.6310$ & $+0.4158$ & $+0.2083$ \\
+$3.00$  & $0.2231$ & $0.9418$ & $-0.0621$ & $+0.5806$ & $+0.3196$ & $+0.1695$ \\
+$6.00$  & $0.0498$ & $0.8869$ & $-0.1066$ & $+0.5106$ & $+0.2743$ & $+0.1196$ \\
+$12.00$ & $0.0025$ & $0.7866$ & $-0.1089$ & $+0.3889$ & $+0.2073$ & $+0.0328$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
 
 \paragraph{Energy relaxation ($T_1$) during the hold.}
 Amplitude damping at rate $1/T_1$ is not a pure-dephasing process and lies
 outside Theorem~\ref{thm:collective_chsh}. Because each excited logical record
 branch $|1_S 1_F\rangle$ carries two physical qubit excitations, a single
 relaxation event leaves the record subspace; simulating four-qubit amplitude
-damping across the full circuit (\texttt{checks/lf\_t1\_check.py}) shows that
+damping across the full circuit (\path{checks/lf_t1_check.py}) shows that
 relaxation acts to within $0.4\%$ ($T/T_1 \le 0.07$, partner-shielded
 Semi-Brukner) as a global visibility multiplier on the Bell functional,
 \begin{equation}
@@ -164,55 +219,6 @@ demonstrated for measurement-induced dephasing in circuit
 QED~\cite{friskkockum2012, delange2014}, raising the one-friend Semi-Brukner
 bound under detection efficiency $\eta$ to $2\sqrt{1 + f^{2(1-\eta)}}$.
 
-\begin{figure*}[t]
-    \centering
-    \includegraphics[width=0.92\textwidth]{figures/fig2_waveguide_phase_diagram.pdf}
-    \caption{Circuit-level hierarchy inversion on a Willow-class superconducting
-    processor ($r_{2q} = 0.33\%$, $\varepsilon = 0.77\%$~\cite{willowspec2024}).
-    (a) Readout-relaxed violation margins $S_{\max} - B_{\mathrm{rel}}$ versus
-    collective bath depth $N_1(T)$ at $\gamma = 0.98$: partner-shielded
-    two-friend Semi-Brukner and two-friend Brukner overtake one-friend
-    Semi-Brukner at $N_1 \approx 0.038$ and $N_1 \approx 0.071$, and beyond
-    $N_1^* \approx 2.14$ the one-friend violation is extinguished while all
-    three two-friend LF tests remain violated. (b) Phase diagram across
-    $(N_1(T), 1 - \gamma)$ showing the subradiant inversion window ($\gamma >
-    \gamma_{\min}(N_1^*) \approx 0.588$) where two-friend Brukner survives after
-    the single-friend test fails.}
-    \label{fig:waveguide_phase}
-\end{figure*}
-
-\begin{table*}[t]
-\caption{Predicted hardware crossover on a Willow-class superconducting
-processor (two-qubit CZ infidelity $r_{2q} = 0.33\%$, readout assignment error
-$\varepsilon = 0.77\%$~\cite{willowspec2024, baker2026a}) coupled to a shared
-dephasing bus or waveguide with $\gamma = 0.98$. Reported margins
-$S_{\max} - B_{\mathrm{rel}}$ are measured relative to the exact readout-relaxed
-LF bounds $B_{\mathrm{rel}} = 2 + 4\varepsilon = 2.0308$ (Semi-Brukner and
-Brukner) and $6 + 8\varepsilon = 6.0616$ (Genuine LF, facet-class maximum over
-Eq.~9 and singlet outcome orientations). Past $N_1^* \approx 2.14$ ($N_1 \ge 3$
-shown), the one-friend violation is extinguished while partner-shielded
-two-friend Semi-Brukner, two-friend Brukner, and Genuine LF remain cleanly
-violated.}
-\label{tab:hardware_crossover}
-\begin{ruledtabular}
-\begin{tabular}{ccccccc}
-$N_1(T)$ & $f$ & $F_-$ &
-1F Semi-Brukner &
-2F Semi-Brukner &
-2F Brukner &
-2F Genuine LF \\
-\colrule
-$0.00$  & $1.0000$ & $1.0000$ & $+0.6811$ & $+0.6573$ & $+0.6633$ & $+0.9239$ \\
-$0.05$  & $0.9753$ & $0.9990$ & $+0.6480$ & $+0.6560$ & $+0.6429$ & $+0.8201$ \\
-$0.20$  & $0.9048$ & $0.9960$ & $+0.5559$ & $+0.6520$ & $+0.5858$ & $+0.5762$ \\
-$1.00$  & $0.6065$ & $0.9802$ & $+0.2143$ & $+0.6310$ & $+0.4158$ & $+0.2083$ \\
-$3.00$  & $0.2231$ & $0.9418$ & $-0.0621$ & $+0.5806$ & $+0.3196$ & $+0.1695$ \\
-$6.00$  & $0.0498$ & $0.8869$ & $-0.1066$ & $+0.5106$ & $+0.2743$ & $+0.1196$ \\
-$12.00$ & $0.0025$ & $0.7866$ & $-0.1089$ & $+0.3889$ & $+0.2073$ & $+0.0328$ \\
-\end{tabular}
-\end{ruledtabular}
-\end{table*}
-
 Combining the circuit-level depolarizing gate and readout-relaxation model of
 Ref.~\cite{baker2026a} with Eq.~\eqref{eq:lindblad_collective} yields a sharp
 pure-dephasing ($T_1 \to \infty$) benchmark on current processors
@@ -227,7 +233,7 @@ Semi-Brukner at $N_1 \approx 0.071$ and extinguishes the one-friend violation
 altogether past $N_1^* \approx 2.14$, where two-friend Brukner remains violated
 whenever $\gamma > \gamma_{\min}(N_1^*) \approx 0.588$: in the pure-dephasing
 benchmark of Table~\ref{tab:hardware_crossover}, one-friend Semi-Brukner drops
-to $-0.0621$ at $N_1 = 3.0$ ($T \approx 0.95\,\mu\mathrm{s}$) while
+to $-0.0621$ at $N_1 = 3.0$ ($T \approx 0.94\,\mu\mathrm{s}$) while
 partner-shielded Semi-Brukner ($+0.5806$), two-friend Brukner ($+0.3196$), and
 Genuine LF ($+0.1695$) stay positive past $N_1 = 12$; including finite energy
 relaxation $T_1 \in [50, 100]\,\mu\mathrm{s}$ via Eq.~\eqref{eq:t1_visibility}
@@ -239,6 +245,27 @@ one-friend Semi-Brukner dies before $N_1 = 1$ ($-0.0210$, $N_1^* \approx 0.923$)
 whereas in the pure-dephasing benchmark partner-shielded Semi-Brukner remains
 positive to $N_1 = 12$ ($+0.0353$) and two-friend Brukner overtakes the
 one-friend test at $N_1 \approx 0.449$ ($\gamma_{\min}(N_1^*) \approx 0.814$).
+
+\paragraph{Parameter calibration and shot budget.}
+Before evaluating any Bell--LF functional, all channel parameters $(N_A, N_B,
+\gamma, \phi_{\mathrm{int}}, T_1)$ are fixed independently by four calibration
+measurements under the same bus drive: single-record Ramsey decays on
+$|+\rangle_A \pm |-\rangle_A$ with $B$ prepared in $|\pm\rangle_B$ determine
+$f_A = e^{-N_A/2}$ and---from the relative fringe shift $\mp
+2\phi_{\mathrm{int}}$ between $B = |+\rangle_B$ and $B = |-\rangle_B$
+(Eq.~\eqref{eq:heisenberg_tags})---residual $ZZ$ exchange $J =
+\phi_{\mathrm{int}}/T$ (and symmetrically $f_B$); two-record Bell-basis Ramsey
+decays on $|+,-\rangle \pm |-,+\rangle$ and $|+,+\rangle \pm |-,-\rangle$
+determine $F_-$ and $F_+$, yielding $\gamma = \ln(F_-/F_+)/\bigl(2\sqrt{N_A
+N_B}\bigr)$ directly while $F_- F_+ = f_A^2 f_B^2$ tests the Gaussian pure-dephasing
+model~\eqref{eq:F_pm_def} prior to running the LF circuits (and standard energy
+decay fixes $T_1$). For a four-setting CHSH-type estimator $\hat{S}$ formed from
+$N_{\mathrm{shot}}$ independent shots per setting, $\mathrm{Var}(\hat{S}) \le
+4/N_{\mathrm{shot}}$: resolving the $N_1 = 3, T_1 = 50\,\mu\mathrm{s}$ Willow
+margins ($+0.484$ for partner-shielded Semi-Brukner and $+0.233$ for two-friend
+Brukner) at $5\sigma$ requires at most $N_{\mathrm{shot}} \ge (10/\text{margin})^2
+\approx 4.3 \times 10^2$ and $1.9 \times 10^3$ shots per setting ($1.0 \times
+10^3$ and $2.6 \times 10^3$ at $N_1 = 6$, four settings total).
 
 \subsection{Discussion and Open Problems}
 \label{sec:discussion}
@@ -258,12 +285,13 @@ a single post-comparison causal future $\mathcal{O}_{\mathrm{meet}}$. Three open
 problems follow naturally:
 \begin{enumerate}
     \item \textbf{Analytical proof of Conjecture~\ref{conj:general_gram} and
-    closed-form Genuine LF ceiling:} Extending Theorem~\ref{thm:collective_chsh}
+    analytic Genuine LF optimum:} Extending Theorem~\ref{thm:collective_chsh}
     from parity-symmetric real Gram matrices to arbitrary complex four-branch
-    Gram matrices (Conjecture~\ref{conj:general_gram}), and deriving a closed
-    analytical expression for the non-collinear Genuine LF optima ($6.4300$ and
-    $6.6188$ as $f \to 0, F_- \to 1$) to match Theorem~\ref{thm:exact_plateau}'s
-    exact $5/2$ Brukner plateau.
+    Gram matrices (Conjecture~\ref{conj:general_gram}), and proving analytically
+    that the stationary algebraic values $6.4300$ and $6.6188$ of
+    Proposition~\ref{prop:hierarchy_inversion} are global maxima at $f \to 0,
+    F_- \to 1$ across arbitrary Hilbert-space dimension to match
+    Theorem~\ref{thm:exact_plateau}'s exact $5/2$ Brukner plateau.
     \item \textbf{$N$-friend higher-multipole screening:} Four laboratories in
     an alternating quadrupole arrangement ($+ - - +$) can cancel \emph{both}
     electric dipole and electric quadrupole moments (or both mass quadrupole and
@@ -278,14 +306,15 @@ problems follow naturally:
 \end{enumerate}
 
 \subsection*{Code and Data Availability}
-Open-source Python/SymPy verification suites (\texttt{lf\_horizon\_subradiance.py},
-\texttt{lf\_waveguide\_analog.py}, \texttt{checks/lf\_rindler\_overlap.py},
-\texttt{checks/lf\_optical\_geometry\_check.py}, \texttt{checks/lf\_t1\_check.py},
-and \texttt{checks/lf\_subradiant\_checks.py}) reproduce all Kraus
-decompositions, symbolic Rindler and optical-metric $\mathbb{H}^3$ integrals,
-diamond-norm bounds, four-qubit $T_1$ relaxation checks, and hardware crossover
-tables and figures, and Lean~4 with \texttt{Mathlib}
-(\texttt{HorizonSubradianceBounds.lean} and \texttt{ExactPlateau.lean} in
-\texttt{lean/SubradiantHorizonLF/}) formally verifies the scalar Cosine--Sine,
-Schur-complement, static-$ZZ$, and exact Brukner plateau theorems with zero
-\texttt{sorry} axioms at \url{https://github.com/dispunge/SubradiantHorizonLF}.
+Python and SymPy verification scripts and Lean~4 formal proofs (zero
+\texttt{sorry} axioms) reproducing all symbolic overlap integrals, exact
+diamond-norm cut formulas, four-qubit $T_1$ simulations, and hardware figures
+and tables are archived at
+\url{https://github.com/dispunge/SubradiantHorizonLF}: main drivers
+\path{lf_horizon_subradiance.py} and \path{lf_waveguide_analog.py}, standalone
+checks in \path{checks/} (\path{lf_rindler_overlap.py},
+\path{lf_optical_geometry_check.py}, \path{lf_t1_check.py},
+\path{lf_cut_exact_check.py}, \path{lf_printed_algebra_check.py}, and
+\path{lf_subradiant_checks.py}), and \texttt{Mathlib} theories
+\path{HorizonSubradianceBounds.lean} and \path{ExactPlateau.lean} in
+\path{lean/SubradiantHorizonLF/}.
