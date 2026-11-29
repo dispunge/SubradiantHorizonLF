@@ -212,12 +212,12 @@ def traceless_sign(herm: np.ndarray) -> np.ndarray:
 
 
 def _singlet_seed(f_minus: float, singlet_glf: bool) -> Tuple[Dict[int, np.ndarray], Dict[int, np.ndarray]]:
-    """Analytical collinear seed in the anti-aligned singlet sector."""
+    """Analytical collinear seed in the anti-aligned singlet sector (|Psi^+>)."""
     cos_t = 1.0 / (1.0 + f_minus)
     sin_t = math.sqrt(max(0.0, 1.0 - cos_t * cos_t))
     if singlet_glf:
         obs_a = {0: I2, 1: Z, 2: -Z, 3: sin_t * X + cos_t * Z}
-        obs_b = {0: I2, 1: Z, 2: Z, 3: sin_t * X - cos_t * Z}
+        obs_b = {0: I2, 1: Z, 2: -Z, 3: sin_t * X + cos_t * Z}
     else:
         obs_a = {0: I2, 1: Z, 2: sin_t * X + cos_t * Z, 3: X}
         obs_b = {0: I2, 1: Z, 2: -sin_t * X - cos_t * Z, 3: X}
@@ -387,6 +387,24 @@ def self_test(rng: np.random.Generator) -> dict:
         worst_plateau = max(worst_plateau, abs(opt_plat - exact_plat))
     assert worst_plateau < 1e-9, worst_plateau
     report["exact_brukner_plateau_max_err"] = worst_plateau
+
+    # (d4) Direct evaluation of _singlet_seed on |Psi^+> for Proposition 1 (6 + F_-^2 / (1 + F_-))
+    psi_plus = np.array([0.0, 1.0, 1.0, 0.0], dtype=complex) / math.sqrt(2.0)
+    rho_psi_plus = np.outer(psi_plus, psi_plus.conj())
+    c_glf_sing = np.array(FUNCTIONALS["Genuine LF (singlet)"][0], dtype=float)
+    for fm_seed in (0.25, 0.6, 1.0):
+        g_seed = np.array(
+            [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, fm_seed, 0.0], [0.0, fm_seed, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
+            dtype=complex,
+        )
+        oa_s, ob_s = _singlet_seed(fm_seed, singlet_glf=True)
+        bell_s = sum(
+            c_glf_sing[x, y] * np.kron(oa_s[x], ob_s[y])
+            for x in range(4) for y in range(4) if c_glf_sing[x, y]
+        )
+        val_s = float(np.real(np.trace((g_seed * rho_psi_plus) @ bell_s)))
+        target_s = collinear_subradiant_bound(fm_seed, 6.0)
+        assert abs(val_s - target_s) < 1e-14, (val_s, target_s)
 
     # (e) Static ZZ commutation identity & short-hold product-state entangling witness
     #     E_phi(rho) = E_0(U_int rho U_int^dagger) => global state optimum is phi_int-invariant,

@@ -64,7 +64,12 @@ into a branch-independent background plus single-laboratory difference sources:
     \label{eq:linear_current}
 \end{equation}
 where $\Delta j_A^a \equiv j_A^a(+1) - j_A^a(-1)$ and $\Delta j_B^a \equiv
-j_B^a(+1) - j_B^a(-1)$ are supported inside worldtubes $A$ and $B$.
+j_B^a(+1) - j_B^a(-1)$ are supported inside worldtubes $A$ and $B$. Following
+DSW~\cite{danielson2022, danielson2025}, each registered branch is modeled as a
+prescribed conserved source distribution with negligible internal recoil or
+bit-flip transitions during the hold, which yields an exact pure-dephasing
+channel (whereas superconducting implementations additionally incur finite-$T_1$
+relaxation, analyzed in Sec.~\ref{sec:circuit_qed_analog}).
 
 Starting from the stationary vacuum $|\Omega\rangle$ of the exterior quantum
 field, unitary evolution over $[0, T]$ maps each joint record branch to a Weyl
@@ -77,7 +82,7 @@ $H_{\mathrm{int}} = J Z_A Z_B$:
     e^{-i\phi_{\mathrm{int}} c d}\,|c, d\rangle \otimes |\alpha_{c,d}\rangle.
     \label{eq:branch_evolution}
 \end{equation}
-With $\phi_{\mathrm{int}} \equiv J T / \hbar$, here $N_A \equiv
+Here $\phi_{\mathrm{int}} \equiv J T / \hbar$, and $N_A \equiv
 \|\Delta_A\|^2 \ge 0$ and $N_B \equiv \|\Delta_B\|^2 \ge 0$ are
 the expected numbers of entangling soft horizon quanta that laboratories $A$
 and $B$ would radiate individually, corresponding to single-laboratory coherence
@@ -134,6 +139,12 @@ satisfy $F_- F_+ = f_A^2 f_B^2$ and
             \pm 2\gamma\sqrt{N_A N_B}\Bigr)\right].
     \label{eq:F_pm_def}
 \end{equation}
+In path-integral terms, $G_{(c,d),(c',d')}(\phi_{\mathrm{int}})$ is the discrete
+Feynman--Vernon influence functional (or Gell-Mann--Hartle decoherence
+functional)~\cite{feynman1963, gellmann1993} across the four joint record
+histories: anti-aligned histories $(+,-)$ and $(-,+)$ leave the radiative field
+in nearly identical states ($F_- \to 1$) and continue to interfere, whereas all
+other history pairs leave distinguishable horizon wakes.
 For symmetric laboratories ($N_A = N_B = N_1$, $f_A = f_B = f = e^{-N_1/2}$),
 Eq.~\eqref{eq:gram_matrix_explicit} exhibits a striking three-rate structure:
 \begin{enumerate}
@@ -317,28 +328,25 @@ all ten leading quadratic coefficients $\kappa$ in $1 - \gamma =
 \kappa(L/R_H)^2 + \cdots$.
 
 \begin{table}[t]
-\caption{Exact leading quadratic coefficients $\kappa$ in $1 - \gamma =
-\kappa(L/R_H)^2 + \cdots$ outside a Rindler horizon ($R_H = c^2/a$), derived in
-unified hyperbolic form in Proposition~\ref{prop:optical}. Transverse
-separations ($\vec{L} \perp \vec{a}$) sit at common horizon distance $\xi =
-R_H$; longitudinal separations ($\vec{\ell} \parallel \vec{a}$, $\xi_B = \xi_A +
-\ell$ with $L \equiv \ell$) expand $1 - \gamma$ in $(\ell/R_H)^2$.}
+\caption{Exact leading quadratic coefficients $\kappa$ in
+$1 - \gamma = \kappa(L/R_H)^2 + \cdots$ outside a Rindler horizon ($R_H = c^2/a$),
+derived in unified hyperbolic form in Proposition~\ref{prop:optical}. Transverse
+separations ($\vec{L} \perp \vec{a}$) sit at equal horizon distance $\xi = R_H$;
+longitudinal separations ($\vec{\ell} \parallel \vec{a}$, $\xi_B = \xi_A + \ell$
+with $L \equiv \ell$) expand $1 - \gamma$ in $(\ell/R_H)^2$ along unit record
+axis $\hat{e}$.}
 \label{tab:kappa}
 \begin{ruledtabular}
 \begin{tabular}{lccccc}
- & \multicolumn{3}{c}{Transverse ($\vec{L} \perp \vec{a}$)} &
-   \multicolumn{2}{c}{Longitudinal ($\vec{\ell} \parallel \vec{a}$)} \\
+ & \multicolumn{3}{c}{Transverse ($\vec{L}\perp\vec{a}$)}
+ & \multicolumn{2}{c}{Longitudinal ($\vec{\ell}\parallel\vec{a}$)} \\
 \cline{2-4}\cline{5-6}
-Multipole record &
-$\hat{e} \parallel \vec{a}$ &
-$\hat{e} \parallel \vec{L}$ &
-$\hat{e} \perp \vec{a},\vec{L}$ &
-$\hat{e} \parallel \vec{a}$ &
-$\hat{e} \perp \vec{a}$ \\
+Record & $\parallel\vec{a}$ & $\parallel\vec{L}$ & $\perp\vec{a},\vec{L}$
+       & $\parallel\vec{a}$ & $\perp\vec{a}$ \\
 \colrule
-Scalar monopole     & $1/6$   & $1/6$  & $1/6$  & $1/6$  & $1/6$  \\
-Electric dipole     & $4/5$   & $9/10$ & $3/10$ & $2/5$  & $3/10$ \\
-Mass quadrupole     & $27/14$ & $15/7$ & $3/7$  & $9/14$ & $3/7$  \\
+Scalar     & $1/6$   & $1/6$   & $1/6$  & $1/6$  & $1/6$  \\
+Dipole     & $4/5$   & $9/10$  & $3/10$ & $2/5$  & $3/10$ \\
+Quadrupole & $27/14$ & $15/7$  & $3/7$  & $9/14$ & $3/7$  \\
 \end{tabular}
 \end{ruledtabular}
 \end{table}
@@ -439,7 +447,7 @@ the protocol requires verifying three conditions:
     interact via conservative static Coulomb ($\propto q^2 s^2 / L^3$) or
     Newtonian ($\propto G m^2 s^4 / L^5$) potentials $H_{\mathrm{int}} =
     J Z_A Z_B$. Because $Z_A Z_B$ commutes with both friend projections $Z_A$
-    and $Z_B$, $H_{\mathrm{int}}$ never alters the registered classical values
+    and $Z_B$, $H_{\mathrm{int}}$ never alters the registered record values
     $(c, d)$. Moreover, on the anti-aligned subspace $\mathrm{span}\{|+,-\rangle,
     |-,+\rangle\}$ where $c d = -1$ identically, the unitary $U_{\mathrm{int}} =
     e^{-i\phi_{\mathrm{int}} Z_A Z_B}$ acts as a uniform global phase

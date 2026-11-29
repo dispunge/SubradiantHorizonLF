@@ -215,7 +215,7 @@ def seesaw_circuit_collective(
         if trial == 0:
             if singlet_glf:
                 obs_a = {0: I2, 1: eta1 * Z, 2: -eta2 * Z, 3: eta2 * (sin_t * X + cos_t * Z)}
-                obs_b = {0: I2, 1: eta1 * Z, 2: eta2 * Z, 3: eta2 * (sin_t * X - cos_t * Z)}
+                obs_b = {0: I2, 1: eta1 * Z, 2: -eta2 * Z, 3: eta2 * (sin_t * X + cos_t * Z)}
             else:
                 obs_a = {0: I2, 1: eta1 * Z, 2: eta2 * (sin_t * X + cos_t * Z), 3: eta2 * X}
                 obs_b = {0: I2, 1: eta1 * Z, 2: -eta2 * (sin_t * X + cos_t * Z), 3: eta2 * X}

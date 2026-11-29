@@ -3,8 +3,8 @@ message: "If you use or extend this verification suite, please cite it using the
 title: "Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness"
 type: software
 doi: "10.5281/zenodo.24614334"
-version: "1.1.0"
-date-released: "2026-11-28"
+version: "1.1.1"
+date-released: "2026-11-29"
 authors:
   - family-names: "Baker"
     given-names: "Kevin J."

@@ -276,29 +276,42 @@ P_-^B$).
 By Jordan's two-projections lemma applied locally to the self-adjoint
 involutions $(A_1, A_2)$ and $(B_1, B_2)$~\cite{baker2026a}, $\mathcal{H}_A$ and
 $\mathcal{H}_B$ decompose into orthogonal $2 \times 2$ blocks (plus $1 \times 1$
-blocks that reduce to $2 \times 2$ projections) on which $A_1 = Z_A, B_1 = Z_B$,
-$A_2 = x Z_A + a_\perp X_A$ ($x^2 + a_\perp^2 \le 1$), and $B_2 = -y Z_B -
-b_\perp X_B$ ($y^2 + b_\perp^2 \le 1$) with $x, y \in [-1, 1]$; convexity over
-blocks reduces the maximum to a single two-qubit pair. At $f_A = f_B = F_+ = 0$,
-the dual operator $M_0 = G(0) \circ B_{\mathrm{Bruk}}$ is block-diagonal across
-$|+,+\rangle$ (eigenvalue $-(1 - x)(1 + y) \le 2$), $|-,-\rangle$ (eigenvalue
-$-(1 + x)(1 - y) \le 2$), and $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$, where
-its $2 \times 2$ block has diagonal entries $1 + x - y - x y$ and $1 - x + y -
-x y$ and off-diagonal entry $F a_\perp b_\perp$. Its larger eigenvalue is $1 -
-x y + \sqrt{(x - y)^2 + F^2 a_\perp^2 b_\perp^2} \le 1 + x + y - x y + F r$ with
-$r \equiv |a_\perp b_\perp|$ satisfying $r^2 \le (1 - x^2)(1 - y^2)$ (the bound
-at $x + y$ replacing $|x - y|$ holds up to exchanging $x \leftrightarrow -x, y
-\leftrightarrow -y$, which gives $1 - |x - y| - xy \le 2$). Setting $p =
-\sqrt{(1 - x)(1 - y)} \ge 0$ and $q = \sqrt{(1 + x)(1 + y)} \ge 0$, AM-GM gives
-$p + q \le \frac{1}{2}[(1-x)+(1-y)] + \frac{1}{2}[(1+x)+(1+y)] = 2$, so $r \le
-p q \le p(2 - p)$ and $1 + x + y - x y + F r \le 2 - p^2 + F p(2 - p) = 2 +
-\frac{F^2}{1+F} - \frac{((1+F)p - F)^2}{1+F} \le 2 + \frac{F^2}{1+F}$, attained
-at $x = y = 1/(1+F)$ ($p = F/(1+F)$). For $f_A, f_B, F_+ > 0$, decomposing
-$G(0) \circ B_{\mathrm{Bruk}} = M_0 + f_A \Delta_A + f_B \Delta_B + F_+
-\Delta_+$ gives operator norms $\|\Delta_A\| = \|A_2^\perp \otimes (\mathbb{I}_2
-- B_2^{\mathrm{diag}}) Z_B\| \le |a_\perp|(1 + |y|) \le 2$, $\|\Delta_B\| \le 2$,
-and $\|\Delta_+\| \le |a_\perp b_\perp| \le 1$, proving Eq.~\eqref{eq:brukner_two_sided}
-(formally verified in \texttt{ExactPlateau.lean}).
+blocks embeddable into $2 \times 2$ blocks) on which $A_1 = Z_A$, $B_1 = Z_B$,
+$A_2 = x Z_A + a_\perp X_A$ ($x^2 + a_\perp^2 \le 1$), and
+$B_2 = -y Z_B - b_\perp X_B$ ($y^2 + b_\perp^2 \le 1$) with $x, y \in [-1, 1]$;
+convexity across blocks reduces the maximum to a single two-qubit pair. Since
+$B_{\mathrm{Bruk}}^{\mathrm{diag}} = -(1 + x + y - x y)\,Z_A \otimes Z_B$, at
+$f_A = f_B = F_+ = 0$ the dual operator $M_0 = G(0) \circ B_{\mathrm{Bruk}}$ is
+block-diagonal across $|+,+\rangle$ and $|-,-\rangle$---each carrying eigenvalue
+$-(1 + x + y - x y) = (1 - x)(1 - y) - 2 \le 2$---and
+$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$, on which $M_0$ takes the symmetric
+$2 \times 2$ form
+\begin{equation*}
+    \begin{pmatrix}
+        1 + x + y - x y & F a_\perp b_\perp \\
+        F a_\perp b_\perp & 1 + x + y - x y
+    \end{pmatrix}.
+\end{equation*}
+Its larger eigenvalue is identically $1 + x + y - x y + F r$, where
+$r \equiv |a_\perp b_\perp|$ satisfies $r^2 \le (1 - x^2)(1 - y^2)$. Setting
+$p = \sqrt{(1 - x)(1 - y)} \ge 0$ and $q = \sqrt{(1 + x)(1 + y)} \ge 0$, the
+arithmetic--geometric mean inequality gives
+$p + q \le \tfrac{1}{2}[(1 - x) + (1 - y)] + \tfrac{1}{2}[(1 + x) + (1 + y)] = 2$,
+so $r \le p q \le p(2 - p)$ and
+\begin{align*}
+    &1 + x + y - x y + F r
+    \le 2 - p^2 + F p(2 - p) \\
+    &\quad = 2 + \frac{F^2}{1 + F} - \frac{[(1 + F)p - F]^2}{1 + F}
+     \le 2 + \frac{F^2}{1 + F},
+\end{align*}
+attained at $x = y = 1/(1 + F)$ ($p = F/(1 + F)$). For $f_A, f_B, F_+ > 0$,
+decomposing $G(0) \circ B_{\mathrm{Bruk}} = M_0 + f_A \Delta_A + f_B \Delta_B +
+F_+ \Delta_+$ gives $\Delta_A = -a_\perp(1 - y) X_A \otimes Z_B$
+($\|\Delta_A\| = |a_\perp|(1 - y) \le 2$), $\Delta_B = -(1 - x)b_\perp Z_A
+\otimes X_B$ ($\|\Delta_B\| = (1 - x)|b_\perp| \le 2$), and
+$\|\Delta_+\| = |a_\perp b_\perp| \le 1$, proving
+Eq.~\eqref{eq:brukner_two_sided} (scalar core verified in
+\texttt{ExactPlateau.lean}).
 \end{proof}
 
 \begin{proposition}[Genuine LF Subradiant Bounds and Orientation Symmetry]
@@ -325,15 +338,16 @@ collinear value $13/2 = 6.500$).
 \end{proposition}
 
 \begin{proof}
-Evaluating the singlet-oriented Genuine LF functional on $|\Psi^+\rangle$ with
-$A_1 = Z_A, A_2 = -Z_A, A_3 = \sin\theta\,X_A + \cos\theta\,Z_A$ and $B_1 =
-B_2 = Z_B, B_3 = \sin\theta\,X_B - \cos\theta\,Z_B$ adds $+4$ from the four
-deterministic marginal/friend terms to the Brukner collinear expression $1 +
-2\cos\theta - \cos^2\theta + F_-\sin^2\theta$, giving Eq.~\eqref{eq:glf_subradiant}
-at $\cos\theta = 1/(1 + F_-)$ (\texttt{HorizonSubradianceBounds.lean}). At
-$f = 0, F_- = 1$, multi-start BFGS and seesaw optimization on
-$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ yield $6.430045$ (Eq.~9 orientation)
-and $6.618803$ (singlet orientation).
+Evaluating the singlet-oriented Genuine LF functional on $|\Psi^+\rangle$
+with $A_1 = Z_A$, $A_2 = -Z_A$, $A_3 = \sin\theta\,X_A + \cos\theta\,Z_A$ and
+$B_1 = Z_B$, $B_2 = -Z_B$, $B_3 = \sin\theta\,X_B + \cos\theta\,Z_B$ yields
+vanishing single-body marginals, $+5$ from the four $\{1, 2\} \times \{1, 2\}$
+correlators, and $+2\cos\theta - \cos^2\theta + F_-\sin^2\theta$ from the
+$(2,3), (3,2), (3,3)$ terms, giving $5 + 2\cos\theta - \cos^2\theta +
+F_-\sin^2\theta = 6 + F_-^2/(1 + F_-)$ at $\cos\theta = 1/(1 + F_-)$
+(\texttt{HorizonSubradianceBounds.lean}). At $f = 0, F_- = 1$, multi-start BFGS
+and seesaw optimization on $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ yield
+$6.430045$ (Eq.~9 orientation) and $6.618803$ (singlet orientation).
 \end{proof}
 
 \begin{figure}[t]
@@ -392,13 +406,14 @@ retains $+0.3921$, and Genuine LF retains $+0.4769$.
 \subsection{Operational Cut Placement and Record Actuality}
 \label{sec:cut}
 
-To make precise which propositions behave as settled classical facts after
-horizon interaction without over-interpreting decoherence, consider inserting a
+To make precise which propositions behave as stabilized facts after horizon
+interaction without over-interpreting decoherence, consider inserting a
 non-selective projective measurement (a Heisenberg cut~\cite{kofler2013})
 $\mathcal{D}_R(\rho) = \sum_r \Pi_r \rho \Pi_r$ onto the eigenspaces of a
-classical function $R(c, d)$ of the branch labels $h = (c, d) \in \{\pm 1\}^2$
-prior to superobserver control, and define the operational cut error
-$\delta_R \equiv \|\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R\|_\diamond$.
+coarse-grained function $R(c, d)$ of the branch labels $h = (c, d) \in
+\{\pm 1\}^2$ prior to superobserver control, and define the operational cut
+error $\delta_R \equiv \|\mathcal{E} - \mathcal{E} \circ
+\mathcal{D}_R\|_\diamond$.
 
 \begin{proposition}[Operational Cut Placement]
 \label{prop:cut}
@@ -446,9 +461,8 @@ two nonzero singular values equal $|c_h c_{h'}|$, so $\|\Phi_{\{h,h'\}}\|_\diamo
 yields Eq.~\eqref{eq:cut_sandwich}. Counting the five unordered pairs with
 $S(h) \neq S(h')$ gives $2(f_A + f_B) + F_+$ in Eq.~\eqref{eq:cut_collective},
 while $R = c$ separates $(+1, -1)$ from $(-1, +1)$ (giving $\delta_c \ge F_-$)
-as well as $(+1, +1)$ from $(-1, \pm 1)$ (giving $\delta_c \ge f_A, F_+$). If
-$\delta_c = 0$, then $\mathcal{E} = \mathcal{E} \circ \mathcal{D}_c$ prepares a
-classical record $c$ prior to Alice's choice, satisfying LF; for $S > 2$,
+as well as $(+1, +1)$ from $(-1, \pm 1)$ (giving $\delta_c \ge f_A, F_+$). If $\delta_c = 0$, then $\mathcal{E} = \mathcal{E} \circ \mathcal{D}_c$ pinches
+onto $c$ prior to Alice's choice, satisfying LF; for $S > 2$,
 Theorem~\ref{thm:collective_chsh} gives $F_{\max} \ge \sqrt{S^2/(4\mu^2) - 1}$
 and Item~3 gives $\min(\delta_c, \delta_d) \ge F_{\max}$.
 \end{proof}
@@ -481,14 +495,24 @@ At $N_1 = 8$ and $\gamma = 0.98$, $S = (c + d)/2$ has lower bound $\nu_S =
 incurs $\delta_c = \delta_d = 0.8521$ (\texttt{checks/lf\_subradiant\_checks.py}),
 giving a diamond-norm form of ``correlations without
 correlata''~\cite{mermin1998}. Within the observer-relative framework of
-Ref.~\cite{dibiagio2021, baker2026a}, an exterior observer holding no record of
+Refs.~\cite{dibiagio2021, baker2026a}, an exterior observer holding no record of
 $R(c, d)$ assigns valuation $U$; Proposition~\ref{prop:cut} grades $U$ by the
-largest disturbance $\delta_R$ to later statistics if a record of $R$ were
-inserted. Calling $R$ \emph{latent} when $\delta_R = 0$ and \emph{open}
-otherwise, in the window $1 \ll N_1 \ll (R_H/L)^2$ the relation $S$ is latent
-up to $\mathcal{O}(e^{-N_1/2})$ while $c$ and $d$ remain open by at least $F_-$
-(certified by any LF violation). Latency is a property of the reduced channel
-rather than proof that a classical record exists elsewhere: as shown in
-Sec.~\ref{sec:circuit_qed_analog}, it holds equally when the environment is read
-in a conjugate basis where no record of $S$ exists. Whether $\delta_R$ provides
-a unique partial-leakage grading remains open.
+largest disturbance $\delta_R$ to later statistics if a cut on $R$ were
+inserted, complementing correlation-based non-absoluteness
+measures~\cite{moreno2022} and independent-environment EWFS objectivity
+models~\cite{rivlin2025}. Calling $R$ \emph{latent} when $\delta_R = 0$---which
+enforces Di Biagio and Rovelli's \emph{stable-fact} (law-of-total-probability)
+condition~\cite{dibiagio2021} uniformly across all future operations on the
+laboratories---and \emph{open} otherwise, in the subradiant window
+($f \to 0, F_- \to 1$) the relation $S$ is latent up to $\mathcal{O}(e^{-N_1/2})$
+while $c$ and $d$ remain open by at least $F_-$. Notably, this exhibits a sharp
+local-to-global composition failure: each friend's record is individually
+decohered ($f \to 0$) when tested in its own laboratory alone, yet the pair
+remains jointly open ($\delta_c, \delta_d \ge F_- \to 1$) and violates Local
+Friendliness---an EWFS counterpart of the split between composite objectivity
+and classicality in collective Quantum Darwinism~\cite{cakmak2021}. Latency is a
+property of the reduced channel rather than proof that a stabilized record
+exists elsewhere: as shown in Sec.~\ref{sec:circuit_qed_analog}, it holds
+equally when the environment is read in a conjugate basis where no record of $S$
+exists. Whether $\delta_R$ provides a unique partial-leakage grading remains
+open.
