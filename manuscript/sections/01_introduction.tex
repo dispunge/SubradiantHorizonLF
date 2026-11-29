@@ -9,34 +9,38 @@ later distilled the issue~\cite{einstein1948}, his dissatisfaction with
 textbook quantum theory rested on two distinct physical principles:
 \emph{locality}, that no intervention in spacetime region $\mathcal{O}_A$ can
 instantaneously alter the physical state of a spacelike-separated region
-$\mathcal{O}_B$; and \emph{separability}, that spatially separated systems
-always possess independent, standalone states of affairs prior to comparison.
-Bell's theorem~\cite{bell1964} and modern Extended Wigner's Friend Scenarios
-(EWFS)~\cite{wigner1961, brukner2018, frauchiger2018, bong2020} proved that no
-theory reproducing quantum correlations can retain both principles. Under the
-Local Friendliness (LF) no-go theorem~\cite{bong2020}, preserving relativistic
-Local Agency without superluminal signaling requires abandoning the
-\emph{Absoluteness of Observed Events} (AOE)---replacing global truth slices
-with observer-indexed local record algebras that need only agree when brought
-into a shared causal future~\cite{baker2026a}.
+$\mathcal{O}_B$; and \emph{separability}~\cite{howard1985}, that spatially
+separated systems always possess independent, standalone states of affairs prior
+to comparison. Bell's theorem~\cite{bell1964} and modern Extended Wigner's
+Friend Scenarios (EWFS)~\cite{wigner1961, brukner2018, frauchiger2018, bong2020}
+proved that no theory reproducing quantum correlations can retain both
+principles. Under the Local Friendliness (LF) no-go theorem~\cite{bong2020},
+preserving relativistic Local Agency without superluminal signaling requires
+abandoning the \emph{Absoluteness of Observed Events} (AOE)---replacing global
+truth slices with observer-indexed local record algebras that need only agree
+when brought into a shared causal future~\cite{baker2026a}.
 
 Giving up global separability, however, leaves an intuitive mechanical puzzle:
 if entangled particles carry no pre-written directional lookup tables from
 their source, how does a purely local creation event enforce nonclassical
-correlations across arbitrary future detector angles? Feynman's path-integral
-account of optical reflection~\cite{feynman1948, feynman1985} offers a concrete
-physical heuristic. A mirror produces a sharp equal-angle bounce not by
-steering individual photons along a single ray, but because an uncommitted
-photon explores all trajectories across the surface and off-angle paths cancel
-by destructive interference---provided the mirror leaks zero ``which-spot''
-record to its environment. In a spin-singlet pair, conservation of angular
-momentum at creation imprints an analogous $180^\circ$ exchange anti-symmetry
-while leaving every single-party spin direction objectively uncommitted. As
-long as neither laboratory leaks distinguishing path information to its
-environment (leakage $\ell = \sqrt{1 - f^2} \to 0$), uncommitted spin branches
-interfere when classical records later meet inside an overlapping future light
-cone, canceling symmetry-violating outcomes without hidden variables or action
-at a distance.
+correlations across arbitrary future detector angles? As a physical heuristic,
+Feynman's path-integral account of optical reflection~\cite{feynman1948,
+feynman1985} offers a concrete picture. A mirror produces a sharp equal-angle
+bounce not by steering individual photons along a single ray, but because an
+uncommitted photon explores all trajectories across the surface and off-angle
+paths cancel by destructive interference---provided the mirror leaks zero
+``which-spot'' record to its environment. In a spin-singlet pair, conservation
+of angular momentum at creation imprints an analogous $180^\circ$ exchange
+anti-symmetry while leaving every single-party spin direction objectively
+uncommitted. As long as neither laboratory leaks distinguishing path information
+to its environment (leakage $\ell = \sqrt{1 - f^2} \to 0$), uncommitted spin
+branches interfere when classical records later meet inside an overlapping
+future light cone, canceling symmetry-violating outcomes without hidden
+variables or action at a distance. In the Heisenberg picture this locality is
+explicit: each laboratory's operators evolve under local couplings alone
+(Sec.~\ref{sec:heisenberg}), as emphasized generally by Deutsch and
+Hayden~\cite{deutsch2000} (see Ref.~\cite{timpson2005} for a critical
+assessment).
 
 The present work originated from pushing that mirror-symmetry heuristic one
 step further via an intentionally naive physical question---posed initially
@@ -51,110 +55,115 @@ numerical optimization, and machine-checked formal proof revealed a genuine
 dynamical effect within standard quantum theory and general relativity that
 independent-bath models miss.
 
-For nearly nine decades of open-system and decoherence physics, adding more
-observers or moving closer to a gravitational horizon has been expected to
-accelerate the onset of classicality. When two Wigner's-friend laboratories
-leak into independent local environments, adding a second friend indeed squares
-the coherence penalty, suppressing leading LF polytope violations from
-quadratic ($\mathcal{O}(f^2)$) to quartic ($\mathcal{O}(f^4)$) order as
-coherence retention $f \to 0$~\cite{baker2026a}. Here we demonstrate that near
-a shared Killing horizon, this noise hierarchy \emph{inverts completely}.
-Consider two laboratories hovering at separation $L \ll R_H$ outside a black
-hole, Rindler, or cosmological Killing horizon of curvature scale $R_H$. By the
-Danielson--Satishchandran--Wald (DSW) mechanism~\cite{danielson2022,
-danielson2023, danielson2025}, a single friend's record branch carries an
-uncancelled electric dipole or mass quadrupole whose long-time field wakes
-radiate soft photons or soft gravitons across the horizon, driving
-single-laboratory coherence to zero ($f \to 0$) and extinguishing any
-one-friend LF violation. By contrast, when two laboratories register
-anti-aligned singlet records along parallel axes, their total electric dipole
-vanishes identically and---for isolated laboratories conserving internal mass
-and center of mass---their translation-invariant mass quadrupole cancels as
-well. Soft-horizon radiation is pushed up to electric quadrupole and mass
-octupole order, suppressing the decoherence rate by $(L/R_H)^2$ and forming a
-gravitational and electromagnetic Dicke-subradiant subspace~\cite{dicke1954,
-lidar1998}.
+In open quantum systems, collective coupling to a shared bath is well known to
+alter single-body decay laws by creating decoherence-free subspaces
+(DFS)~\cite{dicke1954, zanardi1997, lidar1998}: two-ion DFS memories outlive
+single-ion coherence~\cite{kielpinski2001} while aligned states suffer
+superdecoherence~\cite{monz2011}, and co-accelerating gapped two-level detectors
+($\omega_0 > 0$) experience correlated resonant Unruh
+transitions~\cite{benatti2004, hu2015, yang2016}. Horizon decoherence in the
+sense of Danielson, Satishchandran, and Wald (DSW)~\cite{danielson2022,
+danielson2023, danielson2025, gralla2024, wilsongerow2024, danielson2025b}
+is the zero-frequency ($\omega \to 0^+$) pure-dephasing limit of the same
+worldline correlators, requiring no internal energy gap, acting on pointers that
+never make an internal transition, and arising from long-range Coulombic and
+Newtonian horizon wakes rather than inertial thermal noise at the Unruh
+temperature~\cite{wilsongerow2024}; to our knowledge, it has been analyzed only
+for single superposed bodies. When two
+Wigner's-friend laboratories leak into independent environments, adding a second
+friend compounds the loss of nonclassicality from $\mathcal{O}(f^2)$ to
+$\mathcal{O}(f^4)$~\cite{baker2026a}. Here we determine what shared
+Killing-horizon memory does to Local Friendliness tests: on anti-aligned singlet
+branches, both the total electric dipole and---for isolated laboratories
+conserving mass and center of mass---the translation-invariant gravitational
+mass quadrupole cancel identically, suppressing soft-photon and soft-graviton
+emission by $(L/R_H)^2$ and inverting the survival hierarchy between one-record
+and two-record LF tests.
 
-The scientific and historical significance of this hierarchy inversion can be
-stated plainly. Even after horizon radiation has completely destroyed every
-individual observer's local quantum coherence with the exterior universe
-($f \to 0$), a pair of observers sharing an anti-aligned conservation symmetry
-protects its joint nonclassicality and violates Local Friendliness inequalities
-for $(R_H/L)^2 \gg 1$ times longer. Nature thus preserves Einstein's demand for
-strict light-cone locality not by endowing separated objects with standalone
-classical properties, but by shielding relational symmetries that carry zero
-leading multipole charge relative to exterior horizons until their records meet
-in a common causal future. Crucially, testing this wave-cancellation mechanism
-does not require hovering near an astrophysical black hole: by the DSW local
-bath equivalence theorem~\cite{danielson2025}, the exact collective channel and
-hierarchy inversion map onto two superconducting friend circuits coupled to a
-shared microwave waveguide, yielding a clean, falsifiable hardware prediction
-accessible to current processors~\cite{laux2026}.
+The foundational content and scope of this hierarchy inversion can be stated
+precisely. In the subradiant holding window $1 \ll N_1(T) \ll (R_H/L)^2$,
+horizon radiation strips away unshielded single-flip coherences and dresses each
+individual laboratory's local operators ($\omega(W_j) = f \to 0$), while leaving
+the differential anti-aligned subspace nearly unentangled with the horizon
+($F_- \to 1$). Quantitatively, we show via diamond-norm cut bounds
+(Sec.~\ref{sec:cut}) that inserting a projective collapse onto the collective
+record $c + d$ alters all future joint statistics by at most
+$\mathcal{O}(e^{-N_1/2})$, whereas collapsing either friend's individual outcome
+$c$ or $d$ destroys an observable LF violation of up to $2\sqrt{2} - 2$
+(partner-shielded Semi-Brukner) or $1/2$ (symmetric two-friend Brukner). Within
+frameworks tying actuality to irreversible record
+stabilization~\cite{dibiagio2021, baker2026a}, the relational fact that two
+outcomes are opposite stabilizes in the exterior algebra $(R_H/L)^2/(2\kappa)$
+times faster than either outcome stabilizes individually---an operational
+realization of ``correlations without correlata''~\cite{mermin1998}. At the same
+time, this mechanism is a collective decoherence-free subspace: it governs
+\emph{which} records stabilize in the horizon algebra rather than why single
+outcomes occur, and relativistic no-signaling holds independently via
+microcausality. Because horizon decoherence is governed locally by the
+low-frequency field correlator~\cite{danielson2025, biggs2024}, the same
+four-branch channel can be emulated on current superconducting processors using
+a shared microwave resonator~\cite{riste2013, roch2014, laux2026}.
 
 Concretely, we establish four results:
 \begin{enumerate}
-    \item \textbf{Collective Horizon Channel and Multipole Cancellation
-    (Sec.~\ref{sec:horizon_channel}):} Modeling two $(3,3,2,2)$ EWFS
+    \item \textbf{Collective Horizon Channel, Exact Rindler Overlaps, and
+    Heisenberg Tags (Sec.~\ref{sec:horizon_channel}):} For two $(3,3,2,2)$ EWFS
     laboratories held for proper time $T \gg R_H/c$ at separation $L \ll R_H$
-    outside a Killing horizon, we derive the exact four-branch coherent-state
-    Gram dephasing channel $\mathcal{E}_{\phi_{\mathrm{int}}}(\rho) =
-    G(\phi_{\mathrm{int}}) \circ \rho$ parameterized by single-laboratory soft
-    quantum counts $N_A, N_B \ge 0$ ($f_{A,B} = e^{-N_{A,B}/2}$), spatial
-    horizon-mode overlap $\gamma \in [-1, 1]$, and conservative lab-to-lab
-    static coupling phase $\phi_{\mathrm{int}}$. On anti-aligned singlet
-    branches, both electric-dipole and translation-invariant mass-quadrupole
-    differences vanish, yielding $1 - \gamma \sim (L/R_H)^2$ and subradiant
-    coherence $F_- = f^{2(1-\gamma)} = \exp[-\mathcal{O}(L^2/R_H^2) N_1(T)]$,
-    while aligned branches suffer $4\times$ superradiant enhancement
-    ($F_+ = f^{2(1+\gamma)} \to f^4$). We formulate explicit causal guardrails
-    ensuring Local Agency whenever superobserver choices and reversals execute
-    within spacelike diamonds $\delta t < L/c$.
+    outside a Killing horizon, we derive the four-branch coherent-state Gram
+    channel $\mathcal{E}_{\phi_{\mathrm{int}}}(\rho) = G(\phi_{\mathrm{int}})
+    \circ \rho$ and evaluate the Rindler spatial overlap $\gamma(L/R_H)$ in
+    closed form via KMS-shifted contour integrals (Sec.~\ref{sec:rindler_overlap}
+    and Appendix~\ref{app:overlap_functions}), fixing all ten quadratic
+    suppression coefficients $\kappa$ across transverse and longitudinal
+    multipole orientations ($\kappa \in \{3/10, 4/5, 9/10\}$ for transverse
+    dipoles and $\{3/7, 27/14, 15/7\}$ for mass quadrupoles). In the Heisenberg
+    picture (Sec.~\ref{sec:heisenberg}), common-mode horizon phase tags cancel
+    on $\sigma_A^- \sigma_B^+$, extending coherence lifetimes by
+    $(R_H/L)^2/(2\kappa)$, while spacelike reversal ($\delta t < L/c$) imposes
+    the radiative switching bound $\alpha_q (s/L)^2 \ll 1$
+    (Sec.~\ref{sec:causal_guardrails}).
 
-    \item \textbf{Exact Collective-Horizon CHSH Theorem and Static-$ZZ$
-    Invariance (Sec.~\ref{sec:collective_bounds}):} For any parity-symmetric
-    completely positive trace-preserving (CPTP) pure-dephasing channel---with
-    the DSW horizon channel as a special case---and any two-qubit state mixed
-    with white noise at visibility $\mu \in (0, 1]$, we prove via a
-    Cosine--Sine and Schur-complement reduction that all CHSH-type two-friend
-    functionals (Brukner, Bell non-LF, and two-friend Semi-Brukner) obey
-    the exact tight bound
+    \item \textbf{Exact Collective-Horizon CHSH Theorem and General Gram
+    Conjecture (Sec.~\ref{sec:collective_bounds}):} For any parity-symmetric
+    completely positive trace-preserving (CPTP) pure-dephasing channel, any
+    static $ZZ$ phase $\phi_{\mathrm{int}} \in \mathbb{R}$, and any two-qubit
+    Werner state of visibility $\mu \in (0, 1]$, we prove via a Cosine--Sine and
+    Schur-complement reduction that all CHSH-type functionals (Brukner, Bell
+    non-LF, and Semi-Brukner) obey
     \begin{equation}
-        S \le 2\mu\sqrt{1 + \max(F_-, F_+)^2},
+        S \;\le\; \max\bigl\{\,2,\; 2\mu\sqrt{1 + \max(F_-, F_+)^2}\,\bigr\},
         \label{eq:intro_collective_bound}
     \end{equation}
-    recovering $2\mu\sqrt{1 + f_A^2 f_B^2}$~\cite{baker2026a} at $\gamma = 0$.
-    Because diagonal static $Z_A Z_B$ evolution commutes with Hadamard
-    dephasing and preserves the maximally mixed state, the state-maximized
-    ceiling~\eqref{eq:intro_collective_bound} holds identically across all
-    $\phi_{\mathrm{int}} \in \mathbb{R}$, while on the singlet subspace static
-    $1/L^3$ Coulomb and $1/L^5$ Newtonian forces factor out as a trivial global
-    phase at every hold time $T \ge 0$.
+    and $S \le 2\mu\sqrt{1 + \max(F_-, F_+)^2}$ for traceless observables (in
+    particular whenever $S > 2$), recovering $2\mu\sqrt{1 + f_A^2 f_B^2}$~\cite{baker2026a}
+    at $\gamma = 0$. Numerical evidence across general Stinespring environments
+    supports the same ceiling for arbitrary four-branch Gram matrices
+    (Conjecture~\ref{conj:general_gram}).
 
-    \item \textbf{Subradiant Hierarchy Inversion Plateaus
-    (Sec.~\ref{sec:collective_bounds}):} In the subradiant holding window
-    $1 \ll N_1(T) \ll (R_H/L)^2$, single-flip coherences decay at the unshielded
-    rate $f \to 0$ for every $\gamma$, driving the one-friend Semi-Brukner
-    maximum $2\sqrt{1 + f^2} \to 2$ (zero violation). Simultaneously, $F_- \to
-    1$ locks two-friend Brukner onto the analytical collinear lower bound
-    $S_{\mathrm{Bruk}} \ge 2 + F_-^2/(1 + F_-) \to 5/2 = 2.500$ ($+0.500$
-    violation excess) and sustains Bong~\emph{et al.}'s Genuine LF facet at
-    $6.430$ in standard polarity and $6.619$ under singlet-aligned polarity
-    (analytical collinear bound $6 + F_-^2/(1 + F_-) \to 13/2 = 6.500$, classical
-    bound $6$).
+    \item \textbf{Two-Tier Subradiant Hierarchy Inversion, Exact Brukner
+    Plateau, and Operational Cut Placement (Sec.~\ref{sec:collective_bounds}):}
+    In the subradiant window $1 \ll N_1(T) \ll (R_H/L)^2$, one-friend
+    Semi-Brukner collapses to $2\sqrt{1 + f^2} \to 2$, whereas adding an
+    anti-aligned partner record restores Semi-Brukner to $2\sqrt{1 + F_-^2} \to
+    2\sqrt{2}$ (Corollary~\ref{cor:sb_inversion}). For symmetric two-observer
+    tests reading both friends, we prove in arbitrary Hilbert-space dimension
+    that Brukner is bounded by $2 + F_-^2/(1 + F_-) \le S_{\mathrm{Bruk}}^{\max}
+    \le 2 + F_-^2/(1 + F_-) + 2(f_A + f_B) + F_+$, locking onto $5/2 = 2.500$ as
+    $f \to 0, F_- \to 1$ (Theorem~\ref{thm:exact_plateau}), while Genuine LF
+    reaches $6.619$ ($6.430$ in fixed Eq.~9 orientation; Proposition~\ref{prop:hierarchy_inversion}).
+    Diamond-norm bounds (Proposition~\ref{prop:cut}) certify that collective
+    parity/sum cuts incur $\mathcal{O}(f)$ error while single-outcome cuts fail
+    by $\ge F_{\max}$.
 
-    \item \textbf{Superconducting Waveguide Analog and Formal Verification
-    (Sec.~\ref{sec:regimes_and_analog}):} Mapping $\gamma_{\mathrm{wg}} =
-    \cos(k_0 d)$ and passive exchange coupling $J = \frac{1}{2}\Gamma_{\mathrm{coll}}
-    \sin(k_0 d)$ onto two friend qubits coupled to a 1D transmission line at
-    magic spacing $d = n\lambda_0$ (or $d = n\lambda_0/2$ under two-photon
-    dispersive coupling) gives $\gamma = \Gamma_{\mathrm{coll}}/
-    (\Gamma_{\mathrm{coll}} + \Gamma_{\mathrm{loc}}) \to 1$ with $J = 0$,
-    enabling a direct hardware demonstration of hierarchy inversion as a
-    function of hold time $T$. All algebraic Cosine--Sine certificates,
-    Schur-complement singular-value bounds, static-$ZZ$ commutation identities,
-    and subradiant lower bounds are formally machine-checked in Lean~4
-    (\texttt{HorizonSubradianceBounds.lean} with \texttt{Mathlib}, zero
-    \texttt{sorry} axioms) and numerically cross-checked by open-source Python
-    optimization suites (\texttt{lf\_horizon\_subradiance.py},
-    \texttt{lf\_waveguide\_analog.py}).
+    \item \textbf{Circuit-QED Realizations and Machine-Checked Proofs
+    (Sec.~\ref{sec:regimes_and_analog}):} We analyze a shared on-resonance
+    driven bus resonator ($\chi \ll \kappa_c$), a parametrically modulated 1D
+    waveguide at magic spacing $d = n\lambda_0$, $T_1$ amplitude-damping
+    tolerances ($\Gamma_{\mathrm{coll}} T_1 \gg 1$), and a zero-overhead
+    correlated virtual-$Z$ unitary emulation benchmark. Core scalar inequalities
+    are formally verified in Lean~4 (\texttt{HorizonSubradianceBounds.lean} and
+    \texttt{ExactPlateau.lean} with \texttt{Mathlib}, zero \texttt{sorry}
+    axioms) and cross-checked by open-source Python/SymPy suites
+    (\texttt{lf\_horizon\_subradiance.py}, \texttt{lf\_waveguide\_analog.py},
+    \texttt{checks/}).
 \end{enumerate}

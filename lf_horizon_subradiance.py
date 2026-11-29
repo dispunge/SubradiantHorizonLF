@@ -13,10 +13,11 @@ Verifies:
    rho -> G(phi_int) o rho via explicit Kraus decomposition.
 2. Exact recovery of independent-bath (gamma = 0, phi_int = 0) two-friend bounds
    from v1.1.1 (CovariantRecordHorizonsAAE Table II).
-3. Exact general two-qubit CHSH bound S <= 2 * mu * sqrt(1 + max(F_-, F_+)^2)
-   for pure collective dephasing (phi_int = 0), via both a 10^6-point vectorized
-   stress test of the O(3) Cosine--Sine / Schur-complement inequalities and
-   multi-start seesaw saturation across symmetric and asymmetric (N_A, N_B, gamma).
+3. Exact general two-qubit CHSH bound S <= max{2, 2 * mu * sqrt(1 + max(F_-, F_+)^2)}
+   over all +-1-valued qubit observables (and S <= 2 * mu * sqrt(1 + max(F_-, F_+)^2)
+   for traceless observables, in particular whenever S > 2), via a 10^6-point
+   vectorized stress test of the O(3) Cosine--Sine / Schur-complement inequalities,
+   constant-observable verification at mu < 1, and multi-start seesaw saturation.
 4. Conservative static-ZZ phase structure (phi_int != 0 vs. phi_int = 0):
    - Exact commutation E_phi(rho) = E_0(U_int rho U_int^dagger): Theorem 1 holds
      globally across ALL phi_int in R when optimizing over all two-qubit states.
@@ -25,11 +26,11 @@ Verifies:
      via static ZZ entangling dynamics while still obeying S <= 2*sqrt(1 + f^4).
    - Singlet & subradiant horizon window: exact phi_int-invariance of |Psi^-> at
      all hold times T and of all asymptotic subradiant plateaus (f -> 0, gamma -> 1).
-5. Hierarchy inversion in the subradiant window (f -> 0, gamma -> 1):
+5. Exact Brukner plateau (Theorem 2) and two-tier hierarchy inversion (f -> 0, gamma -> 1):
    - One-friend Semi-Brukner drops to 2.000 (no violation),
-   - Two-friend Brukner locks onto 2.500 (+0.500 excess),
-   - Two-friend Semi-Brukner & Bell non-LF retain 2*sqrt(2) (+0.828 excess),
-   - Genuine LF retains +0.4300 (standard Eq. 9 polarity) / +0.6188 (singlet polarity).
+   - Partner-shielded two-friend Semi-Brukner & Bell non-LF retain 2*sqrt(2) (+0.8284 excess),
+   - Two-friend Brukner locks onto exact dimension-independent 2 + F_-^2/(1+F_-) -> 2.500,
+   - Genuine LF retains +0.4300 (Eq. 9 orientation) / +0.6188 (singlet orientation / facet class).
 
 Usage:
     python3 lf_horizon_subradiance.py
@@ -130,16 +131,25 @@ def kraus_from_gram(g_mat: np.ndarray) -> List[np.ndarray]:
     return kraus
 
 
-def one_friend_bound(f_a: float, mu: float = 1.0) -> float:
+def one_friend_bound(f_a: float, mu: float = 1.0, allow_constant: bool = True) -> float:
     """Exact one-friend Semi-Brukner maximum: Bob has no friend (N_B = 0), so gamma drops out."""
-    return 2.0 * mu * math.sqrt(1.0 + f_a * f_a)
+    traceless = 2.0 * mu * math.sqrt(1.0 + f_a * f_a)
+    return max(2.0, traceless) if allow_constant else traceless
 
 
-def collective_chsh_bound(n_a: float, n_b: float, gamma: float, mu: float = 1.0) -> float:
-    """Exact two-qubit bound 2 * mu * sqrt(1 + max(F_-, F_+)^2) for pure collective dephasing (phi_int = 0)."""
+def collective_chsh_traceless_bound(n_a: float, n_b: float, gamma: float, mu: float = 1.0) -> float:
+    """Exact two-qubit bound 2 * mu * sqrt(1 + max(F_-, F_+)^2) over traceless Bloch observables."""
     _, _, f_plus, f_minus = coherence_factors(n_a, n_b, gamma)
     f_max = max(f_plus, f_minus)
     return 2.0 * mu * math.sqrt(1.0 + f_max * f_max)
+
+
+def collective_chsh_bound(
+    n_a: float, n_b: float, gamma: float, mu: float = 1.0, allow_constant: bool = True
+) -> float:
+    """Exact Theorem 1 bound max{2, 2 * mu * sqrt(1 + max(F_-, F_+)^2)} over all +-1 qubit observables."""
+    traceless = collective_chsh_traceless_bound(n_a, n_b, gamma, mu=mu)
+    return max(2.0, traceless) if allow_constant else traceless
 
 
 def collinear_subradiant_bound(f_minus: float, classical_bound: float) -> float:
@@ -195,6 +205,12 @@ def matrix_sign(herm: np.ndarray) -> np.ndarray:
     return (vecs * np.where(vals >= 0.0, 1.0, -1.0)) @ vecs.conj().T
 
 
+def traceless_sign(herm: np.ndarray) -> np.ndarray:
+    """Maximize Re Tr[herm @ O] over traceless Hermitian involutions O (eigenvalues +1 and -1)."""
+    vals, vecs = np.linalg.eigh((herm + herm.conj().T) / 2.0)
+    return (vecs * np.array([-1.0, 1.0])) @ vecs.conj().T
+
+
 def _singlet_seed(f_minus: float, singlet_glf: bool) -> Tuple[Dict[int, np.ndarray], Dict[int, np.ndarray]]:
     """Analytical collinear seed in the anti-aligned singlet sector."""
     cos_t = 1.0 / (1.0 + f_minus)
@@ -216,11 +232,13 @@ def seesaw_collective(
     restarts: int = 50,
     f_minus_hint: float = 0.5,
     singlet_glf: bool = False,
+    allow_constant: bool = True,
 ) -> float:
     """Maximize a two-friend functional under rho -> G o rho over two-qubit states and +-1 observables."""
     c_arr = np.array(coeffs, dtype=float)
     eye4 = np.eye(4, dtype=complex)
     best = -math.inf
+    proj_fn = matrix_sign if allow_constant else traceless_sign
 
     for trial in range(restarts + 2):
         if trial == 0:
@@ -234,16 +252,16 @@ def seesaw_collective(
         else:
             obs_a, obs_b = {0: I2, 1: Z}, {0: I2, 1: Z}
             for k in (2, 3):
-                if rng.random() < 0.2:
+                if allow_constant and rng.random() < 0.2:
                     obs_a[k] = I2 * (1.0 if rng.random() < 0.5 else -1.0)
                 else:
                     ha = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2))
-                    obs_a[k] = matrix_sign(ha + ha.conj().T)
-                if rng.random() < 0.2:
+                    obs_a[k] = traceless_sign(ha + ha.conj().T)
+                if allow_constant and rng.random() < 0.2:
                     obs_b[k] = I2 * (1.0 if rng.random() < 0.5 else -1.0)
                 else:
                     hb = rng.normal(size=(2, 2)) + 1j * rng.normal(size=(2, 2))
-                    obs_b[k] = matrix_sign(hb + hb.conj().T)
+                    obs_b[k] = traceless_sign(hb + hb.conj().T)
 
         prev = -math.inf
         for it in range(350):
@@ -262,19 +280,23 @@ def seesaw_collective(
             rho_in = mu * np.outer(psi, psi.conj()) + (1.0 - mu) * eye4 / 4.0
             rho_deph = (g_mat * rho_in).reshape(2, 2, 2, 2)
             for x in (2, 3):
-                grad = sum(
+                terms = [
                     c_arr[x, y] * np.einsum("abcd,db->ac", rho_deph, obs_b[y])
                     for y in range(4) if c_arr[x, y]
-                )
-                if np.linalg.norm(grad) > 1e-15:
-                    obs_a[x] = matrix_sign(grad)
+                ]
+                if terms:
+                    grad = sum(terms)
+                    if np.linalg.norm(grad) > 1e-15:
+                        obs_a[x] = proj_fn(grad)
             for y in (2, 3):
-                grad = sum(
+                terms = [
                     c_arr[x, y] * np.einsum("abcd,ca->bd", rho_deph, obs_a[x])
                     for x in range(4) if c_arr[x, y]
-                )
-                if np.linalg.norm(grad) > 1e-15:
-                    obs_b[y] = matrix_sign(grad)
+                ]
+                if terms:
+                    grad = sum(terms)
+                    if np.linalg.norm(grad) > 1e-15:
+                        obs_b[y] = proj_fn(grad)
         best = max(best, prev)
     return best
 
@@ -331,6 +353,40 @@ def self_test(rng: np.random.Generator) -> dict:
             assert lower - 1e-9 <= bruk <= exact + 1e-10, (lower, bruk, exact)
     report["collective_chsh_bound_max_err"] = worst_chsh
     assert worst_chsh < 1e-9, worst_chsh
+
+    # (d2) Unconditional mu < 1 check (Fix C1): constant +-I_2 vs traceless observables
+    g_c1 = np.array([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.3, 0.0], [0.0, 0.3, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], dtype=complex)
+    mu_c1 = 0.6
+    ceil_traceless_c1 = 2.0 * mu_c1 * math.sqrt(1.0 + 0.3 ** 2)
+    bruk_c1_unrestricted = seesaw_collective(
+        FUNCTIONALS["Brukner (2F)"][0], g_c1, rng, mu=mu_c1, restarts=35, f_minus_hint=0.3, allow_constant=True
+    )
+    bruk_c1_traceless = seesaw_collective(
+        FUNCTIONALS["Brukner (2F)"][0], g_c1, rng, mu=mu_c1, restarts=35, f_minus_hint=0.3, allow_constant=False
+    )
+    sb_c1_traceless = seesaw_collective(
+        FUNCTIONALS["Semi-Brukner (2F)"][0], g_c1, rng, mu=mu_c1, restarts=35, f_minus_hint=0.3, allow_constant=False
+    )
+    assert abs(bruk_c1_unrestricted - (1.0 + mu_c1)) < 1e-9 and bruk_c1_unrestricted <= 2.0 + 1e-12
+    assert bruk_c1_traceless <= ceil_traceless_c1 + 1e-10
+    assert abs(sb_c1_traceless - ceil_traceless_c1) < 1e-9
+    report["mu_lt_1_constant_obs_brukner"] = bruk_c1_unrestricted
+    report["mu_lt_1_traceless_ceiling"] = ceil_traceless_c1
+
+    # (d3) Exact Brukner plateau Theorem 2 (ExactPlateau.lean): 2 + F_-^2 / (1 + F_-) at f_A = f_B = F_+ = 0
+    worst_plateau = 0.0
+    for fm_test in (0.2, 0.5, 0.8, 1.0):
+        g_plat = np.array(
+            [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, fm_test, 0.0], [0.0, fm_test, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]],
+            dtype=complex,
+        )
+        opt_plat = seesaw_collective(
+            FUNCTIONALS["Brukner (2F)"][0], g_plat, rng, restarts=50, f_minus_hint=fm_test
+        )
+        exact_plat = collinear_subradiant_bound(fm_test, 2.0)
+        worst_plateau = max(worst_plateau, abs(opt_plat - exact_plat))
+    assert worst_plateau < 1e-9, worst_plateau
+    report["exact_brukner_plateau_max_err"] = worst_plateau
 
     # (e) Static ZZ commutation identity & short-hold product-state entangling witness
     #     E_phi(rho) = E_0(U_int rho U_int^dagger) => global state optimum is phi_int-invariant,
@@ -414,36 +470,51 @@ def main() -> None:
           f"GLF (Eq.9) = {rep['subradiant_limit_glf_eq9']:.6f}, "
           f"GLF (singlet) = {rep['subradiant_limit_glf_singlet']:.6f}")
 
-    # Sweep holding depth N_1 = 2 * ln(1/f) at fixed L / R_H -> gamma = 1 - (L/R_H)^2
-    gamma_horizon = 0.98  # e.g., L / R_H ~ 0.14
+    # Sweep holding depth N_1 = 2 * ln(1/f) at fixed L / R_H -> gamma = 1 - kappa * (L/R_H)^2
+    gamma_horizon = 0.98
     n_grid = [0.0, 0.2, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
     print(f"\n[2] Hierarchy Inversion Sweep at Shared-Horizon Overlap gamma = {gamma_horizon:.2f} (mu = 1)")
-    header = (f"  {'N_1':>5} {'f_1':>8} {'F_minus':>8} | {'1F Semi-Bruk':>12} "
-              f"{'2F Brukner':>12} {'2F GLF (Eq9)':>13} {'2F GLF (sing)':>13}")
+    header = (
+        f"  {'N_1':>5} {'f_1':>8} {'F_minus':>8} | {'1F Semi-Bruk':>12} {'2F Semi-Bruk':>12} "
+        f"{'2F Brukner':>12} {'2F GLF (max)':>13} {'2F GLF (Eq9)':>13} {'2F GLF (sing)':>13}"
+    )
     print(header)
     print("  " + "-" * (len(header) - 2))
 
     sweep_rows = []
     for n1 in n_grid:
-        f1, _, _, f_minus = coherence_factors(n1, n1, gamma_horizon)
+        f1, _, f_plus, f_minus = coherence_factors(n1, n1, gamma_horizon)
         g_mat = gram_matrix(n1, n1, gamma_horizon)
         ex_1f = one_friend_bound(f1) - 2.0
+        ex_2f_sb_exact = collective_chsh_bound(n1, n1, gamma_horizon) - 2.0
+        ex_2f_sb = seesaw_collective(FUNCTIONALS["Semi-Brukner (2F)"][0], g_mat, rng, f_minus_hint=f_minus) - 2.0
+        assert abs(ex_2f_sb - ex_2f_sb_exact) < 1e-9, (ex_2f_sb, ex_2f_sb_exact)
         ex_bruk = seesaw_collective(FUNCTIONALS["Brukner (2F)"][0], g_mat, rng, f_minus_hint=f_minus) - 2.0
+        assert (
+            collinear_subradiant_bound(f_minus, 0.0) - 1e-9
+            <= ex_bruk
+            <= collinear_subradiant_bound(f_minus, 0.0) + 4.0 * f1 + f_plus + 1e-9
+        )
         ex_glf9 = seesaw_collective(FUNCTIONALS["Genuine LF (Eq. 9)"][0], g_mat, rng, f_minus_hint=f_minus) - 6.0
         ex_glfs = seesaw_collective(
             FUNCTIONALS["Genuine LF (singlet)"][0], g_mat, rng, f_minus_hint=f_minus, singlet_glf=True
         ) - 6.0
+        ex_glf_max = max(ex_glf9, ex_glfs)
         sweep_rows.append({
             "N_1": n1,
             "f_1": f1,
             "F_minus": f_minus,
             "excess_1F_SB": ex_1f,
+            "excess_2F_SB": ex_2f_sb,
             "excess_2F_Brukner": ex_bruk,
+            "excess_2F_GLF_max": ex_glf_max,
             "excess_2F_GLF_eq9": ex_glf9,
             "excess_2F_GLF_singlet": ex_glfs,
         })
-        print(f"  {n1:5.1f} {f1:8.5f} {f_minus:8.5f} | {ex_1f:+12.6f} "
-              f"{ex_bruk:+12.6f} {ex_glf9:+13.6f} {ex_glfs:+13.6f}")
+        print(
+            f"  {n1:5.1f} {f1:8.5f} {f_minus:8.5f} | {ex_1f:+12.6f} {ex_2f_sb:+12.6f} "
+            f"{ex_bruk:+12.6f} {ex_glf_max:+13.6f} {ex_glf9:+13.6f} {ex_glfs:+13.6f}"
+        )
 
     if args.plot:
         import matplotlib
@@ -458,26 +529,26 @@ def main() -> None:
             np.linspace(1.25, 4.0, 12),
             np.linspace(4.5, 16.0, 24),
         ])
-        d_1f, d_bruk, d_glfs = [], [], []
+        d_1f, d_2f_sb, d_bruk, d_glf = [], [], [], []
         for n_val in n_dense:
             nv = float(n_val)
             f1_d, _, _, fm_d = coherence_factors(nv, nv, gamma_horizon)
             g_d = gram_matrix(nv, nv, gamma_horizon)
             d_1f.append(max(1e-6, one_friend_bound(f1_d) - 2.0))
+            d_2f_sb.append(collective_chsh_bound(nv, nv, gamma_horizon) - 2.0)
             d_bruk.append(
                 seesaw_collective(FUNCTIONALS["Brukner (2F)"][0], g_d, rng, restarts=30, f_minus_hint=fm_d) - 2.0
             )
-            d_glfs.append(
-                seesaw_collective(
-                    FUNCTIONALS["Genuine LF (singlet)"][0],
-                    g_d,
-                    rng,
-                    restarts=30,
-                    f_minus_hint=fm_d,
-                    singlet_glf=True,
-                )
-                - 6.0
-            )
+            g9_d = seesaw_collective(FUNCTIONALS["Genuine LF (Eq. 9)"][0], g_d, rng, restarts=30, f_minus_hint=fm_d) - 6.0
+            gs_d = seesaw_collective(
+                FUNCTIONALS["Genuine LF (singlet)"][0],
+                g_d,
+                rng,
+                restarts=30,
+                f_minus_hint=fm_d,
+                singlet_glf=True,
+            ) - 6.0
+            d_glf.append(max(g9_d, gs_d))
 
         table_ns = {0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0}
         mk_rows = [r for r in sweep_rows if round(r["N_1"], 2) in table_ns]
@@ -485,34 +556,20 @@ def main() -> None:
 
         fig, ax = plt.subplots(figsize=(6.8, 4.4))
         ax.plot(n_dense, d_1f, "-", color="C0", lw=2.0)
-        ax.plot(
-            mk_ns,
-            [max(1e-6, r["excess_1F_SB"]) for r in mk_rows],
-            "o",
-            color="C0",
-            ms=5.5,
-        )
+        ax.plot(mk_ns, [max(1e-6, r["excess_1F_SB"]) for r in mk_rows], "o", color="C0", ms=5.5)
         ax.plot([], [], "-o", color="C0", lw=2.0, ms=5.5, label="Semi-Brukner (1 friend)")
 
+        ax.plot(n_dense, d_2f_sb, "--", color="C3", lw=2.0)
+        ax.plot(mk_ns, [r["excess_2F_SB"] for r in mk_rows], "D", color="C3", ms=5.0)
+        ax.plot([], [], "--D", color="C3", lw=2.0, ms=5.0, label="Semi-Brukner (2 friends, partner-shielded)")
+
         ax.plot(n_dense, d_bruk, "-", color="C1", lw=2.0)
-        ax.plot(
-            mk_ns,
-            [r["excess_2F_Brukner"] for r in mk_rows],
-            "s",
-            color="C1",
-            ms=5.5,
-        )
+        ax.plot(mk_ns, [r["excess_2F_Brukner"] for r in mk_rows], "s", color="C1", ms=5.5)
         ax.plot([], [], "-s", color="C1", lw=2.0, ms=5.5, label="Brukner (2 friends)")
 
-        ax.plot(n_dense, d_glfs, "-", color="C2", lw=2.0)
-        ax.plot(
-            mk_ns,
-            [r["excess_2F_GLF_singlet"] for r in mk_rows],
-            "^",
-            color="C2",
-            ms=6.0,
-        )
-        ax.plot([], [], "-^", color="C2", lw=2.0, ms=6.0, label="Genuine LF (2 friends, singlet polarity)")
+        ax.plot(n_dense, d_glf, "-", color="C2", lw=2.0)
+        ax.plot(mk_ns, [r["excess_2F_GLF_max"] for r in mk_rows], "^", color="C2", ms=6.0)
+        ax.plot([], [], "-^", color="C2", lw=2.0, ms=6.0, label="Genuine LF (2 friends, facet class)")
         ax.set_yscale("log")
         ax.set_xlim(-0.35, 16.4)
         ax.set_ylim(1e-4, 2.0)

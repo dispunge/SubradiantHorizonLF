@@ -56,13 +56,13 @@ audit:
 	else \
 		echo "OK: BibTeX clean."; \
 	fi
-	@severe=$$(awk '/Overfull \\hbox/ { match($$0, /\([0-9.]+pt too wide\)/); if (RSTART > 0) { pt = substr($$0, RSTART + 1, RLENGTH - 13) + 0; if (pt > 10.0) print $$0 } }' $(BASE).log); \
+	@severe=$$(awk '/Overfull \\hbox/ { match($$0, /\([0-9.]+pt too wide\)/); if (RSTART > 0) { pt = substr($$0, RSTART + 1, RLENGTH - 13) + 0; if (pt > 2.0) print $$0 } }' $(BASE).log); \
 	if [ -n "$$severe" ]; then \
 		echo "$$severe"; \
-		echo "ERROR: Severe Overfull \\hbox (> 10pt) detected in $(BASE).log." >&2; exit 1; \
+		echo "ERROR: Overfull \\hbox (> 2.0pt) detected in $(BASE).log." >&2; exit 1; \
 	elif grep -q "Overfull \\\\hbox" $(BASE).log; then \
 		grep "Overfull \\\\hbox" $(BASE).log; \
-		echo "OK: No severe Overfull hbox (> 10pt) warnings."; \
+		echo "OK: No Overfull hbox (> 2.0pt) warnings."; \
 	else \
 		echo "OK: No Overfull hbox warnings."; \
 	fi

@@ -11,7 +11,10 @@ setup:
 
 verify:
 	$(PYTHON) lf_horizon_subradiance.py
-	@if [ -f "lf_waveguide_analog.py" ]; then $(PYTHON) lf_waveguide_analog.py; fi
+	$(PYTHON) lf_waveguide_analog.py
+	$(PYTHON) checks/lf_rindler_overlap.py quick
+	$(PYTHON) checks/lf_optical_geometry_check.py quick
+	$(PYTHON) checks/lf_t1_check.py
 
 lean-cache:
 	cd lean && $(LAKE) exe cache get

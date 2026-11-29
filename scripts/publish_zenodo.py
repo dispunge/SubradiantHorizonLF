@@ -25,9 +25,11 @@ DEFAULT_TITLE = (
 )
 DEFAULT_DESCRIPTION = (
     "<em>Exact Collective Dephasing Bounds, Multipole Shielding, and Circuit-QED Realization.</em> "
-    "Companion Python numerical optimization and waveguide noise-budget suite "
-    "(lf_horizon_subradiance.py, lf_waveguide_analog.py) and Lean 4 "
-    "machine-checked formal proofs (HorizonSubradianceBounds.lean) for "
+    "Companion Python/SymPy numerical and symbolic verification suites "
+    "(lf_horizon_subradiance.py, lf_waveguide_analog.py, checks/lf_rindler_overlap.py, "
+    "checks/lf_optical_geometry_check.py, checks/lf_t1_check.py, "
+    "checks/lf_subradiant_checks.py) and Lean 4 machine-checked formal proofs "
+    "(HorizonSubradianceBounds.lean, ExactPlateau.lean) for "
     '"Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness".'
 )
 DEFAULT_KEYWORDS = [
@@ -312,7 +314,7 @@ def main() -> int:
                 json_body=rdm_draft,
             )
             print(f"Pinned Zenodo default_preview -> {pdf_remote_name}")
-    except RuntimeError as preview_err:
+    except Exception as preview_err:
         print(f"Note: RDM default_preview update skipped ({preview_err}); alphabetical prefix ensures PDF is first.")
 
     published = api_request(

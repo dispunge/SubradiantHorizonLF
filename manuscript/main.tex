@@ -28,6 +28,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
 
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}
@@ -43,32 +44,30 @@
 
 \begin{abstract}
 When two Wigner's-friend laboratories leak record information into independent
-environments, adding a second friend accelerates the loss of nonclassicality,
-suppressing leading Local Friendliness (LF) violations from quadratic to
-quartic order in the single-laboratory coherence retention $f$. Here we show
-that near a shared gravitational or acceleration Killing horizon, this noise
-hierarchy inverts. By the Danielson--Satishchandran--Wald (DSW) mechanism, a
-single hovering laboratory of internal scale $s$ held for proper time
-$T \gg R_H/c$ outside a horizon of curvature scale $R_H$ radiates soft photons
-or gravitons from its uncancelled electric dipole or mass quadrupole, driving
-$f \to 0$ and extinguishing one-friend LF violations. When two laboratories
-hover at separation $L \ll R_H$ and register anti-aligned singlet records along
-parallel axes, both their total electric dipole and translation-invariant mass
-quadrupole cancel identically, pushing horizon radiation to electric quadrupole
-and mass octupole orders and suppressing decoherence by $(L/R_H)^2$. Modeling
-the exact four-branch coherent-state Gram channel with spatial mode overlap
-$\gamma \in [-1, 1]$ and static lab-to-lab $ZZ$ coupling phase
-$\phi_{\mathrm{int}}$, we prove that all two-qubit CHSH-type two-friend
-functionals obey the tight ceiling $S \le 2\mu\sqrt{1 + \max(F_-, F_+)^2}$
-across all $\phi_{\mathrm{int}} \in \mathbb{R}$, where
-$F_\pm = f^{2(1 \pm \gamma)}$. In the subradiant holding window
-$1 \ll N_1(T) \ll (R_H/L)^2$, one-friend Semi-Brukner collapses to its
-classical bound $2$, whereas two-friend Brukner locks onto
-$S_{\mathrm{Bruk}} \to 5/2 = 2.500$ and Genuine LF reaches $6.430$ ($6.619$
-under singlet polarity, classical bound $6$). By DSW local bath equivalence,
-coupling two superconducting friend circuits to a shared waveguide or bus
-resonator reproduces this hierarchy inversion on current processors. Core
-algebraic bounds are machine-checked in Lean~4.
+environments with single-laboratory coherence retention $f$, adding a second
+friend compounds the loss of nonclassicality. Here we show that when two records
+couple to a shared Killing horizon or collective bath, this decoherence
+hierarchy inverts. For every parity-symmetric four-branch pure-dephasing channel
+with static $ZZ$ phase $\phi_{\mathrm{int}} \in \mathbb{R}$, we prove the tight
+two-qubit ceiling $S \le \max\{2,\, 2\mu\sqrt{1 + \max(F_-, F_+)^2}\}$ across
+all CHSH-type functionals, where $F_\mp = f^{2(1 \mp \gamma)}$ are the
+anti-aligned and aligned two-record coherences at spatial overlap
+$\gamma \in [-1, 1]$. Consequently, the Semi-Brukner Local Friendliness (LF)
+inequality---which one friend cannot violate once $f \to 0$---is violated up to
+$2\sqrt{1 + F_-^2} \to 2\sqrt{2}$ when an anti-aligned partner record is
+present, while symmetric two-friend Brukner locks onto the exact
+dimension-independent plateau $2 + F_-^2/(1 + F_-) \to 5/2$ and Genuine LF
+reaches $6.619$ (classical bound $6$). Operationally, inserting a projective cut
+onto the collective record $c + d$ incurs diamond-norm error at most
+$2(f_A + f_B) + F_+$, whereas any LF violation lower-bounds the error of
+collapsing either individual outcome. For two laboratories separated by $L$
+outside a Rindler horizon of scale $R_H$, we obtain $\gamma(L/R_H)$ in closed
+form, giving $1 - \gamma = \kappa(L/R_H)^2 + \mathcal{O}(L^4/R_H^4)$ with
+$\kappa \in \{3/10, 4/5, 9/10\}$ for electric dipoles and
+$\{3/7, 27/14, 15/7\}$ for mass quadrupoles. Emulating the channel via a shared
+superconducting bus resonator at Willow-class error rates yields $+0.58$
+partner-shielded Semi-Brukner and $+0.32$ Brukner margins where the one-friend
+test fails. Core algebraic bounds are machine-checked in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -78,14 +77,21 @@ algebraic bounds are machine-checked in Lean~4.
 \input{sections/03_collective_bounds}
 \input{sections/04_waveguide_analog}
 
+\appendix
+\input{sections/05_appendix_rindler}
+
 \begin{acknowledgments}
 Conceptual motivation for symmetry-filtered path cancellation and collective
 horizon shielding originated with the author, who used large-language-model
 collaborators (Gemini and Claude) to stress-test physical hypotheses, explore
-operator-algebraic reductions, and assist in drafting Python optimization
-suites and Lean~4 formal verification scripts. All mathematical proofs,
-numerical benchmarks, and physical claims were independently verified via
-deterministic code execution and the Lean~4 kernel.
+operator-algebraic reductions, and assist in drafting Python/SymPy verification
+suites and Lean~4 formal proof scripts. The Lean~4 kernel
+(\texttt{HorizonSubradianceBounds.lean}, \texttt{ExactPlateau.lean}) formally
+verifies the scalar Cosine--Sine, Schur-complement, Hadamard static-$ZZ$, and
+exact Brukner plateau inequalities, while the operator-to-scalar reductions,
+symbolic Rindler contour integrals, and circuit-level noise benchmarks are
+established analytically in the text and cross-checked via deterministic code
+execution.
 \end{acknowledgments}
 
 \bibliography{bibliography/references}

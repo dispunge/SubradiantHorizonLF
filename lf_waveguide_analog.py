@@ -169,10 +169,16 @@ def circuit_visibilities(r2q: float, eps: float) -> Tuple[float, float, float, f
 
 
 def one_friend_noisy_value(r2q: float, eps: float, n1: float) -> float:
-    """Exact 1-friend Semi-Brukner maximum under gate/readout noise and bath depth N_1."""
+    """1-friend Semi-Brukner circuit value (matches one_friend_closed_form of Ref. [baker2026a])."""
     _, mu, eta0, eta1, eta2 = circuit_visibilities(r2q, eps)
     f1 = math.exp(-0.5 * n1)
     return 2.0 * mu * eta0 * math.sqrt(eta1 ** 2 + (eta2 * f1) ** 2)
+
+
+def two_friend_sb_noisy_value(r2q: float, eps: float, f_minus: float) -> float:
+    """Partner-shielded 2-friend Semi-Brukner circuit value on |Psi^->."""
+    _, mu, _, eta1, eta2 = circuit_visibilities(r2q, eps)
+    return 2.0 * mu * eta2 * math.sqrt(eta1 ** 2 + (eta2 * f_minus) ** 2)
 
 
 def collinear_brukner_noisy_lower(r2q: float, eps: float, f_minus: float) -> float:
@@ -347,10 +353,12 @@ def main() -> None:
     for dev_key, dev in DEVICES.items():
         eps = dev["eps"]
         lp_sb = relaxed_lf_bound_lp(sb_1f_coeffs, eps, eps, (True, False))
+        lp_sb2 = relaxed_lf_bound_lp(FUNCTIONALS["Semi-Brukner (2F)"][0], eps, eps, (True, True))
         lp_br = relaxed_lf_bound_lp(FUNCTIONALS["Brukner (2F)"][0], eps, eps, (True, True))
         lp_glf9 = relaxed_lf_bound_lp(FUNCTIONALS["Genuine LF (Eq. 9)"][0], eps, eps, (True, True))
         lp_glfs = relaxed_lf_bound_lp(FUNCTIONALS["Genuine LF (singlet)"][0], eps, eps, (True, True))
         assert abs(lp_sb - (2.0 + 4.0 * eps)) < 1e-9
+        assert abs(lp_sb2 - (2.0 + 4.0 * eps)) < 1e-9
         assert abs(lp_br - (2.0 + 4.0 * eps)) < 1e-9
         assert abs(lp_glf9 - (6.0 + 8.0 * eps)) < 1e-9
         assert abs(lp_glfs - (6.0 + 8.0 * eps)) < 1e-9
@@ -365,8 +373,8 @@ def main() -> None:
 
     print(f"\n[2] Willow-Class Hardware Crossover Sweep (r_2q = 0.33%, eps = 0.77%, gamma = {gamma_ref:.2f})")
     header = (
-        f"  {'N_1':>6} {'f':>8} {'F_-':>8} | {'1F Semi-Bruk':>13} "
-        f"{'2F Brukner':>12} {'2F GLF (sing)':>14} {'2F GLF (Eq9)':>13}"
+        f"  {'N_1':>6} {'f':>8} {'F_-':>8} | {'1F Semi-Bruk':>13} {'2F Semi-Bruk':>13} "
+        f"{'2F Brukner':>12} {'2F GLF (max)':>13} {'2F GLF (Eq9)':>13} {'2F GLF (sing)':>14}"
     )
     print(header)
     print("  " + "-" * (len(header) - 2))
@@ -376,6 +384,11 @@ def main() -> None:
         f1, _, _, fm = coherence_factors(n1, n1, gamma_ref)
         g_mat = gram_matrix(n1, n1, gamma_ref)
         m_1f = one_friend_noisy_value(willow["r2q"], willow["eps"], n1) - b_rel_2
+        m_2f_sb_exact = two_friend_sb_noisy_value(willow["r2q"], willow["eps"], fm) - b_rel_2
+        m_2f_sb = seesaw_circuit_collective(
+            FUNCTIONALS["Semi-Brukner (2F)"][0], g_mat, willow["r2q"], willow["eps"], rng, f_minus_hint=fm
+        ) - b_rel_2
+        assert abs(m_2f_sb - m_2f_sb_exact) < 1e-8, (m_2f_sb, m_2f_sb_exact)
         m_bruk = seesaw_circuit_collective(
             FUNCTIONALS["Brukner (2F)"][0], g_mat, willow["r2q"], willow["eps"], rng, f_minus_hint=fm
         ) - b_rel_2
@@ -391,19 +404,43 @@ def main() -> None:
         m_glf9 = seesaw_circuit_collective(
             FUNCTIONALS["Genuine LF (Eq. 9)"][0], g_mat, willow["r2q"], willow["eps"], rng, f_minus_hint=fm
         ) - b_rel_6
+        m_glf_max = max(m_glf9, m_glfs)
         willow_rows.append({
             "N_1": n1,
             "f": f1,
             "F_minus": fm,
             "margin_1F_SB": m_1f,
+            "margin_2F_SB": m_2f_sb,
             "margin_2F_Brukner": m_bruk,
+            "margin_2F_GLF_max": m_glf_max,
             "margin_2F_GLF_singlet": m_glfs,
             "margin_2F_GLF_eq9": m_glf9,
         })
         print(
-            f"  {n1:6.2f} {f1:8.4f} {fm:8.4f} | {m_1f:+13.4f} "
-            f"{m_bruk:+12.4f} {m_glfs:+14.4f} {m_glf9:+13.4f}"
+            f"  {n1:6.2f} {f1:8.4f} {fm:8.4f} | {m_1f:+13.4f} {m_2f_sb:+13.4f} "
+            f"{m_bruk:+12.4f} {m_glf_max:+13.4f} {m_glf9:+13.4f} {m_glfs:+14.4f}"
         )
+
+    # 2b. ibm_marrakesh calibrated reference sweep at gamma = 0.98
+    ibm = DEVICES["ibm_marrakesh"]
+    b_ibm_2 = 2.0 + 4.0 * ibm["eps"]
+    ibm_rows: List[dict] = []
+    for n1 in n_table:
+        f1, _, _, fm = coherence_factors(n1, n1, gamma_ref)
+        g_mat = gram_matrix(n1, n1, gamma_ref)
+        m_1f_ibm = one_friend_noisy_value(ibm["r2q"], ibm["eps"], n1) - b_ibm_2
+        m_2f_sb_ibm = two_friend_sb_noisy_value(ibm["r2q"], ibm["eps"], fm) - b_ibm_2
+        m_bruk_ibm = seesaw_circuit_collective(
+            FUNCTIONALS["Brukner (2F)"][0], g_mat, ibm["r2q"], ibm["eps"], rng, f_minus_hint=fm
+        ) - b_ibm_2
+        ibm_rows.append({
+            "N_1": n1,
+            "f": f1,
+            "F_minus": fm,
+            "margin_1F_SB": m_1f_ibm,
+            "margin_2F_SB": m_2f_sb_ibm,
+            "margin_2F_Brukner": m_bruk_ibm,
+        })
 
     # 3. Crossover & minimum-overlap thresholds for Willow and ibm_marrakesh
     print(f"\n[3] Device Crossover & Minimum Spatial Overlap Thresholds (reference gamma = {gamma_ref:.2f})")
@@ -429,34 +466,39 @@ def main() -> None:
 
         # Panel (a): Willow margin trajectories vs bath depth N_1(T)
         n_dense = np.concatenate([np.linspace(0.0, 1.0, 16), np.linspace(1.5, 12.0, 15)])
-        m1_curve, mbr_curve, mglf_curve = [], [], []
+        m1_curve, m2sb_curve, mbr_curve, mglf_curve = [], [], [], []
         for n1 in n_dense:
             _, _, _, fm = coherence_factors(float(n1), float(n1), gamma_ref)
             g_mat = gram_matrix(float(n1), float(n1), gamma_ref)
             m1_curve.append(one_friend_noisy_value(willow["r2q"], willow["eps"], float(n1)) - b_rel_2)
+            m2sb_curve.append(two_friend_sb_noisy_value(willow["r2q"], willow["eps"], fm) - b_rel_2)
             mbr_curve.append(
                 seesaw_circuit_collective(
                     FUNCTIONALS["Brukner (2F)"][0], g_mat, willow["r2q"], willow["eps"], rng,
                     f_minus_hint=fm, restarts=25
                 ) - b_rel_2
             )
-            mglf_curve.append(
-                seesaw_circuit_collective(
-                    FUNCTIONALS["Genuine LF (singlet)"][0], g_mat, willow["r2q"], willow["eps"], rng,
-                    f_minus_hint=fm, singlet_glf=True, restarts=25
-                ) - b_rel_6
-            )
+            g9_c = seesaw_circuit_collective(
+                FUNCTIONALS["Genuine LF (Eq. 9)"][0], g_mat, willow["r2q"], willow["eps"], rng,
+                f_minus_hint=fm, restarts=25
+            ) - b_rel_6
+            gs_c = seesaw_circuit_collective(
+                FUNCTIONALS["Genuine LF (singlet)"][0], g_mat, willow["r2q"], willow["eps"], rng,
+                f_minus_hint=fm, singlet_glf=True, restarts=25
+            ) - b_rel_6
+            mglf_curve.append(max(g9_c, gs_c))
 
         ax1.axhline(0.0, color="k", ls="--", lw=1.0, alpha=0.7, label=r"Readout-relaxed LF bound ($S = B_{\mathrm{rel}}$)")
-        ax1.plot(n_dense, m1_curve, "o-", ms=4, lw=2.0, label="1F Semi-Brukner")
-        ax1.plot(n_dense, mbr_curve, "s-", ms=4, lw=2.0, label="2F Brukner")
-        ax1.plot(n_dense, mglf_curve, "^-", ms=4, lw=2.0, label="2F Genuine LF (singlet)")
+        ax1.plot(n_dense, m1_curve, "o-", color="C0", ms=4, lw=2.0, label="1F Semi-Brukner")
+        ax1.plot(n_dense, m2sb_curve, "D--", color="C3", ms=3.8, lw=2.0, label="2F Semi-Brukner (shielded)")
+        ax1.plot(n_dense, mbr_curve, "s-", color="C1", ms=4, lw=2.0, label="2F Brukner")
+        ax1.plot(n_dense, mglf_curve, "^-", color="C2", ms=4, lw=2.0, label="2F Genuine LF (facet class)")
         ax1.axvline(thresholds["Willow"]["N1_ext_1F"], color="C0", ls=":", lw=1.2)
         ax1.set_xlabel(r"Collective bath depth $N_1(T) = 2(\Gamma_{\mathrm{coll}} + \Gamma_{\mathrm{loc}})T$")
         ax1.set_ylabel(r"Relaxed violation margin $S_{\max} - B_{\mathrm{rel}}$")
         ax1.set_title(r"(a) Willow-class crossover ($\gamma = 0.98$)")
         ax1.grid(True, alpha=0.3)
-        ax1.legend(fontsize=8.3, loc="upper right")
+        ax1.legend(fontsize=7.8, loc="upper right")
 
         # Panel (b): Smooth vector phase diagram in (N_1, 1 - gamma) via 1D brentq curve
         n_ext = thresholds["Willow"]["N1_ext_1F"]
@@ -565,6 +607,7 @@ def main() -> None:
         payload = {
             "gamma_ref": gamma_ref,
             "willow_table_ii": willow_rows,
+            "ibm_marrakesh_sweep": ibm_rows,
             "device_thresholds": thresholds,
         }
         with open(args.save_json, "w", encoding="utf-8") as fh:

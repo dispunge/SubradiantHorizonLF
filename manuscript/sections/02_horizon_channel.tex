@@ -96,6 +96,16 @@ Define the dimensionless spatial horizon-mode overlap
     \label{eq:gamma_def}
 \end{equation}
 by the Cauchy--Schwarz inequality on the radiative one-particle Hilbert space.
+For general Weyl displacements, $\langle\alpha_{c',d'} | \alpha_{c,d}\rangle$
+also carries a symplectic phase $\exp[\frac{i}{4}(c' d - c d')\,
+\mathrm{Im}\langle\Delta_A, \Delta_B\rangle]$, which is antisymmetric under
+$A \leftrightarrow B$ and hence distinct from $\phi_{\mathrm{int}}(c d -
+c' d')$. We take $\mathrm{Im}\langle\Delta_A, \Delta_B\rangle = 0$, which holds
+whenever both laboratories switch their record displacements with the same
+time-symmetric profile; numerically, the CHSH ceiling of
+Theorem~\ref{thm:collective_chsh} remains unchanged even when
+$\mathrm{Im}\langle\Delta_A, \Delta_B\rangle \neq 0$
+(Conjecture~\ref{conj:general_gram}).
 Tracing out the horizon field yields the exact completely positive
 trace-preserving (CPTP) Schur-product channel on the four-dimensional logical
 register:
@@ -211,13 +221,14 @@ geometric suppression:
 In both the electromagnetic and gravitational channels, expanding
 $\|\Delta_A - \Delta_B\|^2 = 2 N_1(1 - \gamma)$ gives
 \begin{equation}
-    1 - \gamma = \kappa_{\mathrm{geom}}\left(\frac{L}{R_H}\right)^{\!2}
+    1 - \gamma = \kappa\left(\frac{L}{R_H}\right)^{\!2}
                  + \mathcal{O}\!\left(\frac{L^4}{R_H^4}\right),
     \label{eq:one_minus_gamma}
 \end{equation}
-with $\kappa_{\mathrm{geom}} = \mathcal{O}(1)$ fixed by laboratory orientation.
-Consequently, whenever $L \ll R_H$, there opens a parametrically wide
-\emph{subradiant holding window}
+with the exact dimensionless rational coefficients $\kappa$ determined for each
+multipole order and orientation in Sec.~\ref{sec:rindler_overlap}
+(Table~\ref{tab:kappa}). Consequently, whenever $L \ll R_H$, there opens a
+parametrically wide \emph{subradiant holding window}
 \begin{equation}
     1 \;\ll\; N_1(T) \;\ll\; \left(\frac{R_H}{L}\right)^{\!2},
     \label{eq:subradiant_window}
@@ -226,14 +237,194 @@ throughout which single-laboratory coherence is exponentially extinguished
 ($f = e^{-N_1/2} \to 0$) while anti-aligned two-friend coherence remains near
 unity ($F_- = \exp[-N_1(1-\gamma)] \to 1$).
 
+\subsection{Exact Overlap Functions for a Rindler Horizon}
+\label{sec:rindler_overlap}
+
+For uniform acceleration $a$ in Minkowski spacetime ($R_H = c^2/a$), both the
+single-laboratory horizon rate $N_1(T)$ and the spatial overlap $\gamma$ admit
+exact closed forms across arbitrary separations. For point-like electric-dipole
+records coupled via $H_{\mathrm{int}} = -\frac{1}{2}[c\,\Delta p\,E_e(x_A(\tau))
++ d\,\Delta p\,E_e(x_B(\tau))]$ along unit spatial axis $\hat{e}$ ($\Delta p =
+q s$), the radiative inner product over $T \gg R_H/c$ is governed by the
+zero-frequency Wightman spectral density along the stationary boost worldlines:
+\begin{align}
+    \mathrm{Re}\langle\Delta_j, \Delta_k\rangle
+    &= \frac{\Delta p^2\,T}{\hbar^2}\,S_{jk}(0), \qquad
+    \gamma = \frac{S_{AB}(0)}{\sqrt{S_{AA}(0) S_{BB}(0)}}, \nonumber \\
+    S_{jk}(0)
+    &= \int_{-\infty}^{\infty}\!\! d\tau\,
+       \bigl\langle E_e(x_j(\tau - i\epsilon))\,E_e(x_k(0))\bigr\rangle.
+    \label{eq:gamma_spectral}
+\end{align}
+In the Minkowski vacuum, boost-orbit correlators are KMS-periodic in imaginary
+proper time with period $2\pi R_H / c$, allowing contour deformation to the
+anti-podal line $\tau = u - i\pi R_H / c$ where light-cone singularities are
+absent and the integrand is smooth. Substituting $t = \tanh(c u / 2 R_H)$
+reduces $S_{jk}(0)$ to elementary rational integrals on $[-1, 1]$ evaluated in
+closed form (cf.\ the finite-gap accelerated-detector correlators of
+Refs.~\cite{benatti2004, yang2016}).
+
+For two laboratories hovering at equal horizon distance $R_H$ with transverse
+separation $L$ ($\vec{L} \perp \vec{a}$), define $x \equiv L/(2 R_H)$ and
+$g(x) \equiv \operatorname{arcsinh}(x)/\bigl(x\sqrt{1 + x^2}\bigr)$. A scalar
+monopole toy coupling gives $\gamma_{\mathrm{sc}}(x) = g(x)$, expanding as
+$1 - \gamma_{\mathrm{sc}} = \frac{1}{6}(L/R_H)^2 + \mathcal{O}(L^4/R_H^4)$ for
+$L \ll R_H$ and decaying as $\gamma_{\mathrm{sc}} \sim \ln(L/R_H)/x^2 \to 0$ for
+$L \gg R_H$ (recovering independent baths~\cite{baker2026a}). For electric-dipole records, the single-laboratory zero-frequency spectrum
+$S_{AA}(0) = \hbar a^3 / (6\pi^2 \varepsilon_0 c^6)$~\cite{wilsongerow2024}
+gives
+\begin{equation}
+    N_{\mathrm{EM},1}(T) = \frac{q^2 s^2\,T}{6\pi^2\,\varepsilon_0 \hbar\,R_H^3}.
+    \label{eq:N_em_exact}
+\end{equation}
+In terms of the boost angle $\Delta\eta = c T / R_H$ swept during the hold and
+the record-charge coupling $\alpha_q \equiv q^2/(4\pi\varepsilon_0\hbar c)$, for
+a laboratory at proper horizon distance $\xi$ Eq.~\eqref{eq:N_em_exact} takes
+the scale-invariant optical form
+\begin{equation}
+    N_{\mathrm{EM},1}
+    = \frac{2\alpha_q}{3\pi}\left(\frac{s}{\xi}\right)^{\!2}\Delta\eta,
+    \label{eq:N_boost}
+\end{equation}
+depending on the apparatus solely through its optical-metric arm length
+$s/\xi$. Evaluating $S_{AB}(0)$ yields exact directional overlaps for dipole
+axes parallel to $\vec{a}$, parallel to $\vec{L}$, and perpendicular to both:
+\begin{align}
+    \gamma_{\parallel a} &=
+      \frac{3\bigl[(1 + 4x^2) - (1 + 2x^2 + 4x^4)g(x)\bigr]}
+           {8 x^2 (1 + x^2)^2}, \nonumber \\
+    \gamma_{\parallel L} &=
+      \frac{3\bigl[(2 + 5x^2)g(x) - (2 + x^2 + 2x^4)\bigr]}
+           {8 x^2 (1 + x^2)^2}, \nonumber \\
+    \gamma_{\perp} &=
+      \frac{3\bigl[(1 + 2x^2) - g(x)\bigr]}{8 x^2 (1 + x^2)}.
+    \label{eq:gamma_em}
+\end{align}
+Gravitational mass-quadrupole records ($\Delta Q_{ij} \propto e_i e_j$ coupled
+to linearized electric-type tidal curvature $E_{ee} = R_{ueue}$), longitudinal
+separations, and general oblique geometries all reduce to six positive functions
+of the hyperbolic distance in the optical metric $\mathbb{H}^3$
+(Proposition~\ref{prop:optical} in Appendix~\ref{app:overlap_functions}).
+Notably, $\gamma_{\parallel L}$ and $\gamma_{\parallel a}$ cross zero into
+superradiant anti-correlation ($\gamma < 0$) at $L \approx 1.76\,R_H$ and
+$2.49\,R_H$ for electric dipoles ($1.01\,R_H$ and $1.15\,R_H$ for mass
+quadrupoles) due to geodesic frame rotation in $\mathbb{H}^3$, confirming that
+anti-aligned subradiant protection requires small hyperbolic separation
+($L \lesssim R_H$). Orienting the dipole records perpendicular to the connecting
+geodesic lowers $\kappa$ from $9/10$ to $3/10$, extending the subradiant
+lifetime~\eqref{eq:lifetime_ratio} threefold. Table~\ref{tab:kappa} summarizes
+all ten leading quadratic coefficients $\kappa$ in $1 - \gamma =
+\kappa(L/R_H)^2 + \cdots$.
+
+\begin{table}[t]
+\caption{Exact leading quadratic coefficients $\kappa$ in $1 - \gamma =
+\kappa(L/R_H)^2 + \cdots$ outside a Rindler horizon ($R_H = c^2/a$), derived in
+unified hyperbolic form in Proposition~\ref{prop:optical}. Transverse
+separations ($\vec{L} \perp \vec{a}$) sit at common horizon distance $\xi =
+R_H$; longitudinal separations ($\vec{\ell} \parallel \vec{a}$, $\xi_B = \xi_A +
+\ell$ with $L \equiv \ell$) expand $1 - \gamma$ in $(\ell/R_H)^2$.}
+\label{tab:kappa}
+\begin{ruledtabular}
+\begin{tabular}{lccccc}
+ & \multicolumn{3}{c}{Transverse ($\vec{L} \perp \vec{a}$)} &
+   \multicolumn{2}{c}{Longitudinal ($\vec{\ell} \parallel \vec{a}$)} \\
+\cline{2-4}\cline{5-6}
+Multipole record &
+$\hat{e} \parallel \vec{a}$ &
+$\hat{e} \parallel \vec{L}$ &
+$\hat{e} \perp \vec{a},\vec{L}$ &
+$\hat{e} \parallel \vec{a}$ &
+$\hat{e} \perp \vec{a}$ \\
+\colrule
+Scalar monopole     & $1/6$   & $1/6$  & $1/6$  & $1/6$  & $1/6$  \\
+Electric dipole     & $4/5$   & $9/10$ & $3/10$ & $2/5$  & $3/10$ \\
+Mass quadrupole     & $27/14$ & $15/7$ & $3/7$  & $9/14$ & $3/7$  \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Heisenberg Picture: Tagged Records and Common-Mode Rejection}
+\label{sec:heisenberg}
+
+The physical origin of collective shielding is particularly transparent in the
+Heisenberg picture. Under the linear record-field coupling $H_{\mathrm{int}}(t)
+= \frac{1}{2} Z_A \Phi_A(t) + \frac{1}{2} Z_B \Phi_B(t)$, where $\Phi_j(t)$ is
+the Hermitian field operator smeared over laboratory $j$'s difference source,
+define the integrated phase operators $\Theta_j \equiv \hbar^{-1}\!\int_0^T
+\Phi_j(t)\,dt$ and Weyl unitaries $W_j \equiv e^{-i\Theta_j}$.
+
+\begin{lemma}[Tagged Record Operators]
+\label{lem:tags}
+In the interaction picture over $[0, T]$, the friend record projections are
+constants of motion, $Z_j(T) = Z_j$, whereas the record-lowering operators
+$\sigma_j^- = |-\rangle\langle +|_j$ acquire local field tags
+\begin{align}
+    \sigma_A^-(T) &= e^{i\phi_{\mathrm{int}} Z_B}\,\sigma_A^- \otimes W_A,
+    \nonumber \\
+    \sigma_B^-(T) &= e^{i\phi_{\mathrm{int}} Z_A}\,\sigma_B^- \otimes W_B,
+    \label{eq:heisenberg_tags}
+\end{align}
+where $\phi_{\mathrm{int}}$ collects the c-number Magnus commutator and static
+interaction phases. In any quasi-free stationary field state $\omega$,
+single-laboratory coherence decays as $f_j = |\omega(W_j)| =
+e^{-\omega(\Theta_j^2)/2}$ ($N_j = \omega(\Theta_j^2)$), while the anti-aligned
+two-record flip operator $\sigma_A^- \sigma_B^+$ evolves with the differential
+tag $\sigma_A^-(T)\sigma_B^+(T) = \sigma_A^- \sigma_B^+ \otimes W_A W_B^\dagger$
+(up to the trivial c-number Baker--Campbell--Hausdorff phase
+$e^{-\frac{1}{2}[\Theta_A, \Theta_B]} = 1$ for time-symmetric switching), whose
+expectation magnitude is $F_- = |\omega(W_A W_B^\dagger)| =
+\exp[-\frac{1}{2}\omega((\Theta_A - \Theta_B)^2)]$.
+\end{lemma}
+
+\begin{proof}
+Because $[Z_j, H_{\mathrm{int}}(t)] = 0$, $Z_j(T) = Z_j$. Since $[\Phi_j(t),
+\Phi_k(t')]$ is a c-number in linear Bosonic field theory, the Magnus expansion
+truncates at second order to $U(T) = e^{-i\phi_{\mathrm{int}} Z_A Z_B}
+\exp[-\frac{i}{2}(Z_A \Theta_A + Z_B \Theta_B)]$ up to a global scalar phase.
+Using $e^{+\frac{i}{2}\Theta_j Z_j}\sigma_j^- e^{-\frac{i}{2}\Theta_j Z_j} =
+\sigma_j^- e^{-i\Theta_j}$ and $Z_A \sigma_A^- = -\sigma_A^-$ yields
+Eq.~\eqref{eq:heisenberg_tags}; on $\sigma_A^- \sigma_B^+$, the $Z_A, Z_B$
+phases cancel and the quasi-free Weyl expectation gives $F_-$.
+\end{proof}
+
+Lemma~\ref{lem:tags} makes common-mode rejection explicit: long-wavelength
+horizon modes shift $\Theta_A$ and $\Theta_B$ nearly identically, so
+$\omega((\Theta_A - \Theta_B)^2) = 2 N_1(1 - \gamma)$ cancels the single-body
+variance $N_1$ down to $2\kappa N_1 (L/R_H)^2$, extending the $1/e$ coherence
+lifetime of $\sigma_A^- \sigma_B^+$ relative to $\sigma_A^-$ by the exact factor
+\begin{equation}
+    \frac{\tau_{2\mathrm{F}}^{\mathrm{anti}}}{\tau_{1\mathrm{F}}}
+    = \frac{1}{2(1 - \gamma)}
+    = \frac{1}{2\kappa}\left(\frac{R_H}{L}\right)^{\!2}
+      \bigl[1 + \mathcal{O}(L^2/R_H^2)\bigr].
+    \label{eq:lifetime_ratio}
+\end{equation}
+
+\begin{corollary}[Correlated Classical Phase Noise]
+\label{cor:mixed_unitary}
+Whenever $[\Theta_A, \Theta_B] = 0$ ($\mathrm{Im}\langle\Delta_A, \Delta_B\rangle
+= 0$), the reduced channel $\mathcal{E}_0$ admits the exact mixed-unitary
+representation
+\begin{equation}
+    \mathcal{E}_0(\rho)
+    = \mathbb{E}_{\bm{\theta}}\!\bigl[U_{\bm{\theta}}\,\rho\,
+      U_{\bm{\theta}}^\dagger\bigr],
+    \label{eq:mixed_unitary}
+\end{equation}
+with $U_{\bm{\theta}} = \exp[-\frac{i}{2}(\theta_A Z_A + \theta_B Z_B)]$ and a
+zero-mean bivariate Gaussian vector $(\theta_A, \theta_B)$ of variances
+$\mathbb{E}[\theta_A^2] = N_A$, $\mathbb{E}[\theta_B^2] = N_B$, and covariance
+$\mathbb{E}[\theta_A \theta_B] = \gamma\sqrt{N_A N_B}$.
+\end{corollary}
+
 \subsection{Spacelike Local Agency and Static-Force Guardrails}
 \label{sec:causal_guardrails}
 
 Because the DSW linear-in-$T$ regime requires $T \gg R_H/c$ while
 Eq.~\eqref{eq:scale_hierarchy} sets $L \ll R_H$, the holding duration satisfies
 $c T \gg L$: light and static fields cross between laboratories $A$ and $B$
-many times during Stage~3. Preserving the foundational validity of the Local
-Friendliness no-go theorem requires verifying two causal conditions:
+many times during Stage~3. Preserving the foundational and dynamical validity of
+the protocol requires verifying three conditions:
 \begin{enumerate}
     \item \textbf{Spacelike separation of superobserver interventions:} In
     Bong~\emph{et al.}'s theorem~\cite{bong2020}, \emph{Local Agency} requires
@@ -256,4 +447,19 @@ Friendliness no-go theorem requires verifying two causal conditions:
     singlet states and $F_-$ completely invariant even though
     $|\phi_{\mathrm{int}}|$ grows $(R_H/L)^3$ or $(R_H/L)^5$ times faster than
     $N_1(T)$.
+    \item \textbf{Radiative cost of fast spacelike reversal:} Completing Stage~4
+    within $\delta t < L/c$ switches each laboratory's dipole difference $q s$
+    off faster than light crosses between $A$ and $B$, so switching radiation is
+    not common-mode. A Gaussian switching profile over $\delta t$ emits
+    \begin{equation}
+        N_{\mathrm{rad}}
+        \approx \frac{\alpha_q}{3\pi}\left(\frac{s}{c\,\delta t}\right)^{\!2},
+        \qquad \alpha_q \equiv \frac{q^2}{4\pi\varepsilon_0 \hbar c},
+        \label{eq:fast_reversal_rad}
+    \end{equation}
+    photons carrying which-outcome information to infinity~\cite{mari2016,
+    belenchia2018} (and analogously $N_{\mathrm{rad}}^{\mathrm{GR}} \sim
+    \frac{G m^2}{\hbar c}(s/c\,\delta t)^4$ gravitons). Preserving coherence
+    during fast reversal therefore requires $\alpha_q (s/L)^2 \ll 1$, compatible
+    with Eq.~\eqref{eq:scale_hierarchy} for moderate $q$.
 \end{enumerate}

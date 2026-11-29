@@ -4,7 +4,12 @@ Repository-level verification audit helper invoked by `make audit`.
 
 Checks:
 1. Zero uncommented `sorry` or `admit` placeholders in `lean/**/*.lean`.
-2. Key invariants in `manuscript/data/lf_horizon_subradiance.json` (when present).
+2. Abstract character count <= 1920 in `manuscript/main.tex`.
+3. Zero unused BibTeX keys in `manuscript/bibliography/references.bib`.
+4. Zero occurrences of prohibited overclaim phrases ("equivalence theorem", "nine decades")
+   across manuscript TeX, README, and Python docstrings.
+5. Zero Overfull `\\hbox` > 2.0 pt in `manuscript/main.log` (when present).
+6. Key invariants & verbatim table agreement in `manuscript/data/lf_*.json`.
 """
 from __future__ import annotations
 
@@ -59,6 +64,75 @@ def check_lean_sources() -> None:
     print(f"OK: Zero `sorry`/`admit` across {len(lean_files)} Lean source file(s).")
 
 
+def check_abstract_and_phrasing() -> None:
+    main_tex = (REPO_ROOT / "manuscript" / "main.tex").read_text(encoding="utf-8")
+    m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", main_tex, flags=re.DOTALL)
+    if not m:
+        raise RuntimeError("Could not locate \\begin{abstract}...\\end{abstract} in manuscript/main.tex")
+    abs_text = " ".join(m.group(1).strip().split())
+    if len(abs_text) > 1920:
+        raise RuntimeError(f"Abstract length {len(abs_text)} exceeds arXiv 1920-character limit!")
+    print(f"OK: Abstract length {len(abs_text)} <= 1920 characters.")
+
+    banned = ("equivalence theorem", "nine decades")
+    targets = [
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "lf_horizon_subradiance.py",
+        REPO_ROOT / "lf_waveguide_analog.py",
+        *(REPO_ROOT / "manuscript").glob("*.tex"),
+        *(REPO_ROOT / "manuscript" / "sections").glob("*.tex"),
+    ]
+    for path in targets:
+        if not path.is_file():
+            continue
+        low = path.read_text(encoding="utf-8").lower()
+        for phrase in banned:
+            if phrase in low:
+                raise RuntimeError(f"Banned phrase {phrase!r} found in {path.relative_to(REPO_ROOT)}")
+    print("OK: Zero banned overclaim phrases across manuscript, README, and scripts.")
+
+
+def check_unused_bibtex() -> None:
+    bib_path = REPO_ROOT / "manuscript" / "bibliography" / "references.bib"
+    bib_text = bib_path.read_text(encoding="utf-8")
+    bib_keys = set(re.findall(r"@\w+\{\s*([^,\s]+)\s*,", bib_text))
+
+    tex_files = [
+        *(REPO_ROOT / "manuscript").glob("*.tex"),
+        *(REPO_ROOT / "manuscript" / "sections").glob("*.tex"),
+    ]
+    cited_keys: set[str] = set()
+    cite_re = re.compile(r"\\cite\w*\{([^}]+)\}")
+    for tf in tex_files:
+        for grp in cite_re.findall(tf.read_text(encoding="utf-8")):
+            for k in grp.split(","):
+                cited_keys.add(k.strip())
+
+    unused = sorted(bib_keys - cited_keys)
+    missing = sorted(cited_keys - bib_keys)
+    if missing:
+        raise RuntimeError(f"Missing BibTeX entries for cited keys: {missing}")
+    if unused:
+        raise RuntimeError(f"Unused BibTeX entries in references.bib: {unused}")
+    print(f"OK: All {len(bib_keys)} BibTeX entries cited with zero unused or missing keys.")
+
+
+def check_latex_overfull() -> None:
+    log_path = REPO_ROOT / "manuscript" / "main.log"
+    if not log_path.is_file():
+        return
+    log_text = log_path.read_text(encoding="utf-8", errors="replace")
+    overfull_re = re.compile(r"Overfull \\hbox \(([0-9.]+)pt too wide\).*")
+    bad = []
+    for m in overfull_re.finditer(log_text):
+        pts = float(m.group(1))
+        if pts > 2.0:
+            bad.append(m.group(0))
+    if bad:
+        raise RuntimeError("Overfull \\hbox > 2.0pt detected:\n  " + "\n  ".join(bad))
+    print("OK: Zero Overfull \\hbox > 2.0pt in manuscript/main.log.")
+
+
 def check_json_summaries() -> None:
     horizon_json = REPO_ROOT / "manuscript" / "data" / "lf_horizon_subradiance.json"
     if horizon_json.is_file():
@@ -70,8 +144,9 @@ def check_json_summaries() -> None:
             raise RuntimeError(f"Collective CHSH error out of bounds: {st.get('collective_chsh_bound_max_err')}")
         if abs(st.get("subradiant_limit_brukner", 0.0) - 2.5) >= 1e-8:
             raise RuntimeError(f"Unexpected Brukner subradiant plateau: {st.get('subradiant_limit_brukner')}")
+        if st.get("exact_brukner_plateau_max_err", 1.0) >= 1e-8:
+            raise RuntimeError(f"Exact Brukner plateau check failed: {st.get('exact_brukner_plateau_max_err')}")
 
-        # Cross-check manuscript Table I rows against JSON sweep
         sec3 = (REPO_ROOT / "manuscript" / "sections" / "03_collective_bounds.tex").read_text(encoding="utf-8")
         by_n1 = {round(float(r["N_1"]), 2): r for r in data.get("sweep", [])}
         for n1 in (0.0, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0):
@@ -80,14 +155,16 @@ def check_json_summaries() -> None:
             r = by_n1[n1]
             expected_tokens = [
                 f"{r['excess_1F_SB']:+.4f}",
+                f"{r['excess_2F_SB']:+.4f}",
                 f"{r['excess_2F_Brukner']:+.4f}",
+                f"{r['excess_2F_GLF_max']:+.4f}",
                 f"{r['excess_2F_GLF_eq9']:+.4f}",
                 f"{r['excess_2F_GLF_singlet']:+.4f}",
             ]
             for tok in expected_tokens:
                 if tok not in sec3:
-                    raise RuntimeError(f"Table I mismatch for N_1={n1}: token {tok!r} not found in 03_collective_bounds.tex")
-        print("OK: Verified JSON summary & Table I values in manuscript/data/lf_horizon_subradiance.json.")
+                    raise RuntimeError(f"Table II mismatch for N_1={n1}: token {tok!r} not found in 03_collective_bounds.tex")
+        print("OK: Verified JSON summary & Table II values in manuscript/data/lf_horizon_subradiance.json.")
 
     waveguide_json = REPO_ROOT / "manuscript" / "data" / "lf_waveguide_analog.json"
     if waveguide_json.is_file():
@@ -97,16 +174,20 @@ def check_json_summaries() -> None:
             n1 = row["N_1"]
             for tok in (
                 f"{row['margin_1F_SB']:+.4f}",
+                f"{row['margin_2F_SB']:+.4f}",
                 f"{row['margin_2F_Brukner']:+.4f}",
-                f"{row['margin_2F_GLF_singlet']:+.4f}",
+                f"{row['margin_2F_GLF_max']:+.4f}",
             ):
                 if tok not in sec4:
-                    raise RuntimeError(f"Table II mismatch for N_1={n1}: token {tok!r} not found in 04_waveguide_analog.tex")
-        print("OK: Verified JSON summary & Table II values in manuscript/data/lf_waveguide_analog.json.")
+                    raise RuntimeError(f"Table III mismatch for N_1={n1}: token {tok!r} not found in 04_waveguide_analog.tex")
+        print("OK: Verified JSON summary & Table III values in manuscript/data/lf_waveguide_analog.json.")
 
 
 def main() -> int:
     check_lean_sources()
+    check_abstract_and_phrasing()
+    check_unused_bibtex()
+    check_latex_overfull()
     check_json_summaries()
     return 0
 

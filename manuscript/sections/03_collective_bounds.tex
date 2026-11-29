@@ -80,20 +80,24 @@ $\pm 1$-valued qubit observables with $A_1 = Z_A, B_1 = Z_B$, the two-friend
 functionals $S_{\mathrm{Bruk}}$, $S_{\mathrm{BnLF}}$, and two-friend
 $S_{\mathrm{SB}}$ satisfy
 \begin{equation}
-    S \;\le\; 2\mu\sqrt{1 + F_{\max}^2},
+    S \;\le\; \max\bigl\{\,2,\; 2\mu\sqrt{1 + F_{\max}^2}\,\bigr\},
     \label{eq:collective_chsh_bound}
 \end{equation}
-with equality attained by $S_{\mathrm{BnLF}}$ and two-friend $S_{\mathrm{SB}}$
-on $|\Psi^-\rangle$ when $F_- \ge F_+$ and on $|\Phi^+\rangle$ when
-$F_+ \ge F_-$.
+and $S \le 2\mu\sqrt{1 + F_{\max}^2}$ whenever all four observables entering
+the functional are traceless (in particular, whenever $S > 2$), with equality
+attained by $S_{\mathrm{BnLF}}$ and two-friend $S_{\mathrm{SB}}$ on
+$|\Psi^-\rangle$ when $F_- \ge F_+$ and on $|\Phi^+\rangle$ when $F_+ \ge F_-$.
 \end{theorem}
 
 \begin{proof}
 By Lemma~\ref{lem:zz_invariance}, we set $\phi_{\mathrm{int}} = 0$ without loss
-of generality. Because all three functionals are traceless CHSH-type bilinear
-forms with classical ceiling $2$, strategies substituting constant $\pm\mathbb{I}_2$
-readouts cannot exceed $2\mu \le 2\mu\sqrt{1 + F_{\max}^2}$, and for traceless
-Bloch observables the Horodecki theorem~\cite{horodecki1995} gives
+of generality. If one of the four observables is $\pm\mathbb{I}_2$, the
+CHSH-type operator has spectral norm $2$ (for $A = s\mathbb{I}_2$ it reduces to
+$s(B + B') \pm A'(B - B')$, acting as $\pm 2 B$ or $\pm 2 B'$ on each
+eigenspace of $A'$), so $S \le 2$ on every state and on $\rho_\mu$ (attaining
+$1 + \mu$ for $S_{\mathrm{Bruk}}$ on $|+,-\rangle$ at $A_2 = -\mathbb{I}_2,
+B_2 = +\mathbb{I}_2$). For traceless Bloch observables, $S(\rho_\mu) =
+\mu S(\rho)$ and the Horodecki theorem~\cite{horodecki1995} gives
 $S \le 2\mu\sqrt{\tilde{\sigma}_1^2 + \tilde{\sigma}_2^2}$, where
 $\tilde{\sigma}_1 \ge \tilde{\sigma}_2 \ge \tilde{\sigma}_3$ are the singular
 values of the output Pauli correlation matrix $\tilde{T}_{ij} = \mathrm{Tr}[
@@ -174,125 +178,317 @@ $\tan\varphi = F_-$.
 \end{proof}
 
 Setting $\gamma = 0$ in Eq.~\eqref{eq:F_pm_def} gives $F_+ = F_- = f_A f_B$,
-recovering Proposition~2 ($S \le 2\mu\sqrt{1 + f_A^2 f_B^2}$) of
+recovering Proposition~2 ($S \le \max\{2,\, 2\mu\sqrt{1 + f_A^2 f_B^2}\}$) of
 Ref.~\cite{baker2026a} as a special case, while setting $N_B = 0$ ($f_B = 1$)
 gives $F_+ = F_- = f_A$, recovering the exact one-friend bound
-$S_{\mathrm{SB}}^{(1\mathrm{F})} = 2\mu\sqrt{1 + f_A^2}$ independently of
-$\gamma$.
+$S_{\mathrm{SB}}^{(1\mathrm{F})} = 2\mu\sqrt{1 + f_A^2}$ (for $S > 2$)
+independently of $\gamma$. Numerical optimization across random Stinespring
+environments of dimensions $2, 3, 4$ and coherent states with non-vanishing
+symplectic cross-phase $\mathrm{Im}\langle\Delta_A, \Delta_B\rangle \neq 0$
+(\texttt{checks/lf\_subradiant\_checks.py}, discrepancy $< 2 \times 10^{-14}$)
+indicates that parity symmetry is not required for the two-flip ceiling:
 
-\subsection{Hierarchy Inversion and Subradiant LF Plateaus}
+\begin{conjecture}[General Four-Branch Gram Ceiling]
+\label{conj:general_gram}
+For every $4 \times 4$ Gram matrix $G_{hh'} = \langle e_{h'} | e_h \rangle$ of
+unit vectors $\{|e_{c,d}\rangle\}_{c,d \in \{\pm 1\}}$ in a Hilbert space
+(allowing arbitrary complex phases and unequal single-flip overlaps), the
+Horodecki CHSH maximum of $\rho \mapsto G \circ \rho$ over all two-qubit states
+is $2\sqrt{1 + \max(|G_{++,--}|, |G_{+-,-+}|)^2}$.
+\end{conjecture}
+
+\subsection{Two-Tier Hierarchy Inversion and Exact Subradiant Plateaus}
 \label{sec:subradiant_plateaus}
 
-Although $S_{\mathrm{BnLF}}$ and two-friend $S_{\mathrm{SB}}$ saturate
-$2\mu\sqrt{1 + F_-^2} \to 2\sqrt{2}\mu$ in the subradiant window
-($f \to 0, F_- \to 1$), neither is a genuine two-friend LF facet (in
-$S_{\mathrm{SB}}$, Alice never uses her reversal settings in the functional).
-For the genuine two-friend Brukner inequality
+Theorem~\ref{thm:collective_chsh} immediately yields a sharp hierarchy inversion
+for Bong~\emph{et al.}'s Semi-Brukner inequality $S_{\mathrm{SB}} =
+\langle A_1(B_3 - B_2)\rangle - \langle A_3(B_3 + B_2)\rangle \le 2$, which is a
+genuine LF facet testing the absoluteness of Charlie's observed outcome $c$
+(whether or not Bob's laboratory contains a friend):
+
+\begin{corollary}[Partner-Shielded Semi-Brukner Inversion]
+\label{cor:sb_inversion}
+For symmetric laboratories ($f_A = f_B = f$) at $\mu = 1$, the maximum of the
+Semi-Brukner LF functional is
+\begin{equation}
+    S_{\mathrm{SB}}^{\max} =
+    \begin{cases}
+        2\sqrt{1 + f^2}, & \text{one record (}N_B = 0\text{)}, \\[3pt]
+        2\sqrt{1 + F_{\max}^2}, & \text{two records (Debbie active)},
+    \end{cases}
+    \label{eq:sb_inversion}
+\end{equation}
+jumping in the subradiant horizon window ($f \to 0, F_- \to 1$) from
+$2\sqrt{1 + f^2} \to 2$ (zero violation) to $2\sqrt{1 + F_-^2} \to 2\sqrt{2}$
+($+0.8284$ violation excess) when Debbie holds an anti-aligned partner record.
+\end{corollary}
+
+Both tiers of Local Friendliness tests play distinct, essential foundational
+roles here. In Semi-Brukner (Corollary~\ref{cor:sb_inversion}), Alice uses both
+her direct-readout setting $x = 1$ and her reversal setting $x = 3$, whereas
+Bob's friend-readout setting $y = 1$ never enters the inequality: Debbie's
+outcome $d$ is never read out, so AOE is tested for \emph{Charlie alone}, while
+Debbie acts as an ancillary partner record whose pre-hold CNOT encodes the pair
+into the anti-aligned DFS and is reversed on both $y \in \{2, 3\}$, preserving
+the full $2\sqrt{2}$ Tsirelson ceiling. By contrast, in the two-observer Brukner
+inequality
 \begin{equation}
     S_{\mathrm{Bruk}} = -\langle A_1 B_1 \rangle + \langle A_1 B_2 \rangle
                         - \langle A_2 B_1 \rangle - \langle A_2 B_2 \rangle
                         \;\le\; 2,
     \label{eq:brukner_def}
 \end{equation}
-reaching $2\sqrt{2}$ at $f = 1$ requires tilted non-maximally entangled states
-with single-flip correlators $\langle Z_A \otimes X_B \rangle \neq 0$, which are
-wiped out by $f \to 0$ even when $\gamma \to 1$. Nevertheless, restricting to
-the protected anti-aligned subspace yields an exact analytical violation plateau.
+and in Genuine LF, \emph{both} $A_1 = Z_A$ and $B_1 = Z_B$ appear in the
+functional, testing \emph{joint two-observer AOE} across Charlie and Debbie
+simultaneously. Reaching $2\sqrt{2}$ in Eq.~\eqref{eq:brukner_def} at $f = 1$ requires locally
+rotated maximally entangled states carrying $7.3\%$ weight in each aligned
+branch and $\langle Z_A \otimes X_B \rangle \neq 0$, which decay with $f \to
+0$; restricting to the subradiant sector imposes a strict algebraic cost that we
+now establish in closed form for arbitrary register dimension.
 
-\begin{proposition}[Subradiant Hierarchy Inversion Plateaus]
+\begin{theorem}[Exact Dimension-Independent Brukner Plateau]
+\label{thm:exact_plateau}
+Let $\mathcal{E}_0(\rho) = G(0) \circ \rho$ act with Gram weights
+$(f_A, f_B \ge 0;\, F_+, F_- \in [0, 1])$ across arbitrary-dimensional friend
+record projectors $P_\pm^A, P_\pm^B$ ($A_1 = P_+^A - P_-^A$, $B_1 = P_+^B -
+P_-^B$).
+\begin{enumerate}
+    \item At $f_A = f_B = F_+ = 0$ and $F \equiv F_- \in [0, 1]$, for all
+    bipartite states and all $\pm 1$-valued observables $A_2, B_2$,
+    \begin{equation}
+        S_{\mathrm{Bruk}} \;\le\; 2 + \frac{F^2}{1 + F},
+        \label{eq:exact_brukner_plateau}
+    \end{equation}
+    with equality attained on two qubits by the collinear singlet strategy at
+    $\cos\theta = 1/(1 + F)$ (giving $5/2 = 2.500$ at $F = 1$).
+    \item For general channel parameters $(f_A, f_B \ge 0;\, F_+, F_- \in
+    [0, 1])$,
+    \begin{equation}
+        2 + \frac{F_-^2}{1 + F_-}
+        \;\le\; S_{\mathrm{Bruk}}^{\max}
+        \;\le\; 2 + \frac{F_-^2}{1 + F_-} + 2(f_A + f_B) + F_+.
+        \label{eq:brukner_two_sided}
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Jordan's two-projections lemma applied locally to the self-adjoint
+involutions $(A_1, A_2)$ and $(B_1, B_2)$~\cite{baker2026a}, $\mathcal{H}_A$ and
+$\mathcal{H}_B$ decompose into orthogonal $2 \times 2$ blocks (plus $1 \times 1$
+blocks that reduce to $2 \times 2$ projections) on which $A_1 = Z_A, B_1 = Z_B$,
+$A_2 = x Z_A + a_\perp X_A$ ($x^2 + a_\perp^2 \le 1$), and $B_2 = -y Z_B -
+b_\perp X_B$ ($y^2 + b_\perp^2 \le 1$) with $x, y \in [-1, 1]$; convexity over
+blocks reduces the maximum to a single two-qubit pair. At $f_A = f_B = F_+ = 0$,
+the dual operator $M_0 = G(0) \circ B_{\mathrm{Bruk}}$ is block-diagonal across
+$|+,+\rangle$ (eigenvalue $-(1 - x)(1 + y) \le 2$), $|-,-\rangle$ (eigenvalue
+$-(1 + x)(1 - y) \le 2$), and $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$, where
+its $2 \times 2$ block has diagonal entries $1 + x - y - x y$ and $1 - x + y -
+x y$ and off-diagonal entry $F a_\perp b_\perp$. Its larger eigenvalue is $1 -
+x y + \sqrt{(x - y)^2 + F^2 a_\perp^2 b_\perp^2} \le 1 + x + y - x y + F r$ with
+$r \equiv |a_\perp b_\perp|$ satisfying $r^2 \le (1 - x^2)(1 - y^2)$ (the bound
+at $x + y$ replacing $|x - y|$ holds up to exchanging $x \leftrightarrow -x, y
+\leftrightarrow -y$, which gives $1 - |x - y| - xy \le 2$). Setting $p =
+\sqrt{(1 - x)(1 - y)} \ge 0$ and $q = \sqrt{(1 + x)(1 + y)} \ge 0$, AM-GM gives
+$p + q \le \frac{1}{2}[(1-x)+(1-y)] + \frac{1}{2}[(1+x)+(1+y)] = 2$, so $r \le
+p q \le p(2 - p)$ and $1 + x + y - x y + F r \le 2 - p^2 + F p(2 - p) = 2 +
+\frac{F^2}{1+F} - \frac{((1+F)p - F)^2}{1+F} \le 2 + \frac{F^2}{1+F}$, attained
+at $x = y = 1/(1+F)$ ($p = F/(1+F)$). For $f_A, f_B, F_+ > 0$, decomposing
+$G(0) \circ B_{\mathrm{Bruk}} = M_0 + f_A \Delta_A + f_B \Delta_B + F_+
+\Delta_+$ gives operator norms $\|\Delta_A\| = \|A_2^\perp \otimes (\mathbb{I}_2
+- B_2^{\mathrm{diag}}) Z_B\| \le |a_\perp|(1 + |y|) \le 2$, $\|\Delta_B\| \le 2$,
+and $\|\Delta_+\| \le |a_\perp b_\perp| \le 1$, proving Eq.~\eqref{eq:brukner_two_sided}
+(formally verified in \texttt{ExactPlateau.lean}).
+\end{proof}
+
+\begin{proposition}[Genuine LF Subradiant Bounds and Orientation Symmetry]
 \label{prop:hierarchy_inversion}
-For symmetric laboratories ($f_A = f_B = f$, $\mu = 1$) with subradiant
-coherence $F_- = f^{2(1-\gamma)} \in (0, 1]$, the collinear strategy on
-$|\Psi^+\rangle = \frac{1}{\sqrt{2}}(|+,-\rangle + |-,+\rangle)$ (equivalently
-$|\Psi^-\rangle$ with inverted $X_B$) with $A_1 = Z_A, B_1 = Z_B$,
-$A_2 = \cos\theta\,Z_A + \sin\theta\,X_A$, and
-$B_2 = -\cos\theta\,Z_B - \sin\theta\,X_B$ at $\cos\theta = 1/(1 + F_-)$ achieves
+For symmetric laboratories ($f_A = f_B = f$, $\mu = 1$) with $F_- =
+f^{2(1-\gamma)} \in (0, 1]$, relabeling Bob's outcomes $B_y \mapsto -B_y$ maps
+Bong~\emph{et al.}'s standard Eq.~9 Genuine LF inequality to its
+singlet-oriented representative within the same LF facet symmetry class, on
+which the collinear singlet strategy at $\cos\theta = 1/(1 + F_-)$ achieves
 \begin{equation}
-    S_{\mathrm{Bruk}}(f, \gamma) \;\ge\; 2 + \frac{F_-^2}{1 + F_-} \;>\; 2.
-    \label{eq:brukner_subradiant}
-\end{equation}
-Similarly, under singlet outcome polarity ($B_y \mapsto -B_y$, belonging to the
-same Bong~\emph{et al.} facet symmetry class), Genuine LF achieves
-\begin{equation}
-    S_{\mathrm{GLF}}^{\mathrm{singlet}}(f, \gamma)
+    S_{\mathrm{GLF}}(f, \gamma)
+    \;\equiv\; \max\bigl(S_{\mathrm{GLF}}^{\mathrm{Eq.9}},\,
+                         S_{\mathrm{GLF}}^{\mathrm{sing}}\bigr)
     \;\ge\; 6 + \frac{F_-^2}{1 + F_-} \;>\; 6.
     \label{eq:glf_subradiant}
 \end{equation}
-In the asymptotic subradiant horizon limit ($f \to 0, F_- \to 1$), the
-one-friend Semi-Brukner maximum collapses to $S_{\mathrm{SB}}^{(1\mathrm{F})}
-= 2\sqrt{1 + f^2} \to 2$, whereas two-friend Brukner locks onto
-$S_{\mathrm{Bruk}} \to 5/2 = 2.500$, standard-polarity Genuine LF reaches
-$6.4300$, and singlet-polarity Genuine LF reaches $6.6188$ (exceeding the
+In the asymptotic subradiant limit ($f \to 0, F_- \to 1$), where
+$S_{\mathrm{SB}}^{(1\mathrm{F})} \to 2$, $S_{\mathrm{SB}}^{(2\mathrm{F})} \to
+2\sqrt{2}$ (Corollary~\ref{cor:sb_inversion}), and $S_{\mathrm{Bruk}} \to 5/2 =
+2.500$ (Theorem~\ref{thm:exact_plateau}), non-collinear two-qubit strategies on
+$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ reach $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}
+\to 6.4300$ and $S_{\mathrm{GLF}}^{\mathrm{sing}} \to 6.6188$ (exceeding the
 collinear value $13/2 = 6.500$).
 \end{proposition}
 
 \begin{proof}
-On $|\Psi^+\rangle$, $\mathcal{E}_0(|\Psi^+\rangle\langle\Psi^+|)$ has
-$\langle Z_A \otimes Z_B \rangle = -1$, $\langle X_A \otimes X_B \rangle =
-+F_-$, and $\langle Z_A \otimes X_B \rangle = \langle X_A \otimes Z_B \rangle
-= 0$. Evaluating Eq.~\eqref{eq:brukner_def} gives $S_{\mathrm{Bruk}}(\theta) =
-1 + 2\cos\theta - \cos^2\theta + F_-\sin^2\theta$. Setting $\cos\theta =
-1/(1 + F_-) \in (0, 1]$ and $\sin^2\theta = F_-(2 + F_-)/(1 + F_-)^2$ yields
-Eq.~\eqref{eq:brukner_subradiant}, and adding the four remaining deterministic
-correlators of the singlet-relabeled Genuine LF functional adds $+4$ to give
-Eq.~\eqref{eq:glf_subradiant}. In the $f \to 0, F_- = 1$ limit, $G_{\infty} =
-\mathbb{I}_4 + |+,-\rangle\langle -,+| + |-,+\rangle\langle +,-|$ kills all
-coherences outside $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$, where any pure
-state $|\psi_\beta\rangle = \cos\beta|+,-\rangle + \sin\beta|-,+\rangle$ stays
-pure; maximizing Eq.~\eqref{eq:brukner_def} over $\beta$ and planar observables
-is strictly maximized at $\beta = \pi/4$, making $5/2$ exact, while multi-start
-seesaw optimization over $\beta$ and non-collinear observables on the Genuine
-LF facet yields $6.430045$ (standard polarity) and $6.618803$ (singlet
-polarity).
+Evaluating the singlet-oriented Genuine LF functional on $|\Psi^+\rangle$ with
+$A_1 = Z_A, A_2 = -Z_A, A_3 = \sin\theta\,X_A + \cos\theta\,Z_A$ and $B_1 =
+B_2 = Z_B, B_3 = \sin\theta\,X_B - \cos\theta\,Z_B$ adds $+4$ from the four
+deterministic marginal/friend terms to the Brukner collinear expression $1 +
+2\cos\theta - \cos^2\theta + F_-\sin^2\theta$, giving Eq.~\eqref{eq:glf_subradiant}
+at $\cos\theta = 1/(1 + F_-)$ (\texttt{HorizonSubradianceBounds.lean}). At
+$f = 0, F_- = 1$, multi-start BFGS and seesaw optimization on
+$\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ yield $6.430045$ (Eq.~9 orientation)
+and $6.618803$ (singlet orientation).
 \end{proof}
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=\columnwidth]{figures/fig1_horizon_inversion.pdf}
-    \caption{Subradiant hierarchy inversion across single-laboratory horizon
-    soft-quantum count $\langle N_1(T) \rangle = 2\ln(1/f)$ at shared-horizon
-    spatial overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, $\mu = 1$). The
-    one-friend Semi-Brukner violation excess $\Delta S = S_{\max} - 2$ decays
-    exponentially as $e^{-N_1}$, whereas two-friend Brukner and
-    singlet-polarity Genuine LF lock onto the Dicke-subradiant anti-aligned
-    sector ($F_- = e^{-0.02 N_1}$) and remain strongly violated throughout the
-    holding window.}
+    \caption{Two-tier subradiant hierarchy inversion across single-laboratory
+    horizon soft-quantum count $\langle N_1(T) \rangle = 2\ln(1/f)$ at
+    shared-horizon spatial overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$,
+    $\mu = 1$). One-friend Semi-Brukner decays exponentially as $e^{-N_1}$,
+    whereas partner-shielded two-friend Semi-Brukner ($2\sqrt{1 + F_-^2} - 2$),
+    two-friend Brukner, and Genuine LF (facet-class maximum over Eq.~9 and
+    singlet orientations) lock onto the anti-aligned subradiant sector
+    ($F_- = e^{-0.02 N_1}$) and remain strongly violated.}
     \label{fig:horizon_inversion}
 \end{figure}
 
-\begin{table}[t]
+\begin{table*}[t]
 \caption{Violation excesses $\Delta S = S_{\max} - B$ across single-laboratory
 horizon soft-quantum count $N_1(T) = 2\ln(1/f)$ at shared-horizon spatial
-overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, corresponding to $L/R_H \approx
-0.14$ and $\mu = 1$). Whereas the one-friend Semi-Brukner violation decays
-exponentially as $\Delta S \approx f^2 = e^{-N_1} \to 0$, all two-friend
-functionals lock onto the protected singlet subspace ($F_- = e^{-0.02 N_1}$)
-and remain strongly violated past $N_1 = 16$ ($f = 3.4 \times 10^{-4}$).}
+overlap $\gamma = 0.98$ ($1 - \gamma = 0.02$, corresponding to $L/R_H =
+\sqrt{0.02/\kappa} \in [0.10, 0.26]$ across the orientations of
+Table~\ref{tab:kappa}, with $\mu = 1$). One-friend Semi-Brukner decays as
+$\Delta S \approx f^2 = e^{-N_1} \to 0$, whereas partner-shielded two-friend
+Semi-Brukner ($\Delta S_{\mathrm{SB}}^{(2\mathrm{F})} = 2\sqrt{1 + F_-^2} - 2$),
+two-friend Brukner, and Genuine LF ($\Delta S_{\mathrm{GLF}} = \max(\Delta
+S_{\mathrm{GLF}}^{\mathrm{Eq.9}}, \Delta S_{\mathrm{GLF}}^{\mathrm{sing}})$,
+with both fixed orientations listed) remain strongly violated past $N_1 = 16$.}
 \label{tab:inversion_sweep}
 \begin{ruledtabular}
-\begin{tabular}{ccccccc}
+\begin{tabular}{ccccccccc}
 $N_1(T)$ & $f$ & $F_-$ &
 $\Delta S_{\mathrm{SB}}^{(1\mathrm{F})}$ &
+$\Delta S_{\mathrm{SB}}^{(2\mathrm{F})}$ &
 $\Delta S_{\mathrm{Bruk}}^{(2\mathrm{F})}$ &
+$\Delta S_{\mathrm{GLF}}$ &
 $\Delta S_{\mathrm{GLF}}^{\mathrm{Eq.9}}$ &
 $\Delta S_{\mathrm{GLF}}^{\mathrm{sing}}$ \\
 \colrule
-$0.0$  & $1.00000$ & $1.00000$ & $+0.8284$ & $+0.8284$ & $+1.3449$ & $+1.3449$ \\
-$0.5$  & $0.77880$ & $0.99005$ & $+0.5350$ & $+0.6538$ & $+0.7104$ & $+0.6197$ \\
-$1.0$  & $0.60653$ & $0.98020$ & $+0.3391$ & $+0.5668$ & $+0.5379$ & $+0.6028$ \\
-$2.0$  & $0.36788$ & $0.96079$ & $+0.1310$ & $+0.4957$ & $+0.4163$ & $+0.5810$ \\
-$4.0$  & $0.13534$ & $0.92312$ & $+0.0182$ & $+0.4461$ & $+0.3319$ & $+0.5438$ \\
-$8.0$  & $0.01832$ & $0.85214$ & $+0.0003$ & $+0.3921$ & $+0.2424$ & $+0.4769$ \\
-$16.0$ & $0.00034$ & $0.72615$ & $+0.0000$ & $+0.3055$ & $+0.1187$ & $+0.3653$ \\
+$0.0$  & $1.00000$ & $1.00000$ & $+0.8284$ & $+0.8284$ & $+0.8284$ & $+1.3449$ & $+1.3449$ & $+1.3449$ \\
+$0.5$  & $0.77880$ & $0.99005$ & $+0.5350$ & $+0.8144$ & $+0.6538$ & $+0.7104$ & $+0.7104$ & $+0.6197$ \\
+$1.0$  & $0.60653$ & $0.98020$ & $+0.3391$ & $+0.8006$ & $+0.5668$ & $+0.6028$ & $+0.5379$ & $+0.6028$ \\
+$2.0$  & $0.36788$ & $0.96079$ & $+0.1310$ & $+0.7735$ & $+0.4957$ & $+0.5810$ & $+0.4163$ & $+0.5810$ \\
+$4.0$  & $0.13534$ & $0.92312$ & $+0.0182$ & $+0.7219$ & $+0.4461$ & $+0.5438$ & $+0.3319$ & $+0.5438$ \\
+$8.0$  & $0.01832$ & $0.85214$ & $+0.0003$ & $+0.6277$ & $+0.3921$ & $+0.4769$ & $+0.2424$ & $+0.4769$ \\
+$16.0$ & $0.00034$ & $0.72615$ & $+0.0000$ & $+0.4717$ & $+0.3055$ & $+0.3653$ & $+0.1187$ & $+0.3653$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table}
+\end{table*}
 
 Figure~\ref{fig:horizon_inversion} and Table~\ref{tab:inversion_sweep}
-illustrate the resulting inversion across holding depth $N_1(T)$ at
-$\gamma = 0.98$: by $N_1 = 8$ ($f = 0.0183$), the one-friend excess has dropped
-below $4 \times 10^{-4}$, whereas two-friend Brukner retains $+0.3921$ and
-singlet-polarity Genuine LF retains $+0.4769$. All polynomial and
-Schur-complement certificates in Theorem~\ref{thm:collective_chsh} and
-Proposition~\ref{prop:hierarchy_inversion} are machine-checked in Lean~4
-(\texttt{HorizonSubradianceBounds.lean}).
+illustrate both tiers across holding depth $N_1(T)$ at $\gamma = 0.98$: by
+$N_1 = 8$ ($f = 0.0183$), one-friend Semi-Brukner has dropped to $+0.0003$,
+whereas partner-shielded Semi-Brukner retains $+0.6277$, two-friend Brukner
+retains $+0.3921$, and Genuine LF retains $+0.4769$.
+
+\subsection{Operational Cut Placement and Record Actuality}
+\label{sec:cut}
+
+To make precise which propositions behave as settled classical facts after
+horizon interaction without over-interpreting decoherence, consider inserting a
+non-selective projective measurement (a Heisenberg cut~\cite{kofler2013})
+$\mathcal{D}_R(\rho) = \sum_r \Pi_r \rho \Pi_r$ onto the eigenspaces of a
+classical function $R(c, d)$ of the branch labels $h = (c, d) \in \{\pm 1\}^2$
+prior to superobserver control, and define the operational cut error
+$\delta_R \equiv \|\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R\|_\diamond$.
+
+\begin{proposition}[Operational Cut Placement]
+\label{prop:cut}
+For any four-branch Gram dephasing channel $\mathcal{E}(\rho) = G \circ \rho$
+with $|G_{hh}| = 1$, let $\nu_R \equiv \max\{|G_{hh'}| : R(h) \neq R(h')\}$.
+\begin{enumerate}
+    \item \emph{General diamond-norm bounds:} Summing over unordered branch
+    pairs $\{h, h'\}$ separated by $R$,
+    \begin{equation}
+        \nu_R \;\le\; \delta_R \;\le\;
+        \sum_{\{h, h'\}:\, R(h) \neq R(h')} |G_{hh'}|.
+        \label{eq:cut_sandwich}
+    \end{equation}
+    \item \emph{Collective sum $S = (c + d)/2$:} Because $S = 0$ on both
+    anti-aligned branches $(+1, -1)$ and $(-1, +1)$, $\mathcal{D}_S$ preserves
+    $F_-$ identically and satisfies
+    \begin{equation}
+        \max(f_A, f_B, F_+) \;\le\; \delta_S \;\le\; 2(f_A + f_B) + F_+,
+        \label{eq:cut_collective}
+    \end{equation}
+    independent of $F_-$. (For parity $P = c d$, $\max(f_A, f_B) \le \delta_P
+    \le 2(f_A + f_B)$.)
+    \item \emph{Individual friend outcomes:} Collapsing Charlie's or Debbie's
+    individual record incurs error $\delta_c \ge \max(f_A, F_-, F_+)$ and
+    $\delta_d \ge \max(f_B, F_-, F_+)$.
+    \item \emph{LF witness of non-collapsibility:} If $\delta_c = 0$ or
+    $\delta_d = 0$, every Local Friendliness inequality holds; conversely, any
+    CHSH-type violation $S > 2$ under $\mathcal{E}$ certifies
+    $\min(\delta_c, \delta_d) \ge F_{\max} \ge \sqrt{S^2/(4\mu^2) - 1}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $(\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R)(\rho) = \sum_{\{h, h'\}:
+R(h) \neq R(h')} |G_{hh'}|\,\Phi_{\{h,h'\}}(\rho)$, where $\Phi_{\{h,h'\}}(\rho)
+= e^{i\arg G_{hh'}} \rho_{hh'} |h\rangle\langle h'| + e^{-i\arg G_{hh'}}
+\rho_{h'h} |h'\rangle\langle h|$. For any pair $(h, h')$ with $R(h) \neq R(h')$,
+testing $|\psi\rangle = \frac{1}{\sqrt{2}}(|h\rangle + |h'\rangle)$ gives
+$\|(\mathcal{E} - \mathcal{E} \circ \mathcal{D}_R)(|\psi\rangle\langle\psi|)\|_1
+= |G_{hh'}|$, proving $\delta_R \ge \nu_R$. Conversely, by Cauchy--Schwarz on
+$(\Phi_{\{h,h'\}} \otimes \mathbb{I})(|\Psi\rangle\langle\Psi|)$ for any
+purified input $|\Psi\rangle = \sum_k c_k |k\rangle \otimes |\chi_k\rangle$, the
+two nonzero singular values equal $|c_h c_{h'}|$, so $\|\Phi_{\{h,h'\}}\|_\diamond
+= \max_{|c_h|^2 + |c_{h'}|^2 \le 1} 2|c_h c_{h'}| = 1$; the triangle inequality
+yields Eq.~\eqref{eq:cut_sandwich}. Counting the five unordered pairs with
+$S(h) \neq S(h')$ gives $2(f_A + f_B) + F_+$ in Eq.~\eqref{eq:cut_collective},
+while $R = c$ separates $(+1, -1)$ from $(-1, +1)$ (giving $\delta_c \ge F_-$)
+as well as $(+1, +1)$ from $(-1, \pm 1)$ (giving $\delta_c \ge f_A, F_+$). If
+$\delta_c = 0$, then $\mathcal{E} = \mathcal{E} \circ \mathcal{D}_c$ prepares a
+classical record $c$ prior to Alice's choice, satisfying LF; for $S > 2$,
+Theorem~\ref{thm:collective_chsh} gives $F_{\max} \ge \sqrt{S^2/(4\mu^2) - 1}$
+and Item~3 gives $\min(\delta_c, \delta_d) \ge F_{\max}$.
+\end{proof}
+
+\begin{corollary}[No Completion of a Recorded Relation]
+\label{cor:no_completion}
+Let $f_A = f_B = F_+ = 0$ and $F_- > 0$, so that $\delta_S = 0$ and the
+collective record $S = (c + d)/2$ may be treated as an absolute event. There is
+no assignment of values $c, d = \pm 1$ in every run such that (i) $c + d = 2 S$,
+(ii) Alice's outcome equals $c$ when $x = 1$ and Bob's equals $d$ when $y = 1$,
+and (iii) Local Agency holds.
+\end{corollary}
+
+\begin{proof}
+Conditions (ii) and (iii) are Absoluteness of Observed Events and Local Agency,
+which imply the LF inequalities~\cite{bong2020}; (i) restricts the assignment
+further. Yet $S_{\mathrm{Bruk}}^{\max} = 2 + F_-^2/(1 + F_-) > 2$ by
+Theorem~\ref{thm:exact_plateau}.
+\end{proof}
+
+The events that may consistently be treated as absolute are therefore not closed
+under deduction: when Alice reads $c$, the pair $(S, c)$ fixes $d = 2 S - c$
+arithmetically, yet $d$ cannot be an event in every run unless whether it is an
+event depends on Alice's distant setting choice.
+
+\paragraph*{Relation to the valuation of Ref.~\cite{baker2026a}.}
+At $N_1 = 8$ and $\gamma = 0.98$, $S = (c + d)/2$ has lower bound $\nu_S =
+0.0183$ and exact semidefinite-program diamond distance $\delta_S = 0.0366 \le
+2(f_A + f_B) + F_+ = 0.0733$, whereas collapsing either individual outcome
+incurs $\delta_c = \delta_d = 0.8521$ (\texttt{checks/lf\_subradiant\_checks.py}),
+giving a diamond-norm form of ``correlations without
+correlata''~\cite{mermin1998}. Within the observer-relative framework of
+Ref.~\cite{dibiagio2021, baker2026a}, an exterior observer holding no record of
+$R(c, d)$ assigns valuation $U$; Proposition~\ref{prop:cut} grades $U$ by the
+largest disturbance $\delta_R$ to later statistics if a record of $R$ were
+inserted. Calling $R$ \emph{latent} when $\delta_R = 0$ and \emph{open}
+otherwise, in the window $1 \ll N_1 \ll (R_H/L)^2$ the relation $S$ is latent
+up to $\mathcal{O}(e^{-N_1/2})$ while $c$ and $d$ remain open by at least $F_-$
+(certified by any LF violation). Latency is a property of the reduced channel
+rather than proof that a classical record exists elsewhere: as shown in
+Sec.~\ref{sec:circuit_qed_analog}, it holds equally when the environment is read
+in a conjugate basis where no record of $S$ exists. Whether $\delta_R$ provides
+a unique partial-leakage grading remains open.

@@ -3,7 +3,7 @@ message: "If you use or extend this verification suite, please cite it using the
 title: "Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness"
 type: software
 doi: "10.5281/zenodo.24614334"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-11-28"
 authors:
   - family-names: "Baker"
@@ -13,9 +13,11 @@ repository-code: "https://github.com/dispunge/SubradiantHorizonLF"
 license: MIT
 abstract: >-
   Exact Collective Dephasing Bounds, Multipole Shielding, and Circuit-QED Realization.
-  Companion Python numerical optimization and waveguide noise-budget suite
-  (lf_horizon_subradiance.py, lf_waveguide_analog.py) and Lean 4
-  machine-checked formal proofs (HorizonSubradianceBounds.lean) for
+  Companion Python/SymPy numerical and symbolic verification suites
+  (lf_horizon_subradiance.py, lf_waveguide_analog.py, checks/lf_rindler_overlap.py,
+  checks/lf_optical_geometry_check.py, checks/lf_t1_check.py,
+  checks/lf_subradiant_checks.py) and Lean 4 machine-checked formal proofs
+  (HorizonSubradianceBounds.lean, ExactPlateau.lean) for
   "Subradiant Horizons: Decoherence Hierarchy Inversion in Local Friendliness".
 keywords:
   - quantum foundations

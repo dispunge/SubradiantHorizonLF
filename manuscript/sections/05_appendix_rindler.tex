@@ -1,0 +1,106 @@
+\section{Unified Hyperbolic Optical Geometry of Horizon Overlaps}
+\label{app:overlap_functions}
+
+The Rindler wedge is conformal to $\mathbb{R}\times\mathbb{H}^3$,
+\begin{equation}
+    ds^2 = \xi^2\left[d\eta^2 - \frac{d\xi^2 + dy^2 + dz^2}{\xi^2}\right],
+    \label{eq:optical_metric}
+\end{equation}
+and the Minkowski vacuum of a conformally invariant field restricts to a thermal
+state at inverse temperature $2\pi$ in the boost time
+$\eta$~\cite{casini2011}. Consequently, the zero-frequency correlator of the
+horizon noise experienced by two laboratories static in the wedge is invariant
+under the isometries of the optical three-space $\mathbb{H}^3$: it depends on
+their positions solely through the hyperbolic distance $d \ge 0$,
+\begin{equation}
+    \cosh d = 1 + \frac{L^2 + (\xi_B - \xi_A)^2}{2\,\xi_A\xi_B},
+    \label{eq:hyp_distance}
+\end{equation}
+and on the unit record axes $\hat{e}_A, \hat{e}_B$ solely through their
+components $(a_t, a_n, a_m)$ and $(b_t, b_n, b_m)$ along the unit tangent
+$\hat{t}$ of the connecting hyperbolic geodesic and two mutually orthogonal
+directions $\hat{n}, \hat{m}$ parallel-transported along it.
+
+\begin{proposition}[Overlap as a Function of Hyperbolic Distance]
+\label{prop:optical}
+For point-like scalar, electric-dipole, and uniaxial mass-quadrupole
+($\Delta Q_{ij} \propto e_i e_j$) records static in the Rindler wedge,
+\begin{align}
+    \gamma^{\mathrm{sc}} &= \Gamma_0(d), \nonumber \\
+    \gamma^{\mathrm{EM}} &= a_t b_t\,\Gamma_\parallel(d)
+        + (a_n b_n + a_m b_m)\,\Gamma_\perp(d), \nonumber \\
+    \gamma^{\mathrm{GR}} &= c_0(d) P_0 + c_1(d) P_1 + c_2(d) P_2,
+    \label{eq:optical_gamma}
+\end{align}
+where $P_0 = \bigl[a_t^2 - \tfrac{1}{2}(a_n^2 + a_m^2)\bigr]\bigl[b_t^2 -
+\tfrac{1}{2}(b_n^2 + b_m^2)\bigr]$, $P_1 = 4 a_t b_t (a_n b_n + a_m b_m)$, and
+$P_2 = (a_n^2 - a_m^2)(b_n^2 - b_m^2) + 4 a_n a_m b_n b_m$ are the helicity-$0,
+1, 2$ invariants about the geodesic, and
+\begin{align}
+    \Gamma_0(d) &= \frac{d}{\sinh d}, \nonumber \\
+    \Gamma_\parallel(d) &= \frac{3(d\cosh d - \sinh d)}{\sinh^3 d}, \nonumber \\
+    \Gamma_\perp(d) &= \frac{3(\sinh d\cosh d - d)}{2\sinh^3 d}, \nonumber \\
+    c_0(d) &= \frac{15\,[2d(2 + \cosh 2d) - 3\sinh 2d]}{8\sinh^5 d},
+    \nonumber \\
+    c_1(d) &= \frac{15\,[\sinh^3 d - 3(d\cosh d - \sinh d)]}{8\sinh^5 d},
+    \nonumber \\
+    c_2(d) &= \frac{15\,[12d - 8\sinh 2d + \sinh 4d]}{128\sinh^5 d}.
+    \label{eq:optical_functions}
+\end{align}
+The scalar and dipole expressions hold identically for two static laboratories
+in a de Sitter static patch of radius $R_H = c/H$ at radii $r_A, r_B$ and
+angular separation $\psi$, with
+\begin{equation}
+    \cosh d = \frac{1 - r_A r_B\cos\psi / R_H^2}
+                   {\sqrt{(1 - r_A^2/R_H^2)(1 - r_B^2/R_H^2)}}.
+    \label{eq:ds_hyp_distance}
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof sketch and symbolic/numerical verification]
+Conformal covariance maps the correlators onto the $\mathbb{H}^3$-isometric
+thermal state on $\mathbb{R}\times\mathbb{H}^3$, with local conformal scale
+factors canceling in the normalized ratio $\gamma$. Rotational $O(2)$ symmetry
+around the connecting geodesic leaves one, two, and three radial functions of
+$d$ for spin-$0$, vector, and symmetric traceless rank-$2$ probes, which are
+fixed in closed form from the longitudinal KMS integrals of
+\texttt{checks/lf\_rindler\_overlap.py} (plus one transverse family for $c_1$).
+In \texttt{checks/lf\_optical\_geometry\_check.py}, computer algebra verifies
+exact zero symbolic residual across all remaining transverse dipole and
+quadrupole families, while direct $30$-digit quadrature confirms
+Eq.~\eqref{eq:optical_gamma} across oblique positions with non-parallel axes in
+Rindler ($< 10^{-15}$) and across the de Sitter static patch ($< 10^{-17}$).
+\end{proof}
+
+All six functions in Eq.~\eqref{eq:optical_functions} are strictly positive for
+every $d > 0$, expanding at small separation as $\Gamma_0 \simeq 1 - d^2/6$,
+$\Gamma_\parallel \simeq 1 - 2d^2/5$, $\Gamma_\perp \simeq 1 - 3d^2/10$,
+$c_0 \simeq 1 - 9d^2/14$, $c_1 \simeq \tfrac{3}{4}(1 - 4d^2/7)$, and
+$c_2 \simeq \tfrac{3}{4}(1 - 5d^2/14)$. Negative overlaps in flat-parallel
+transverse configurations arise purely from hyperbolic geodesic curvature: for
+$\xi_A = \xi_B = R_H$ and separation $L$, the $\mathbb{H}^3$ geodesic meets the
+two laboratories at tilt angle $\varphi$ with $\tan\varphi = x = L/(2R_H) =
+\sinh(d/2)$, giving
+\begin{equation}
+    \gamma_{\parallel a} = \frac{\Gamma_\perp - x^2\Gamma_\parallel}{1 + x^2},
+    \quad
+    \gamma_{\parallel L} = \frac{\Gamma_\parallel - x^2\Gamma_\perp}{1 + x^2},
+    \quad
+    \gamma_\perp = \Gamma_\perp,
+    \label{eq:tilt}
+\end{equation}
+which reproduces Eq.~\eqref{eq:gamma_em} identically, adds $+1/2$ to the
+in-plane quadratic coefficients ($3/10 + 1/2 = 4/5$ and $2/5 + 1/2 = 9/10$), and
+gives exact anti-symmetry $\gamma_{\parallel a} = -\gamma_{\parallel L}$ at
+$L = 2 R_H$ ($\varphi = 45^\circ$). Conversely, tilting both dipoles by
+$\pm\varphi$ so they lie orthogonal to the hyperbolic geodesic eliminates frame
+rotation ($\gamma = \Gamma_\perp$, $\kappa = 3/10$), tripling the subradiant
+coherence lifetime relative to $\hat{e} \parallel \vec{L}$. Finally, for
+longitudinal separation ($L = 0$, $d = \ln(\xi_B/\xi_A)$) held over a common
+boost interval $\Delta\eta$, Eq.~\eqref{eq:N_boost} shows why identical physical
+moments yield $N_B / N_A = (\xi_A/\xi_B)^2$ for dipoles ($(\xi_A/\xi_B)^4$ for
+quadrupoles), leaving enlarged unscaled cancellation $(N_A + N_B -
+2\gamma\sqrt{N_A N_B})/(2 N_A) \simeq \kappa_{\mathrm{eff}}(\ell/R_H)^2$ with
+$\kappa_{\mathrm{eff}} = 9/10, 4/5$ (EM) and $37/14, 17/7$ (GR), whereas
+matching the optical-metric arm lengths $s_B/\xi_B = s_A/\xi_A$ equalizes
+$N_A = N_B$ and restores $\kappa = 2/5, 3/10$ and $9/14, 3/7$.
