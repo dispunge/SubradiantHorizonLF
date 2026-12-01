@@ -381,10 +381,11 @@ $S_{\mathrm{SB}}^{(1\mathrm{F})} \to 2$, $S_{\mathrm{SB}}^{(2\mathrm{F})} \to
 2\sqrt{2}$ (Corollary~\ref{cor:sb_inversion}), and $S_{\mathrm{Bruk}} \to 5/2 =
 2.500$ (Theorem~\ref{thm:exact_plateau}), non-collinear two-qubit strategies on
 $\mathrm{span}\{|+,-\rangle, |-,+\rangle\}$ reach $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}
-\to 6.4300$ (the largest root of $2 s^5 - 12 s^4 + 12 s^3 + 31 s^2 - 60 s - 93
-= 0$, $s \approx 6.4300449$) and $S_{\mathrm{GLF}}^{\mathrm{sing}} \to 6.6188$
-(an algebraic number of degree~$18$, $s \approx 6.6188031$, exceeding the
-collinear value $13/2 = 6.500$).
+\to 6.4300$ (the largest real root of $8 s^5 - 56 s^4 - 248 s^3 + 2412 s^2 -
+4407 s + 2338 = 0$, $s \approx 6.4300449$) and
+$S_{\mathrm{GLF}}^{\mathrm{sing}} \to 6.6188$ (an algebraic number of
+degree~$18$, $s \approx 6.6188031$, exceeding the collinear value $13/2 =
+6.500$).
 \end{proposition}
 
 \begin{proof}
@@ -396,13 +397,15 @@ correlators, and $+2\cos\theta - \cos^2\theta + F_-\sin^2\theta$ from the
 $(2,3), (3,2), (3,3)$ terms, giving $5 + 2\cos\theta - \cos^2\theta +
 F_-\sin^2\theta = 6 + F_-^2/(1 + F_-)$ at $\cos\theta = 1/(1 + F_-)$
 (\path{HorizonSubradianceBounds.lean}). At $f = 0, F_- = 1$, for the Eq.~9
-functional, $|\Psi^+\rangle$ with $A_k = \sin\alpha_k X_A + \cos\alpha_k Z_A$
-and $B_k = \sin\beta_k X_B + \cos\beta_k Z_B$ at $(\alpha_2, \alpha_3, \beta_2,
-\beta_3) = (2\pi - 2\varphi,\, \pi - 3\varphi,\, 2\varphi,\, \pi + 3\varphi)$
-gives $S_{\mathrm{GLF}}^{\mathrm{Eq.9}}(\varphi) = 1 + 3\cos 2\varphi +
-4\cos 3\varphi - 2\cos 6\varphi$, maximized at $\cos\varphi =
-\tfrac{1}{4}\sqrt{7 + \sqrt{17}}$ where the resultant gives the quintic above
-($6.4300449$); for the singlet functional, taking $|\psi\rangle = \cos\chi|+,-\rangle
+functional, $|\Psi^+\rangle = \tfrac{1}{\sqrt{2}}(|+,-\rangle + |-,+\rangle)$
+with $A_1 = Z_A$, $B_1 = Z_B$, $A_k = \sin\alpha_k X_A + \cos\alpha_k Z_A$ and
+$B_k = \sin\beta_k X_B + \cos\beta_k Z_B$ at $(\alpha_2, \alpha_3, \beta_2,
+\beta_3) = (3\varphi,\, -\varphi,\, 3\varphi,\, -\varphi)$ gives
+$S_{\mathrm{GLF}}^{\mathrm{Eq.9}}(\varphi) = 1 + 3\cos 2\varphi + 4\cos
+3\varphi - 2\cos 6\varphi$. Its maximum lies at the root $c = 0.962347$ of
+$32 c^5 - 32 c^3 - 4 c^2 + 5 c + 1 = 0$, where $c = \cos\varphi$, and
+eliminating $c$ gives the quintic above ($6.4300449$); for the singlet
+functional, taking $|\psi\rangle = \cos\chi|+,-\rangle
 + \sin\chi|-,+\rangle$ with $\alpha_2 = -\beta_2$, $\alpha_3 = -\beta_3$ reduces
 stationarity to a polynomial system whose resultant has degree~$18$ and largest
 real root $6.6188031$, both matched by unconstrained multi-start optimization
@@ -459,8 +462,9 @@ with $|G_{hh}| = 1$, let $\nu_R \equiv \max\{|G_{hh'}| : R(h) \neq R(h')\}$.
     record incurs $\delta_c \ge \max(f_A, F_-, F_+)$ and $\delta_d \ge
     \max(f_B, F_-, F_+)$, with equality $\delta_c = F_{\max}$ whenever
     $2 f_A^2 \le F_{\max}(F_- + F_+)$ and $\delta_d = F_{\max}$ whenever
-    $2 f_B^2 \le F_{\max}(F_- + F_+)$ (in particular, across the entire
-    subradiant Gaussian region $N_1(1 - \gamma) \le \ln 2$ at $\gamma \ge 0$).
+    $2 f_B^2 \le F_{\max}(F_- + F_+)$ (in particular, for symmetric Gaussian
+    laboratories whenever $N_1(2\gamma - 1) \ge \ln 2$, since then $2 f^2 =
+    2 e^{-N_1} \le e^{-2 N_1 (1 - \gamma)} = F_-^2$).
     \item \emph{LF witness of non-collapsibility:} If $\delta_c = 0$ or
     $\delta_d = 0$, every Local Friendliness inequality holds; conversely, any
     CHSH-type violation $S > 2$ under $\mathcal{E}$ certifies
@@ -504,10 +508,15 @@ $|+,-\rangle - |-,+\rangle$, eigenvalue $2 F_+ \ge 0$ on $|+,+\rangle -
 > 0$) on $\mathrm{span}\{u_1, v_1\}$ with $u_1 = \tfrac{1}{\sqrt{2}}(|+,+\rangle
 + |-,-\rangle)$ and $v_1 = \tfrac{1}{\sqrt{2}}(|+,-\rangle + |-,+\rangle)$,
 giving $\delta_S \le t$; conversely, the pure state $|r\rangle = \sqrt{p}\,u_1 +
-\sqrt{1 - p}\,v_1$ achieves $\|M_S \circ |r\rangle\langle r|\|_1 = 4 f\sqrt{p(1
-- p)} + p F_+ = t$ at $p = 2 f/(4 f - F_+) \in (0, 1]$ (while $P = F_+(\mathbb{I}_4
-+ |+,-\rangle\langle -,+| + |-,+\rangle\langle +,-|)$ certifies $\delta_S = F_+$
-when $F_+ > 2 f$). For $R = c$ with $F_- \ge F_+$ ($F_+ > F_-$ is symmetric),
+\sqrt{1 - p}\,v_1$ achieves $\|M_S \circ |r\rangle\langle r|\|_1 =
+\tfrac{1}{2} p F_+ + \sqrt{\tfrac{1}{4} p^2 F_+^2 + 4 p (1 - p) f^2} = t$ at
+$p = 2 f/(4 f - F_+) \in (0, 1]$. When $F_+ > 2 f$, take instead $P =
+|w\rangle\langle w| - M_S$ with $|w\rangle = \sqrt{2 F_+}\,u_1 + (2\sqrt{2}
+f/\sqrt{F_+})\,v_1$: then $P + M_S = |w\rangle\langle w| \succeq 0$ and $P -
+M_S = 2 F_+ |u_2\rangle\langle u_2| + (8 f^2/F_+) |v_1\rangle\langle v_1|
+\succeq 0$, where $u_2 = \tfrac{1}{\sqrt{2}}(|+,+\rangle - |-,-\rangle)$,
+while $\max_h P_{hh} = \max(F_+, 4 f^2/F_+) = F_+$, so $\delta_S \le F_+ =
+\nu_S$. For $R = c$ with $F_- \ge F_+$ ($F_+ > F_-$ is symmetric),
 $M_c$ couples the two branches with $c = +1$ to the two with $c = -1$ through
 the $2 \times 2$ block $B = \bigl(\begin{smallmatrix} f_A & F_+ \\ F_- & f_A
 \end{smallmatrix}\bigr)$, with rows and columns ordered by $d = +1, -1$. Setting

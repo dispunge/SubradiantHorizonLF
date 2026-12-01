@@ -53,6 +53,7 @@ Under independent local decoherence, adding a second Wigner's friend penalizes L
 │   ├── lf_t1_check.py                       # Four-qubit energy-relaxation (T1) circuit hold simulation
 │   ├── lf_cut_exact_check.py                # Closed-form Schur-multiplier / Gram-block diamond-norm cut verifier
 │   ├── lf_printed_algebra_check.py          # Symbolic verifier for printed equations, tags, quintic/deg-18 roots & shots
+│   ├── lf_manuscript_text_check.py          # Reads the LaTeX source and recomputes printed polynomials, strategy, region & shot counts
 │   └── lf_subradiant_checks.py              # Independent checks: general Gram conjecture, Gaussian kicks & cut SDP
 ├── Makefile                                 # Root convenience targets (setup, verify, lean, figures, manuscript, audit)
 ├── requirements.txt                         # NumPy, SciPy, Matplotlib, SymPy, and mpmath dependencies
@@ -107,6 +108,7 @@ python3 checks/lf_optical_geometry_check.py
 python3 checks/lf_t1_check.py
 python3 checks/lf_cut_exact_check.py
 python3 checks/lf_printed_algebra_check.py
+python3 checks/lf_manuscript_text_check.py
 python3 checks/lf_subradiant_checks.py
 ```
 

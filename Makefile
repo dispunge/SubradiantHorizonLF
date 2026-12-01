@@ -17,6 +17,7 @@ verify:
 	$(PYTHON) checks/lf_t1_check.py
 	$(PYTHON) checks/lf_cut_exact_check.py
 	$(PYTHON) checks/lf_printed_algebra_check.py
+	$(PYTHON) checks/lf_manuscript_text_check.py
 	$(PYTHON) checks/lf_subradiant_checks.py B C E F
 
 lean-cache:

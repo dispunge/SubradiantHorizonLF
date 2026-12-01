@@ -277,7 +277,9 @@ def check_A7():
     ok &= f"{T(3) * 1e6:.2f}" == "0.94" and f"{T(12) * 1e6:.1f}" == "3.7"
     ok &= f"{math.exp(-2 * T(3) / 50e-6):.2f}" == "0.96" and f"{math.exp(-2 * T(3) / 100e-6):.2f}" == "0.98"
     shots = lambda margin: (10 / margin) ** 2                    # 5 sigma, four +/-1 correlators, worst-case variance
-    ok &= round(shots(0.3196), -2) == 1000 and round(shots(0.233), -2) == 1800 and round(shots(0.1976), -2) == 2600
+    # Sec. IV.B prints four (margin, shots) pairs for Willow at T1 = 50 us: N1 = 3 (Semi-Brukner, Brukner), then N1 = 6
+    printed_margins = (0.484, 0.233, 0.325, 0.106)
+    ok &= [float(f"{shots(m):.2g}") for m in printed_margins] == [430.0, 1800.0, 950.0, 8900.0]
     ok &= f"{250 / 255:.3f}" == "0.980"
     # Fig. 2 caption: depth at which partner-shielded Semi-Brukner overtakes the one-friend test (Willow noise).
     # Circuit model of the companion paper: lam = 4 r/3, mu = 1 - lam, eta_k = (1 - lam)^k (1 - 2 eps).
@@ -289,7 +291,7 @@ def check_A7():
     n_cross = brentq(lambda n1: shielded(n1) - one_friend(n1), 0.0, 0.2, xtol=1e-12)
     ok &= f"{n_cross:.3f}" == "0.037" and f"{one_friend(0.0) - 2.0308:+.4f}" == "+0.6811" and f"{shielded(0.0) - 2.0308:+.4f}" == "+0.6573"
     report("A7", ok, f"gamma = ln(F-/F+)/(2 sqrt(N_A N_B)), F- F+ = fA^2 fB^2; T(N1=3) = {T(3) * 1e6:.3f} us, T(N1=12) = "
-                     f"{T(12) * 1e6:.3f} us; shots (10/margin)^2 = {shots(0.3196):.0f}, {shots(0.233):.0f}, {shots(0.1976):.0f}; "
+                     f"{T(12) * 1e6:.3f} us; shots (10/margin)^2 = {', '.join(f'{shots(m):.0f}' for m in printed_margins)}; "
                      f"Semi-Brukner crossover N1 = {n_cross:.4f}")
 
 

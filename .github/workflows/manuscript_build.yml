@@ -33,6 +33,7 @@ jobs:
           python checks/lf_t1_check.py
           python checks/lf_cut_exact_check.py
           python checks/lf_printed_algebra_check.py
+          python checks/lf_manuscript_text_check.py
           python checks/lf_subradiant_checks.py B C E F
 
       - name: Install TeX Live
